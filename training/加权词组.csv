@@ -1,0 +1,837 @@
+﻿体裁,章节,词组,原始覆盖率,加权覆盖率,有效命中,有效篇数,命中编号
+研究,Abstract,herein,0.5135,0.5873,18,27,G01 G02 G03 G04 G05 G07 G09 G11 G12 G13 G14 G15 G16 G19 G20 G22 G24 N02
+研究,Abstract,"herein, we",0.4324,0.4982,15,27,G02 G03 G04 G05 G07 G09 G11 G13 G14 G15 G16 G19 G20 G24 N02
+研究,Abstract,"herein, we report",0.2432,0.2966,9,27,G03 G04 G05 G07 G14 G15 G16 G19 N02
+研究,Abstract,in this work,0.0811,0.0,0,27,
+研究,Abstract,this work,0.5135,0.5203,12,27,G08 G10 G11 G12 G17 G18 G22 G23 G24 G25 N01 N03
+研究,Abstract,we,0.7297,0.7879,22,27,G01 G02 G03 G04 G05 G07 G09 G10 G11 G12 G13 G14 G15 G16 G19 G20 G21 G23 G24 G25 N01 N02
+研究,Abstract,our,0.2162,0.2835,7,27,G02 G15 G16 G18 G19 G21 N02
+研究,Abstract,is expected to,0.4595,0.6167,17,27,G02 G03 G04 G05 G09 G10 G12 G14 G15 G17 G19 G20 G21 G22 G23 G24 N02
+研究,Abstract,are expected to,0.0811,0.105,3,27,G07 G13 G25
+研究,Abstract,expected to,0.5405,0.7217,20,27,G02 G03 G04 G05 G07 G09 G10 G12 G13 G14 G15 G17 G19 G20 G21 G22 G23 G24 G25 N02
+研究,Abstract,is anticipated to,0.027,0.0487,1,27,G18
+研究,Abstract,provide,0.2703,0.2963,8,27,G07 G10 G12 G14 G20 G22 G23 G24
+研究,Abstract,general,0.3514,0.4182,12,27,G04 G05 G07 G10 G11 G12 G14 G20 G22 G23 G24 N02
+研究,Abstract,guidance,0.1622,0.1321,4,27,G07 G10 G11 G20
+研究,Abstract,strategy,0.5946,0.6923,17,27,G02 G05 G09 G10 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02
+研究,Abstract,based on,0.4054,0.4946,13,27,G03 G04 G05 G09 G11 G14 G18 G20 G21 G22 G23 G25 N01
+研究,Abstract,due to,0.2973,0.2584,7,27,G03 G07 G14 G16 G17 G19 G24
+研究,Abstract,using,0.2973,0.3637,10,27,G01 G05 G12 G13 G17 G20 G22 G23 N02 N03
+研究,Abstract,by using,0.0811,0.0718,2,27,G12 G17
+研究,Abstract,enabled by,0.0541,0.0776,2,27,G16 N02
+研究,Abstract,realiz(?:e|ing|ed|ation),0.2973,0.4177,11,27,G03 G08 G09 G10 G14 G15 G16 G19 G22 G24 N02
+研究,Abstract,achiev(?:e|ed|ing|ement),0.2703,0.3351,9,27,G01 G02 G08 G14 G16 G19 G22 G24 G25
+研究,Abstract,hinder(?:s|ed|ing)?,0.1622,0.2362,6,27,G01 G11 G17 G18 G23 N01
+研究,Abstract,challeng(?:e|es|ing),0.2432,0.2238,7,27,G03 G09 G12 G13 G16 G17 G23
+研究,Abstract,limited by,0.2432,0.3261,9,27,G04 G05 G07 G10 G12 G19 G21 N01 N02
+研究,Abstract,suffer(?:s|ed)? from,0.0,0.0,0,27,
+研究,Abstract,however,0.1892,0.2413,7,27,G03 G05 G08 G11 G22 G23 G24
+研究,Abstract,although,0.027,0.0,0,27,
+研究,Abstract,despite,0.0811,0.117,3,27,G02 G21 N01
+研究,Abstract,therefore,0.027,0.0418,1,27,G20
+研究,Abstract,thus,0.3784,0.3777,10,27,G03 G10 G11 G12 G14 G16 G19 G22 N01 N02
+研究,Abstract,meanwhile,0.027,0.0599,1,27,G25
+研究,Abstract,furthermore,0.0811,0.0644,2,27,G02 G21
+研究,Abstract,in addition,0.027,0.0,0,27,
+研究,Abstract,accordingly,0.027,0.0396,1,27,G17
+研究,Abstract,consequently,0.027,0.0453,1,27,N02
+研究,Abstract,for comparison,0.0,0.0,0,27,
+研究,Abstract,compared with,0.0811,0.0816,2,27,G08 N01
+研究,Abstract,compared to,0.1081,0.1733,4,27,G05 G18 G21 N01
+研究,Abstract,higher than,0.027,0.0221,1,27,G01
+研究,Abstract,lower than,0.0,0.0,0,27,
+研究,Abstract,as shown in,0.0,0.0,0,27,
+研究,Abstract,as can be seen,0.0,0.0,0,27,
+研究,Abstract,illustrat(?:es|ed|ing),0.0,0.0,0,27,
+研究,Abstract,shows?,0.1892,0.1867,5,27,G02 G11 G12 G15 G25
+研究,Abstract,indicat(?:e|es|ed|ing),0.027,0.0,0,27,
+研究,Abstract,suggest(?:s|ed|ing)?,0.0,0.0,0,27,
+研究,Abstract,demonstrat(?:e|es|ed|ing),0.4324,0.4313,11,27,G01 G02 G09 G10 G14 G21 G22 G23 G24 G25 N01
+研究,Abstract,confirm(?:s|ed|ing)?,0.027,0.0396,1,27,G17
+研究,Abstract,can be attributed to,0.0,0.0,0,27,
+研究,Abstract,attributed to,0.027,0.0,0,27,
+研究,Abstract,consistent with,0.0,0.0,0,27,
+研究,Abstract,to investigate,0.0,0.0,0,27,
+研究,Abstract,to further,0.0,0.0,0,27,
+研究,Abstract,to demonstrate,0.027,0.0221,1,27,G01
+研究,Abstract,in order to,0.0,0.0,0,27,
+研究,Abstract,it is worth noting,0.027,0.0336,1,27,G11
+研究,Abstract,it should be noted,0.0,0.0,0,27,
+研究,Abstract,in summary,0.0,0.0,0,27,
+研究,Abstract,in conclusion,0.0,0.0,0,27,
+研究,Abstract,for the first time,0.027,0.0,0,27,
+研究,Abstract,novel,0.0541,0.0244,1,27,G05
+研究,Abstract,excellent,0.1081,0.0511,2,27,G01 G08
+研究,Abstract,significantly,0.1892,0.1447,4,27,G07 G12 G15 G21
+研究,Abstract,superior,0.0811,0.0,0,27,
+研究,Abstract,were prepared,0.0,0.0,0,27,
+研究,Abstract,was prepared,0.0,0.0,0,27,
+研究,Abstract,was used,0.0,0.0,0,27,
+研究,Abstract,were used,0.0,0.0,0,27,
+研究,Abstract,was performed,0.0,0.0,0,27,
+研究,Abstract,were performed,0.0,0.0,0,27,
+研究,Abstract,schematic illustration,0.0,0.0,0,27,
+研究,Abstract,electrochemical performance,0.0541,0.0475,2,27,G02 G09
+研究,Abstract,working mechanism,0.0541,0.0429,2,27,G04 G05
+研究,Abstract,practical application(?:s)?,0.0541,0.0476,2,27,G01 G03
+研究,Abstract,wider application(?:s)?,0.2162,0.2931,8,27,G04 G05 G07 G10 G12 G18 N01 N03
+研究,Introduction,herein,0.6757,0.8924,24,27,G01 G02 G03 G04 G05 G07 G09 G10 G11 G12 G13 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,"herein, we",0.6486,0.8602,23,27,G01 G02 G03 G04 G05 G07 G09 G10 G11 G13 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,"herein, we report",0.3784,0.4775,14,27,G01 G02 G03 G04 G05 G07 G09 G15 G16 G21 G22 G24 N02 N03
+研究,Introduction,in this work,0.1622,0.0368,1,27,G14
+研究,Introduction,this work,0.4324,0.3406,9,27,G11 G12 G13 G14 G16 G17 G22 G24 N01
+研究,Introduction,we,0.9189,0.971,26,27,G01 G02 G03 G04 G05 G07 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,our,0.5946,0.5873,14,27,G02 G05 G09 G15 G16 G18 G19 G21 G22 G23 G24 G25 N02 N03
+研究,Introduction,is expected to,0.5405,0.7773,20,27,G02 G03 G04 G09 G11 G12 G13 G14 G15 G16 G17 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,are expected to,0.1351,0.187,5,27,G07 G09 G10 G17 G25
+研究,Introduction,expected to,0.6216,0.8827,23,27,G02 G03 G04 G07 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,is anticipated to,0.0,0.0,0,27,
+研究,Introduction,provide,0.6757,0.7208,19,27,G01 G03 G07 G08 G09 G10 G12 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 N01 N02
+研究,Introduction,general,0.5405,0.6515,17,27,G02 G05 G07 G10 G11 G12 G14 G16 G17 G18 G19 G21 G22 G23 G24 G25 N02
+研究,Introduction,guidance,0.1622,0.2328,6,27,G11 G12 G13 G17 G19 G24
+研究,Introduction,strategy,0.7027,0.7336,20,27,G02 G03 G04 G05 G07 G08 G09 G10 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N02
+研究,Introduction,based on,0.8649,0.7874,22,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G15 G17 G18 G20 G21 G23 G24 G25 N01 N02
+研究,Introduction,due to,0.8919,0.8874,24,27,G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,using,0.5676,0.6477,17,27,G03 G04 G05 G07 G08 G13 G14 G15 G16 G17 G18 G19 G21 G22 G25 N01 N03
+研究,Introduction,by using,0.1351,0.1447,4,27,G13 G16 G17 G19
+研究,Introduction,enabled by,0.0541,0.064,2,27,G05 G17
+研究,Introduction,realiz(?:e|ing|ed|ation),0.3514,0.4657,12,27,G02 G08 G09 G14 G15 G16 G17 G19 G21 G22 G25 N02
+研究,Introduction,achiev(?:e|ed|ing|ement),0.6757,0.7721,20,27,G01 G02 G03 G04 G05 G08 G09 G14 G15 G16 G17 G18 G19 G21 G22 G24 G25 N01 N02 N03
+研究,Introduction,hinder(?:s|ed|ing)?,0.1081,0.1047,3,27,G09 G16 G20
+研究,Introduction,challeng(?:e|es|ing),0.7568,0.8345,21,27,G01 G02 G03 G08 G09 G11 G12 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,limited by,0.2432,0.2582,7,27,G01 G07 G09 G18 G19 G21 G23
+研究,Introduction,suffer(?:s|ed)? from,0.027,0.029,1,27,G08
+研究,Introduction,however,0.9459,0.9642,26,27,G01 G02 G03 G04 G05 G07 G08 G09 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Introduction,although,0.0541,0.0612,2,27,G08 G12
+研究,Introduction,despite,0.3243,0.4061,11,27,G02 G03 G05 G09 G10 G15 G16 G20 G22 G25 N03
+研究,Introduction,therefore,0.5135,0.5296,14,27,G01 G02 G03 G08 G11 G14 G16 G18 G19 G20 G22 G23 G25 N03
+研究,Introduction,thus,0.8108,0.8449,23,27,G01 G02 G03 G04 G05 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G24 N01 N02 N03
+研究,Introduction,meanwhile,0.2703,0.2875,7,27,G01 G02 G10 G15 G19 G25 N03
+研究,Introduction,furthermore,0.2703,0.2636,6,27,G03 G09 G15 G19 G24 G25
+研究,Introduction,in addition,0.027,0.0545,1,27,G24
+研究,Introduction,accordingly,0.1622,0.2505,6,27,G08 G10 G11 G23 G25 N01
+研究,Introduction,consequently,0.027,0.0396,1,27,G17
+研究,Introduction,for comparison,0.0541,0.0731,2,27,G08 G15
+研究,Introduction,compared with,0.3243,0.3728,10,27,G03 G04 G08 G09 G13 G15 G18 G23 G25 N01
+研究,Introduction,compared to,0.3514,0.4049,11,27,G03 G05 G07 G13 G15 G17 G18 G19 G20 G21 G23
+研究,Introduction,higher than,0.1351,0.1428,5,27,G01 G04 G05 G08 G19
+研究,Introduction,lower than,0.0,0.0,0,27,
+研究,Introduction,as shown in,0.0,0.0,0,27,
+研究,Introduction,as can be seen,0.0,0.0,0,27,
+研究,Introduction,illustrat(?:es|ed|ing),0.0,0.0,0,27,
+研究,Introduction,shows?,0.6486,0.614,18,27,G02 G03 G04 G05 G07 G08 G09 G12 G13 G15 G16 G17 G20 G22 G23 G24 G25 N02
+研究,Introduction,indicat(?:e|es|ed|ing),0.3243,0.2949,9,27,G04 G05 G07 G08 G11 G13 G15 G21 N01
+研究,Introduction,suggest(?:s|ed|ing)?,0.0541,0.0255,1,27,G03
+研究,Introduction,demonstrat(?:e|es|ed|ing),0.4324,0.4565,11,27,G09 G11 G15 G16 G17 G20 G21 G22 G23 G25 N01
+研究,Introduction,confirm(?:s|ed|ing)?,0.0541,0.0395,1,27,G23
+研究,Introduction,can be attributed to,0.027,0.0476,1,27,G21
+研究,Introduction,attributed to,0.1351,0.1565,4,27,G02 G21 G23 N01
+研究,Introduction,consistent with,0.0,0.0,0,27,
+研究,Introduction,to investigate,0.027,0.0,0,27,
+研究,Introduction,to further,0.0811,0.0685,3,27,G01 G03 G07
+研究,Introduction,to demonstrate,0.0541,0.1075,2,27,G21 G25
+研究,Introduction,in order to,0.027,0.0,0,27,
+研究,Introduction,it is worth noting,0.027,0.0336,1,27,G11
+研究,Introduction,it should be noted,0.0,0.0,0,27,
+研究,Introduction,in summary,0.0,0.0,0,27,
+研究,Introduction,in conclusion,0.0,0.0,0,27,
+研究,Introduction,for the first time,0.027,0.0244,1,27,G05
+研究,Introduction,novel,0.1081,0.1531,4,27,G13 G14 G23 N01
+研究,Introduction,excellent,0.1081,0.1004,3,27,G13 G14 G23
+研究,Introduction,significantly,0.3514,0.3816,9,27,G04 G15 G16 G20 G21 G23 G25 N01 N02
+研究,Introduction,superior,0.1892,0.1941,6,27,G02 G05 G08 G14 G21 G23
+研究,Introduction,were prepared,0.027,0.0,0,27,
+研究,Introduction,was prepared,0.0,0.0,0,27,
+研究,Introduction,was used,0.0,0.0,0,27,
+研究,Introduction,were used,0.0,0.0,0,27,
+研究,Introduction,was performed,0.0,0.0,0,27,
+研究,Introduction,were performed,0.0,0.0,0,27,
+研究,Introduction,schematic illustration,0.0,0.0,0,27,
+研究,Introduction,electrochemical performance,0.2973,0.2884,8,27,G03 G09 G12 G13 G14 G17 G23 N03
+研究,Introduction,working mechanism,0.0,0.0,0,27,
+研究,Introduction,practical application(?:s)?,0.1351,0.1226,4,27,G02 G04 G17 G21
+研究,Introduction,wider application(?:s)?,0.1892,0.2391,7,27,G05 G07 G10 G13 G20 G23 N01
+研究,Methods,herein,0.0303,0.0352,1,24,G09
+研究,Methods,"herein, we",0.0303,0.0352,1,24,G09
+研究,Methods,"herein, we report",0.0,0.0,0,24,
+研究,Methods,in this work,0.0,0.0,0,24,
+研究,Methods,this work,0.0,0.0,0,24,
+研究,Methods,we,0.2727,0.1536,4,24,G01 G09 G11 G21
+研究,Methods,our,0.0606,0.0253,1,24,G01
+研究,Methods,is expected to,0.0,0.0,0,24,
+研究,Methods,are expected to,0.0,0.0,0,24,
+研究,Methods,expected to,0.0,0.0,0,24,
+研究,Methods,is anticipated to,0.0,0.0,0,24,
+研究,Methods,provide,0.0303,0.0352,1,24,G09
+研究,Methods,general,0.0303,0.0454,1,24,G17
+研究,Methods,guidance,0.0303,0.0352,1,24,G09
+研究,Methods,strategy,0.0303,0.0213,1,24,G04
+研究,Methods,based on,0.1212,0.0944,2,24,G11 G18
+研究,Methods,due to,0.1515,0.1609,4,24,G05 G11 G21 G22
+研究,Methods,using,1.0,1.0,24,24,G01 G02 G03 G04 G05 G07 G09 G10 G11 G12 G13 G14 G16 G17 G18 G19 G20 G21 G22 G23 G25 N01 N02 N03
+研究,Methods,by using,0.2121,0.2056,5,24,G07 G12 G16 G18 N02
+研究,Methods,enabled by,0.0303,0.0352,1,24,G09
+研究,Methods,realiz(?:e|ing|ed|ation),0.1212,0.1786,4,24,G01 G17 G18 N02
+研究,Methods,achiev(?:e|ed|ing|ement),0.1515,0.2084,4,24,G03 G18 G21 G25
+研究,Methods,hinder(?:s|ed|ing)?,0.0,0.0,0,24,
+研究,Methods,challeng(?:e|es|ing),0.0,0.0,0,24,
+研究,Methods,limited by,0.0303,0.0352,1,24,G09
+研究,Methods,suffer(?:s|ed)? from,0.0,0.0,0,24,
+研究,Methods,however,0.0,0.0,0,24,
+研究,Methods,although,0.0,0.0,0,24,
+研究,Methods,despite,0.0,0.0,0,24,
+研究,Methods,therefore,0.0606,0.0687,1,24,G25
+研究,Methods,thus,0.0909,0.0352,1,24,G09
+研究,Methods,meanwhile,0.0,0.0,0,24,
+研究,Methods,furthermore,0.0303,0.0385,1,24,G11
+研究,Methods,in addition,0.0,0.0,0,24,
+研究,Methods,accordingly,0.0303,0.0,0,24,
+研究,Methods,consequently,0.0,0.0,0,24,
+研究,Methods,for comparison,0.1212,0.1387,4,24,G04 G09 G16 G23
+研究,Methods,compared with,0.0,0.0,0,24,
+研究,Methods,compared to,0.0,0.0,0,24,
+研究,Methods,higher than,0.0606,0.0559,1,24,G19
+研究,Methods,lower than,0.0,0.0,0,24,
+研究,Methods,as shown in,0.0303,0.0253,1,24,G01
+研究,Methods,as can be seen,0.0,0.0,0,24,
+研究,Methods,illustrat(?:es|ed|ing),0.0,0.0,0,24,
+研究,Methods,shows?,0.0303,0.0399,1,24,G22
+研究,Methods,indicat(?:e|es|ed|ing),0.1515,0.1427,4,24,G02 G03 G14 N02
+研究,Methods,suggest(?:s|ed|ing)?,0.0,0.0,0,24,
+研究,Methods,demonstrat(?:e|es|ed|ing),0.1515,0.2303,5,24,G01 G09 G19 G23 G25
+研究,Methods,confirm(?:s|ed|ing)?,0.0,0.0,0,24,
+研究,Methods,can be attributed to,0.0,0.0,0,24,
+研究,Methods,attributed to,0.0,0.0,0,24,
+研究,Methods,consistent with,0.0,0.0,0,24,
+研究,Methods,to investigate,0.0303,0.0193,1,24,G02
+研究,Methods,to further,0.0303,0.0,0,24,
+研究,Methods,to demonstrate,0.0909,0.1164,3,24,G01 G09 G19
+研究,Methods,in order to,0.0606,0.0,0,24,
+研究,Methods,it is worth noting,0.0,0.0,0,24,
+研究,Methods,it should be noted,0.0,0.0,0,24,
+研究,Methods,in summary,0.0,0.0,0,24,
+研究,Methods,in conclusion,0.0,0.0,0,24,
+研究,Methods,for the first time,0.0,0.0,0,24,
+研究,Methods,novel,0.0,0.0,0,24,
+研究,Methods,excellent,0.0303,0.0687,1,24,G25
+研究,Methods,significantly,0.0,0.0,0,24,
+研究,Methods,superior,0.0,0.0,0,24,
+研究,Methods,were prepared,0.8788,0.8215,20,24,G01 G03 G04 G05 G07 G09 G10 G12 G13 G14 G16 G17 G18 G19 G20 G21 G22 G23 N01 N03
+研究,Methods,was prepared,0.3636,0.579,12,24,G05 G09 G10 G12 G17 G18 G19 G21 G23 G25 N01 N02
+研究,Methods,was used,0.8485,0.7718,19,24,G01 G03 G04 G05 G09 G10 G11 G12 G13 G14 G16 G17 G19 G20 G21 G22 G23 G25 N02
+研究,Methods,were used,0.4242,0.4437,11,24,G01 G02 G03 G05 G11 G13 G16 G17 G19 G25 N03
+研究,Methods,was performed,0.2424,0.2198,5,24,G01 G02 G21 G25 N02
+研究,Methods,were performed,0.6061,0.61,15,24,G01 G03 G04 G07 G09 G12 G14 G16 G17 G18 G19 G20 G22 G23 N03
+研究,Methods,schematic illustration,0.0,0.0,0,24,
+研究,Methods,electrochemical performance,0.1515,0.1708,5,24,G02 G04 G13 G14 N01
+研究,Methods,working mechanism,0.0,0.0,0,24,
+研究,Methods,practical application(?:s)?,0.0,0.0,0,24,
+研究,Methods,wider application(?:s)?,0.0,0.0,0,24,
+研究,Results and Discussion,herein,0.3514,0.349,10,27,G01 G02 G03 G09 G15 G16 G18 G20 G21 G23
+研究,Results and Discussion,"herein, we",0.1892,0.1561,5,27,G01 G02 G03 G15 G21
+研究,Results and Discussion,"herein, we report",0.0,0.0,0,27,
+研究,Results and Discussion,in this work,0.2432,0.1682,5,27,G01 G03 G16 G17 G19
+研究,Results and Discussion,this work,0.2973,0.1923,6,27,G01 G03 G13 G16 G17 G19
+研究,Results and Discussion,we,1.0,1.0,27,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,our,0.7838,0.7614,20,27,G01 G02 G03 G05 G07 G10 G11 G14 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02
+研究,Results and Discussion,is expected to,0.4324,0.5678,15,27,G01 G02 G04 G07 G10 G13 G15 G19 G20 G21 G22 G24 G25 N01 N02
+研究,Results and Discussion,are expected to,0.1892,0.2402,6,27,G03 G11 G15 G18 G19 G23
+研究,Results and Discussion,expected to,0.5676,0.7151,19,27,G01 G02 G03 G04 G07 G10 G11 G13 G15 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02
+研究,Results and Discussion,is anticipated to,0.0,0.0,0,27,
+研究,Results and Discussion,provide,0.6486,0.67,19,27,G01 G02 G03 G05 G07 G08 G09 G11 G12 G13 G15 G17 G18 G19 G20 G21 G22 N02 N03
+研究,Results and Discussion,general,0.3784,0.4055,10,27,G11 G13 G14 G16 G17 G18 G19 G21 G23 G24
+研究,Results and Discussion,guidance,0.027,0.0348,1,27,G22
+研究,Results and Discussion,strategy,0.5405,0.6223,17,27,G01 G02 G07 G10 G12 G13 G14 G15 G16 G17 G19 G20 G21 G22 G23 G25 N02
+研究,Results and Discussion,based on,0.9459,0.9005,25,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G18 G19 G20 G21 G22 G23 G24 N01 N02 N03
+研究,Results and Discussion,due to,0.7027,0.6582,18,27,G01 G02 G03 G07 G08 G09 G10 G12 G13 G16 G18 G19 G20 G21 G22 G24 G25 N01
+研究,Results and Discussion,using,0.9459,1.0,27,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,by using,0.2973,0.2949,8,27,G01 G04 G08 G09 G15 G19 G20 N03
+研究,Results and Discussion,enabled by,0.0541,0.0599,1,27,G25
+研究,Results and Discussion,realiz(?:e|ing|ed|ation),0.4865,0.5204,15,27,G02 G03 G05 G07 G09 G10 G12 G14 G15 G16 G19 G22 G23 N01 N02
+研究,Results and Discussion,achiev(?:e|ed|ing|ement),0.6486,0.5919,17,27,G01 G02 G03 G04 G08 G09 G10 G13 G14 G15 G16 G17 G19 G21 G22 G25 N02
+研究,Results and Discussion,hinder(?:s|ed|ing)?,0.1892,0.1355,4,27,G01 G11 G16 G21
+研究,Results and Discussion,challeng(?:e|es|ing),0.2973,0.2741,7,27,G03 G09 G11 G14 G22 G25 N01
+研究,Results and Discussion,limited by,0.1351,0.138,4,27,G02 G08 G16 G25
+研究,Results and Discussion,suffer(?:s|ed)? from,0.0,0.0,0,27,
+研究,Results and Discussion,however,0.6757,0.629,16,27,G01 G04 G07 G09 G10 G11 G13 G15 G17 G21 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,although,0.1622,0.1251,3,27,G16 G21 N02
+研究,Results and Discussion,despite,0.1081,0.1345,4,27,G07 G08 G10 G18
+研究,Results and Discussion,therefore,0.6757,0.649,18,27,G01 G02 G03 G07 G08 G09 G10 G13 G16 G17 G18 G20 G21 G22 G23 G24 N02 N03
+研究,Results and Discussion,thus,0.7297,0.8345,22,27,G01 G02 G03 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 N01 N02 N03
+研究,Results and Discussion,meanwhile,0.4054,0.2828,8,27,G03 G04 G12 G16 G17 G22 G24 N02
+研究,Results and Discussion,furthermore,0.3784,0.4476,10,27,G01 G10 G12 G18 G19 G21 G24 G25 N01 N02
+研究,Results and Discussion,in addition,0.2432,0.1611,5,27,G03 G08 G13 G21 G22
+研究,Results and Discussion,accordingly,0.1081,0.1158,3,27,G08 G16 G24
+研究,Results and Discussion,consequently,0.1892,0.3152,7,27,G11 G13 G17 G25 N01 N02 N03
+研究,Results and Discussion,for comparison,0.3514,0.418,10,27,G05 G09 G11 G16 G18 G20 G23 G24 G25 N01
+研究,Results and Discussion,compared with,0.6486,0.5842,16,27,G01 G02 G03 G04 G08 G09 G12 G14 G16 G17 G18 G23 G24 N01 N02 N03
+研究,Results and Discussion,compared to,0.7838,0.9118,23,27,G03 G05 G07 G08 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,higher than,0.5135,0.3871,12,27,G01 G03 G05 G07 G08 G10 G11 G12 G13 G16 G24 N01
+研究,Results and Discussion,lower than,0.2162,0.1138,3,27,G07 G21 N02
+研究,Results and Discussion,as shown in,0.6216,0.5751,16,27,G01 G02 G03 G04 G07 G12 G13 G14 G15 G17 G18 G19 G21 G22 G24 G25
+研究,Results and Discussion,as can be seen,0.027,0.0,0,27,
+研究,Results and Discussion,illustrat(?:es|ed|ing),0.3243,0.3021,8,27,G02 G09 G13 G15 G17 G19 N01 N02
+研究,Results and Discussion,shows?,0.973,0.9652,26,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,indicat(?:e|es|ed|ing),1.0,1.0,27,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,suggest(?:s|ed|ing)?,0.4865,0.4596,11,27,G01 G13 G14 G16 G18 G19 G21 G23 G24 N02 N03
+研究,Results and Discussion,demonstrat(?:e|es|ed|ing),0.8378,0.8448,22,27,G02 G04 G05 G07 G08 G09 G10 G13 G14 G15 G16 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,confirm(?:s|ed|ing)?,0.7568,0.8361,22,27,G03 G04 G05 G07 G08 G09 G10 G12 G13 G15 G16 G17 G18 G19 G20 G21 G22 G23 G25 N01 N02 N03
+研究,Results and Discussion,can be attributed to,0.1622,0.1262,3,27,G13 G21 G24
+研究,Results and Discussion,attributed to,0.5135,0.4375,11,27,G04 G07 G13 G14 G16 G18 G19 G21 G24 G25 N02
+研究,Results and Discussion,consistent with,0.5946,0.606,16,27,G03 G05 G07 G08 G10 G11 G13 G14 G15 G16 G21 G23 G24 N01 N02 N03
+研究,Results and Discussion,to investigate,0.2703,0.1877,6,27,G04 G09 G12 G13 G14 N02
+研究,Results and Discussion,to further,0.7027,0.7583,20,27,G01 G03 G05 G07 G08 G09 G10 G11 G12 G13 G16 G17 G18 G21 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,to demonstrate,0.3243,0.2904,7,27,G02 G10 G14 G17 G19 G25 N01
+研究,Results and Discussion,in order to,0.2703,0.1213,4,27,G03 G13 G14 G22
+研究,Results and Discussion,it is worth noting,0.1081,0.0578,2,27,G11 G13
+研究,Results and Discussion,it should be noted,0.0,0.0,0,27,
+研究,Results and Discussion,in summary,0.027,0.0,0,27,
+研究,Results and Discussion,in conclusion,0.0541,0.045,2,27,G07 G13
+研究,Results and Discussion,for the first time,0.0,0.0,0,27,
+研究,Results and Discussion,novel,0.027,0.0,0,27,
+研究,Results and Discussion,excellent,0.2703,0.4302,10,27,G01 G08 G09 G17 G19 G21 G24 G25 N01 N02
+研究,Results and Discussion,significantly,0.6216,0.7594,19,27,G02 G04 G05 G11 G12 G13 G14 G15 G16 G17 G18 G19 G21 G23 G24 G25 N01 N02 N03
+研究,Results and Discussion,superior,0.2703,0.262,7,27,G02 G08 G09 G13 G19 G25 N01
+研究,Results and Discussion,were prepared,0.1081,0.0667,3,27,G02 G07 G08
+研究,Results and Discussion,was prepared,0.1081,0.1002,2,27,G21 N01
+研究,Results and Discussion,was used,0.5676,0.567,16,27,G01 G02 G03 G05 G09 G10 G11 G13 G15 G16 G17 G19 G20 G21 G24 N02
+研究,Results and Discussion,were used,0.1351,0.1232,3,27,G17 G19 G22
+研究,Results and Discussion,was performed,0.1622,0.1673,5,27,G07 G08 G09 G12 G24
+研究,Results and Discussion,were performed,0.0811,0.1072,2,27,G24 N01
+研究,Results and Discussion,schematic illustration,0.0,0.0,0,27,
+研究,Results and Discussion,electrochemical performance,0.6216,0.7561,20,27,G01 G02 G03 G04 G08 G09 G10 G12 G13 G14 G15 G17 G18 G19 G20 G21 G23 G24 G25 N03
+研究,Results and Discussion,working mechanism,0.1622,0.1977,6,27,G04 G05 G09 G10 G18 G23
+研究,Results and Discussion,practical application(?:s)?,0.2703,0.2728,7,27,G02 G09 G17 G18 G21 G22 G24
+研究,Results and Discussion,wider application(?:s)?,0.0811,0.0996,3,27,G05 G10 G23
+研究,Conclusion,herein,0.0,0.0,0,27,
+研究,Conclusion,"herein, we",0.0,0.0,0,27,
+研究,Conclusion,"herein, we report",0.0,0.0,0,27,
+研究,Conclusion,in this work,0.1622,0.0908,3,27,G02 G12 G20
+研究,Conclusion,this work,0.5135,0.5204,13,27,G02 G03 G11 G12 G14 G17 G20 G22 G23 G24 G25 N02 N03
+研究,Conclusion,we,0.7568,0.7544,20,27,G01 G04 G05 G07 G09 G10 G11 G13 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01
+研究,Conclusion,our,0.2432,0.3442,8,27,G04 G09 G16 G18 G19 G25 N02 N03
+研究,Conclusion,is expected to,0.5135,0.627,17,27,G03 G04 G05 G07 G10 G11 G12 G14 G15 G16 G17 G18 G20 G22 N01 N02 N03
+研究,Conclusion,are expected to,0.0541,0.0241,1,27,G13
+研究,Conclusion,expected to,0.5676,0.6511,18,27,G03 G04 G05 G07 G10 G11 G12 G13 G14 G15 G16 G17 G18 G20 G22 N01 N02 N03
+研究,Conclusion,is anticipated to,0.0,0.0,0,27,
+研究,Conclusion,provide,0.2973,0.3076,9,27,G05 G07 G08 G10 G11 G14 G16 G22 N03
+研究,Conclusion,general,0.3784,0.3986,11,27,G04 G05 G10 G11 G14 G16 G17 G18 G22 G23 G24
+研究,Conclusion,guidance,0.1081,0.0705,2,27,G11 G14
+研究,Conclusion,strategy,0.6757,0.7428,19,27,G02 G04 G05 G07 G10 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 N01 N02
+研究,Conclusion,based on,0.4595,0.5233,14,27,G01 G03 G04 G05 G08 G10 G12 G15 G18 G19 G22 G23 G25 N03
+研究,Conclusion,due to,0.1622,0.174,4,27,G16 G17 G21 G24
+研究,Conclusion,using,0.3784,0.4849,13,27,G01 G02 G05 G11 G12 G16 G17 G18 G19 G20 G23 G25 N02
+研究,Conclusion,by using,0.0811,0.1205,3,27,G12 G17 G19
+研究,Conclusion,enabled by,0.0811,0.1248,3,27,G09 G19 N02
+研究,Conclusion,realiz(?:e|ing|ed|ation),0.3784,0.56,14,27,G03 G05 G09 G10 G14 G15 G16 G19 G21 G22 G23 G24 G25 N02
+研究,Conclusion,achiev(?:e|ed|ing|ement),0.4054,0.4546,12,27,G01 G02 G03 G07 G14 G15 G16 G19 G21 G24 G25 N02
+研究,Conclusion,hinder(?:s|ed|ing)?,0.0,0.0,0,27,
+研究,Conclusion,challeng(?:e|es|ing),0.0811,0.082,2,27,G01 G25
+研究,Conclusion,limited by,0.027,0.0168,1,27,G02
+研究,Conclusion,suffer(?:s|ed)? from,0.0,0.0,0,27,
+研究,Conclusion,however,0.0,0.0,0,27,
+研究,Conclusion,although,0.0,0.0,0,27,
+研究,Conclusion,despite,0.0,0.0,0,27,
+研究,Conclusion,therefore,0.0,0.0,0,27,
+研究,Conclusion,thus,0.2432,0.2476,7,27,G02 G05 G08 G10 G15 G18 G19
+研究,Conclusion,meanwhile,0.0541,0.0,0,27,
+研究,Conclusion,furthermore,0.0541,0.0597,2,27,G08 G09
+研究,Conclusion,in addition,0.027,0.0,0,27,
+研究,Conclusion,accordingly,0.027,0.0396,1,27,G17
+研究,Conclusion,consequently,0.0,0.0,0,27,
+研究,Conclusion,for comparison,0.0,0.0,0,27,
+研究,Conclusion,compared with,0.0541,0.0395,1,27,G23
+研究,Conclusion,compared to,0.1081,0.1443,4,27,G04 G05 G18 N01
+研究,Conclusion,higher than,0.027,0.0,0,27,
+研究,Conclusion,lower than,0.0,0.0,0,27,
+研究,Conclusion,as shown in,0.0,0.0,0,27,
+研究,Conclusion,as can be seen,0.0,0.0,0,27,
+研究,Conclusion,illustrat(?:es|ed|ing),0.0,0.0,0,27,
+研究,Conclusion,shows?,0.3784,0.2363,7,27,G02 G09 G11 G12 G18 G22 G23
+研究,Conclusion,indicat(?:e|es|ed|ing),0.1081,0.0557,2,27,G01 G11
+研究,Conclusion,suggest(?:s|ed|ing)?,0.0,0.0,0,27,
+研究,Conclusion,demonstrat(?:e|es|ed|ing),0.5135,0.588,17,27,G02 G03 G04 G07 G09 G10 G11 G13 G14 G15 G16 G17 G18 G21 G22 N01 N02
+研究,Conclusion,confirm(?:s|ed|ing)?,0.1081,0.1322,4,27,G04 G16 G17 G20
+研究,Conclusion,can be attributed to,0.0,0.0,0,27,
+研究,Conclusion,attributed to,0.027,0.0,0,27,
+研究,Conclusion,consistent with,0.0,0.0,0,27,
+研究,Conclusion,to investigate,0.027,0.0,0,27,
+研究,Conclusion,to further,0.0541,0.0603,2,27,G07 G23
+研究,Conclusion,to demonstrate,0.0,0.0,0,27,
+研究,Conclusion,in order to,0.0,0.0,0,27,
+研究,Conclusion,it is worth noting,0.0,0.0,0,27,
+研究,Conclusion,it should be noted,0.0,0.0,0,27,
+研究,Conclusion,in summary,0.1622,0.1276,3,27,G08 G15 G24
+研究,Conclusion,in conclusion,0.0541,0.0307,1,27,G09
+研究,Conclusion,for the first time,0.0811,0.0545,1,27,G24
+研究,Conclusion,novel,0.027,0.0,0,27,
+研究,Conclusion,excellent,0.027,0.0,0,27,
+研究,Conclusion,significantly,0.1892,0.2473,7,27,G01 G04 G11 G12 G18 G23 N01
+研究,Conclusion,superior,0.1081,0.0766,2,27,G08 G21
+研究,Conclusion,were prepared,0.0,0.0,0,27,
+研究,Conclusion,was prepared,0.0,0.0,0,27,
+研究,Conclusion,was used,0.027,0.0,0,27,
+研究,Conclusion,were used,0.0,0.0,0,27,
+研究,Conclusion,was performed,0.0,0.0,0,27,
+研究,Conclusion,were performed,0.0,0.0,0,27,
+研究,Conclusion,schematic illustration,0.0,0.0,0,27,
+研究,Conclusion,electrochemical performance,0.2703,0.2234,7,27,G02 G03 G09 G13 G14 G22 G24
+研究,Conclusion,working mechanism,0.027,0.0244,1,27,G05
+研究,Conclusion,practical application(?:s)?,0.0541,0.0603,2,27,G03 G22
+研究,Conclusion,wider application(?:s)?,0.0,0.0,0,27,
+研究,Figure captions,herein,0.0,0.0,0,27,
+研究,Figure captions,"herein, we",0.0,0.0,0,27,
+研究,Figure captions,"herein, we report",0.0,0.0,0,27,
+研究,Figure captions,in this work,0.0,0.0,0,27,
+研究,Figure captions,this work,0.027,0.0348,1,27,G22
+研究,Figure captions,we,0.0,0.0,0,27,
+研究,Figure captions,our,0.1892,0.2989,7,27,G14 G16 G18 G19 G21 G23 N02
+研究,Figure captions,is expected to,0.0,0.0,0,27,
+研究,Figure captions,are expected to,0.0,0.0,0,27,
+研究,Figure captions,expected to,0.0,0.0,0,27,
+研究,Figure captions,is anticipated to,0.0,0.0,0,27,
+研究,Figure captions,provide,0.0541,0.0597,2,27,G08 G09
+研究,Figure captions,general,0.0,0.0,0,27,
+研究,Figure captions,guidance,0.0,0.0,0,27,
+研究,Figure captions,strategy,0.1892,0.2653,6,27,G14 G16 G18 G21 G24 N02
+研究,Figure captions,based on,0.6216,0.6715,19,27,G01 G02 G04 G05 G07 G08 G11 G12 G13 G14 G15 G16 G18 G19 G20 G23 G25 N01 N02
+研究,Figure captions,due to,0.1351,0.0956,4,27,G02 G04 G05 G10
+研究,Figure captions,using,0.4865,0.6339,17,27,G01 G05 G07 G08 G09 G10 G11 G12 G13 G15 G17 G19 G20 G21 G23 G25 N03
+研究,Figure captions,by using,0.0541,0.0777,2,27,G08 G19
+研究,Figure captions,enabled by,0.027,0.0255,1,27,G03
+研究,Figure captions,realiz(?:e|ing|ed|ation),0.1622,0.2072,6,27,G03 G08 G14 G16 G19 G22
+研究,Figure captions,achiev(?:e|ed|ing|ement),0.1081,0.141,4,27,G03 G09 G23 N02
+研究,Figure captions,hinder(?:s|ed|ing)?,0.027,0.0599,1,27,N03
+研究,Figure captions,challeng(?:e|es|ing),0.0,0.0,0,27,
+研究,Figure captions,limited by,0.0,0.0,0,27,
+研究,Figure captions,suffer(?:s|ed)? from,0.0,0.0,0,27,
+研究,Figure captions,however,0.0,0.0,0,27,
+研究,Figure captions,although,0.0,0.0,0,27,
+研究,Figure captions,despite,0.0,0.0,0,27,
+研究,Figure captions,therefore,0.0,0.0,0,27,
+研究,Figure captions,thus,0.1081,0.1491,4,27,G03 G13 G23 N03
+研究,Figure captions,meanwhile,0.027,0.0255,1,27,G03
+研究,Figure captions,furthermore,0.0,0.0,0,27,
+研究,Figure captions,in addition,0.0,0.0,0,27,
+研究,Figure captions,accordingly,0.0,0.0,0,27,
+研究,Figure captions,consequently,0.0,0.0,0,27,
+研究,Figure captions,for comparison,0.0541,0.0,0,27,
+研究,Figure captions,compared with,0.1081,0.1642,4,27,G07 G10 G21 N03
+研究,Figure captions,compared to,0.1622,0.2264,6,27,G05 G08 G16 G19 G23 N01
+研究,Figure captions,higher than,0.0,0.0,0,27,
+研究,Figure captions,lower than,0.0,0.0,0,27,
+研究,Figure captions,as shown in,0.0541,0.0221,1,27,G01
+研究,Figure captions,as can be seen,0.0,0.0,0,27,
+研究,Figure captions,illustrat(?:es|ed|ing),0.0541,0.0617,2,27,G01 G17
+研究,Figure captions,shows?,0.4595,0.4008,11,27,G01 G05 G08 G09 G12 G17 G18 G20 G21 G23 N02
+研究,Figure captions,indicat(?:e|es|ed|ing),0.0541,0.0545,2,27,G03 G08
+研究,Figure captions,suggest(?:s|ed|ing)?,0.0,0.0,0,27,
+研究,Figure captions,demonstrat(?:e|es|ed|ing),0.1892,0.2811,7,27,G07 G16 G17 G18 G21 G23 N01
+研究,Figure captions,confirm(?:s|ed|ing)?,0.0,0.0,0,27,
+研究,Figure captions,can be attributed to,0.0,0.0,0,27,
+研究,Figure captions,attributed to,0.0,0.0,0,27,
+研究,Figure captions,consistent with,0.0,0.0,0,27,
+研究,Figure captions,to investigate,0.0,0.0,0,27,
+研究,Figure captions,to further,0.027,0.0368,1,27,G14
+研究,Figure captions,to demonstrate,0.0,0.0,0,27,
+研究,Figure captions,in order to,0.0,0.0,0,27,
+研究,Figure captions,it is worth noting,0.0,0.0,0,27,
+研究,Figure captions,it should be noted,0.0,0.0,0,27,
+研究,Figure captions,in summary,0.0,0.0,0,27,
+研究,Figure captions,in conclusion,0.0,0.0,0,27,
+研究,Figure captions,for the first time,0.0,0.0,0,27,
+研究,Figure captions,novel,0.0,0.0,0,27,
+研究,Figure captions,excellent,0.027,0.0255,1,27,G03
+研究,Figure captions,significantly,0.0541,0.0412,2,27,G02 G05
+研究,Figure captions,superior,0.027,0.0526,1,27,N01
+研究,Figure captions,were prepared,0.0,0.0,0,27,
+研究,Figure captions,was prepared,0.0,0.0,0,27,
+研究,Figure captions,was used,0.0,0.0,0,27,
+研究,Figure captions,were used,0.0,0.0,0,27,
+研究,Figure captions,was performed,0.0,0.0,0,27,
+研究,Figure captions,were performed,0.0,0.0,0,27,
+研究,Figure captions,schematic illustration,0.8378,0.8819,24,27,G01 G02 G03 G04 G05 G07 G08 G09 G10 G11 G12 G13 G14 G17 G18 G19 G21 G22 G23 G24 G25 N01 N02 N03
+研究,Figure captions,electrochemical performance,0.4054,0.5617,15,27,G04 G05 G07 G09 G10 G11 G13 G14 G16 G17 G19 G20 G24 G25 N03
+研究,Figure captions,working mechanism,0.1081,0.124,4,27,G01 G04 G09 N01
+研究,Figure captions,practical application(?:s)?,0.0,0.0,0,27,
+研究,Figure captions,wider application(?:s)?,0.0,0.0,0,27,
+综述,Abstract,herein,0.5,1.0,1,1,G06
+综述,Abstract,"herein, we",0.5,1.0,1,1,G06
+综述,Abstract,"herein, we report",0.0,0.0,0,1,
+综述,Abstract,in this work,0.0,0.0,0,1,
+综述,Abstract,this work,0.0,0.0,0,1,
+综述,Abstract,we,1.0,1.0,1,1,G06
+综述,Abstract,our,0.5,0.0,0,1,
+综述,Abstract,is expected to,0.0,0.0,0,1,
+综述,Abstract,are expected to,0.0,0.0,0,1,
+综述,Abstract,expected to,0.0,0.0,0,1,
+综述,Abstract,is anticipated to,0.0,0.0,0,1,
+综述,Abstract,provide,0.0,0.0,0,1,
+综述,Abstract,general,0.0,0.0,0,1,
+综述,Abstract,guidance,0.0,0.0,0,1,
+综述,Abstract,strategy,0.5,0.0,0,1,
+综述,Abstract,based on,0.0,0.0,0,1,
+综述,Abstract,due to,1.0,1.0,1,1,G06
+综述,Abstract,using,0.5,1.0,1,1,G06
+综述,Abstract,by using,0.0,0.0,0,1,
+综述,Abstract,enabled by,0.0,0.0,0,1,
+综述,Abstract,realiz(?:e|ing|ed|ation),0.0,0.0,0,1,
+综述,Abstract,achiev(?:e|ed|ing|ement),0.0,0.0,0,1,
+综述,Abstract,hinder(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Abstract,challeng(?:e|es|ing),0.0,0.0,0,1,
+综述,Abstract,limited by,0.0,0.0,0,1,
+综述,Abstract,suffer(?:s|ed)? from,0.0,0.0,0,1,
+综述,Abstract,however,0.0,0.0,0,1,
+综述,Abstract,although,0.0,0.0,0,1,
+综述,Abstract,despite,0.0,0.0,0,1,
+综述,Abstract,therefore,0.0,0.0,0,1,
+综述,Abstract,thus,0.0,0.0,0,1,
+综述,Abstract,meanwhile,0.0,0.0,0,1,
+综述,Abstract,furthermore,0.0,0.0,0,1,
+综述,Abstract,in addition,0.0,0.0,0,1,
+综述,Abstract,accordingly,0.0,0.0,0,1,
+综述,Abstract,consequently,0.0,0.0,0,1,
+综述,Abstract,for comparison,0.0,0.0,0,1,
+综述,Abstract,compared with,0.0,0.0,0,1,
+综述,Abstract,compared to,0.0,0.0,0,1,
+综述,Abstract,higher than,0.0,0.0,0,1,
+综述,Abstract,lower than,0.0,0.0,0,1,
+综述,Abstract,as shown in,0.0,0.0,0,1,
+综述,Abstract,as can be seen,0.0,0.0,0,1,
+综述,Abstract,illustrat(?:es|ed|ing),0.0,0.0,0,1,
+综述,Abstract,shows?,0.5,0.0,0,1,
+综述,Abstract,indicat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Abstract,suggest(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Abstract,demonstrat(?:e|es|ed|ing),0.5,0.0,0,1,
+综述,Abstract,confirm(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Abstract,can be attributed to,0.0,0.0,0,1,
+综述,Abstract,attributed to,0.0,0.0,0,1,
+综述,Abstract,consistent with,0.0,0.0,0,1,
+综述,Abstract,to investigate,0.0,0.0,0,1,
+综述,Abstract,to further,0.0,0.0,0,1,
+综述,Abstract,to demonstrate,0.0,0.0,0,1,
+综述,Abstract,in order to,0.0,0.0,0,1,
+综述,Abstract,it is worth noting,0.0,0.0,0,1,
+综述,Abstract,it should be noted,0.0,0.0,0,1,
+综述,Abstract,in summary,0.0,0.0,0,1,
+综述,Abstract,in conclusion,0.0,0.0,0,1,
+综述,Abstract,for the first time,0.0,0.0,0,1,
+综述,Abstract,novel,0.0,0.0,0,1,
+综述,Abstract,excellent,0.0,0.0,0,1,
+综述,Abstract,significantly,0.0,0.0,0,1,
+综述,Abstract,superior,0.0,0.0,0,1,
+综述,Abstract,were prepared,0.0,0.0,0,1,
+综述,Abstract,was prepared,0.0,0.0,0,1,
+综述,Abstract,was used,0.0,0.0,0,1,
+综述,Abstract,were used,0.0,0.0,0,1,
+综述,Abstract,was performed,0.0,0.0,0,1,
+综述,Abstract,were performed,0.0,0.0,0,1,
+综述,Abstract,schematic illustration,0.0,0.0,0,1,
+综述,Abstract,electrochemical performance,0.0,0.0,0,1,
+综述,Abstract,working mechanism,0.0,0.0,0,1,
+综述,Abstract,practical application(?:s)?,0.0,0.0,0,1,
+综述,Abstract,wider application(?:s)?,0.0,0.0,0,1,
+综述,Introduction,herein,0.0,0.0,0,1,
+综述,Introduction,"herein, we",0.0,0.0,0,1,
+综述,Introduction,"herein, we report",0.0,0.0,0,1,
+综述,Introduction,in this work,0.0,0.0,0,1,
+综述,Introduction,this work,0.0,0.0,0,1,
+综述,Introduction,we,1.0,1.0,1,1,G06
+综述,Introduction,our,1.0,1.0,1,1,G06
+综述,Introduction,is expected to,0.5,1.0,1,1,G06
+综述,Introduction,are expected to,0.5,1.0,1,1,G06
+综述,Introduction,expected to,1.0,1.0,1,1,G06
+综述,Introduction,is anticipated to,0.0,0.0,0,1,
+综述,Introduction,provide,0.5,0.0,0,1,
+综述,Introduction,general,0.5,0.0,0,1,
+综述,Introduction,guidance,0.0,0.0,0,1,
+综述,Introduction,strategy,0.5,1.0,1,1,G06
+综述,Introduction,based on,0.0,0.0,0,1,
+综述,Introduction,due to,1.0,1.0,1,1,G06
+综述,Introduction,using,0.5,0.0,0,1,
+综述,Introduction,by using,0.0,0.0,0,1,
+综述,Introduction,enabled by,0.0,0.0,0,1,
+综述,Introduction,realiz(?:e|ing|ed|ation),0.0,0.0,0,1,
+综述,Introduction,achiev(?:e|ed|ing|ement),0.5,1.0,1,1,G06
+综述,Introduction,hinder(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Introduction,challeng(?:e|es|ing),0.5,0.0,0,1,
+综述,Introduction,limited by,0.0,0.0,0,1,
+综述,Introduction,suffer(?:s|ed)? from,0.0,0.0,0,1,
+综述,Introduction,however,1.0,1.0,1,1,G06
+综述,Introduction,although,0.0,0.0,0,1,
+综述,Introduction,despite,0.5,1.0,1,1,G06
+综述,Introduction,therefore,1.0,1.0,1,1,G06
+综述,Introduction,thus,1.0,1.0,1,1,G06
+综述,Introduction,meanwhile,0.5,1.0,1,1,G06
+综述,Introduction,furthermore,0.5,0.0,0,1,
+综述,Introduction,in addition,0.0,0.0,0,1,
+综述,Introduction,accordingly,0.0,0.0,0,1,
+综述,Introduction,consequently,0.0,0.0,0,1,
+综述,Introduction,for comparison,0.0,0.0,0,1,
+综述,Introduction,compared with,0.5,1.0,1,1,G06
+综述,Introduction,compared to,0.5,1.0,1,1,G06
+综述,Introduction,higher than,0.5,0.0,0,1,
+综述,Introduction,lower than,0.0,0.0,0,1,
+综述,Introduction,as shown in,0.5,0.0,0,1,
+综述,Introduction,as can be seen,0.0,0.0,0,1,
+综述,Introduction,illustrat(?:es|ed|ing),0.0,0.0,0,1,
+综述,Introduction,shows?,0.0,0.0,0,1,
+综述,Introduction,indicat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Introduction,suggest(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Introduction,demonstrat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Introduction,confirm(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Introduction,can be attributed to,0.0,0.0,0,1,
+综述,Introduction,attributed to,0.0,0.0,0,1,
+综述,Introduction,consistent with,0.0,0.0,0,1,
+综述,Introduction,to investigate,0.5,1.0,1,1,G06
+综述,Introduction,to further,0.0,0.0,0,1,
+综述,Introduction,to demonstrate,0.0,0.0,0,1,
+综述,Introduction,in order to,0.5,1.0,1,1,G06
+综述,Introduction,it is worth noting,0.0,0.0,0,1,
+综述,Introduction,it should be noted,0.0,0.0,0,1,
+综述,Introduction,in summary,0.0,0.0,0,1,
+综述,Introduction,in conclusion,0.0,0.0,0,1,
+综述,Introduction,for the first time,0.0,0.0,0,1,
+综述,Introduction,novel,0.0,0.0,0,1,
+综述,Introduction,excellent,0.5,0.0,0,1,
+综述,Introduction,significantly,0.5,1.0,1,1,G06
+综述,Introduction,superior,0.0,0.0,0,1,
+综述,Introduction,were prepared,0.0,0.0,0,1,
+综述,Introduction,was prepared,0.0,0.0,0,1,
+综述,Introduction,was used,0.0,0.0,0,1,
+综述,Introduction,were used,0.0,0.0,0,1,
+综述,Introduction,was performed,0.0,0.0,0,1,
+综述,Introduction,were performed,0.0,0.0,0,1,
+综述,Introduction,schematic illustration,0.0,0.0,0,1,
+综述,Introduction,electrochemical performance,0.5,1.0,1,1,G06
+综述,Introduction,working mechanism,0.0,0.0,0,1,
+综述,Introduction,practical application(?:s)?,0.5,1.0,1,1,G06
+综述,Introduction,wider application(?:s)?,0.0,0.0,0,1,
+综述,Conclusion,herein,0.0,0.0,0,1,
+综述,Conclusion,"herein, we",0.0,0.0,0,1,
+综述,Conclusion,"herein, we report",0.0,0.0,0,1,
+综述,Conclusion,in this work,0.0,0.0,0,1,
+综述,Conclusion,this work,0.0,0.0,0,1,
+综述,Conclusion,we,1.0,1.0,1,1,G06
+综述,Conclusion,our,0.0,0.0,0,1,
+综述,Conclusion,is expected to,0.5,1.0,1,1,G06
+综述,Conclusion,are expected to,0.0,0.0,0,1,
+综述,Conclusion,expected to,0.5,1.0,1,1,G06
+综述,Conclusion,is anticipated to,0.0,0.0,0,1,
+综述,Conclusion,provide,0.5,0.0,0,1,
+综述,Conclusion,general,0.0,0.0,0,1,
+综述,Conclusion,guidance,0.0,0.0,0,1,
+综述,Conclusion,strategy,0.5,0.0,0,1,
+综述,Conclusion,based on,0.5,0.0,0,1,
+综述,Conclusion,due to,0.5,1.0,1,1,G06
+综述,Conclusion,using,0.5,1.0,1,1,G06
+综述,Conclusion,by using,0.0,0.0,0,1,
+综述,Conclusion,enabled by,0.0,0.0,0,1,
+综述,Conclusion,realiz(?:e|ing|ed|ation),0.0,0.0,0,1,
+综述,Conclusion,achiev(?:e|ed|ing|ement),0.0,0.0,0,1,
+综述,Conclusion,hinder(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Conclusion,challeng(?:e|es|ing),0.0,0.0,0,1,
+综述,Conclusion,limited by,0.0,0.0,0,1,
+综述,Conclusion,suffer(?:s|ed)? from,0.0,0.0,0,1,
+综述,Conclusion,however,0.5,1.0,1,1,G06
+综述,Conclusion,although,0.0,0.0,0,1,
+综述,Conclusion,despite,0.0,0.0,0,1,
+综述,Conclusion,therefore,0.5,0.0,0,1,
+综述,Conclusion,thus,0.0,0.0,0,1,
+综述,Conclusion,meanwhile,0.0,0.0,0,1,
+综述,Conclusion,furthermore,1.0,1.0,1,1,G06
+综述,Conclusion,in addition,0.5,1.0,1,1,G06
+综述,Conclusion,accordingly,0.0,0.0,0,1,
+综述,Conclusion,consequently,0.0,0.0,0,1,
+综述,Conclusion,for comparison,0.0,0.0,0,1,
+综述,Conclusion,compared with,0.0,0.0,0,1,
+综述,Conclusion,compared to,0.5,0.0,0,1,
+综述,Conclusion,higher than,0.0,0.0,0,1,
+综述,Conclusion,lower than,0.0,0.0,0,1,
+综述,Conclusion,as shown in,0.0,0.0,0,1,
+综述,Conclusion,as can be seen,0.0,0.0,0,1,
+综述,Conclusion,illustrat(?:es|ed|ing),0.0,0.0,0,1,
+综述,Conclusion,shows?,0.5,0.0,0,1,
+综述,Conclusion,indicat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Conclusion,suggest(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Conclusion,demonstrat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Conclusion,confirm(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Conclusion,can be attributed to,0.0,0.0,0,1,
+综述,Conclusion,attributed to,0.0,0.0,0,1,
+综述,Conclusion,consistent with,0.0,0.0,0,1,
+综述,Conclusion,to investigate,0.0,0.0,0,1,
+综述,Conclusion,to further,0.0,0.0,0,1,
+综述,Conclusion,to demonstrate,0.0,0.0,0,1,
+综述,Conclusion,in order to,0.5,1.0,1,1,G06
+综述,Conclusion,it is worth noting,0.0,0.0,0,1,
+综述,Conclusion,it should be noted,0.0,0.0,0,1,
+综述,Conclusion,in summary,0.0,0.0,0,1,
+综述,Conclusion,in conclusion,0.0,0.0,0,1,
+综述,Conclusion,for the first time,0.0,0.0,0,1,
+综述,Conclusion,novel,0.5,0.0,0,1,
+综述,Conclusion,excellent,0.0,0.0,0,1,
+综述,Conclusion,significantly,0.0,0.0,0,1,
+综述,Conclusion,superior,0.0,0.0,0,1,
+综述,Conclusion,were prepared,0.0,0.0,0,1,
+综述,Conclusion,was prepared,0.0,0.0,0,1,
+综述,Conclusion,was used,0.0,0.0,0,1,
+综述,Conclusion,were used,0.0,0.0,0,1,
+综述,Conclusion,was performed,0.0,0.0,0,1,
+综述,Conclusion,were performed,0.0,0.0,0,1,
+综述,Conclusion,schematic illustration,0.0,0.0,0,1,
+综述,Conclusion,electrochemical performance,0.0,0.0,0,1,
+综述,Conclusion,working mechanism,0.0,0.0,0,1,
+综述,Conclusion,practical application(?:s)?,0.5,1.0,1,1,G06
+综述,Conclusion,wider application(?:s)?,0.0,0.0,0,1,
+综述,Figure captions,herein,0.0,0.0,0,1,
+综述,Figure captions,"herein, we",0.0,0.0,0,1,
+综述,Figure captions,"herein, we report",0.0,0.0,0,1,
+综述,Figure captions,in this work,0.0,0.0,0,1,
+综述,Figure captions,this work,0.0,0.0,0,1,
+综述,Figure captions,we,0.0,0.0,0,1,
+综述,Figure captions,our,0.0,0.0,0,1,
+综述,Figure captions,is expected to,0.0,0.0,0,1,
+综述,Figure captions,are expected to,0.0,0.0,0,1,
+综述,Figure captions,expected to,0.0,0.0,0,1,
+综述,Figure captions,is anticipated to,0.0,0.0,0,1,
+综述,Figure captions,provide,0.0,0.0,0,1,
+综述,Figure captions,general,0.0,0.0,0,1,
+综述,Figure captions,guidance,0.0,0.0,0,1,
+综述,Figure captions,strategy,0.0,0.0,0,1,
+综述,Figure captions,based on,0.5,1.0,1,1,G06
+综述,Figure captions,due to,0.0,0.0,0,1,
+综述,Figure captions,using,1.0,1.0,1,1,G06
+综述,Figure captions,by using,0.0,0.0,0,1,
+综述,Figure captions,enabled by,0.0,0.0,0,1,
+综述,Figure captions,realiz(?:e|ing|ed|ation),0.0,0.0,0,1,
+综述,Figure captions,achiev(?:e|ed|ing|ement),0.0,0.0,0,1,
+综述,Figure captions,hinder(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Figure captions,challeng(?:e|es|ing),0.0,0.0,0,1,
+综述,Figure captions,limited by,0.0,0.0,0,1,
+综述,Figure captions,suffer(?:s|ed)? from,0.0,0.0,0,1,
+综述,Figure captions,however,0.0,0.0,0,1,
+综述,Figure captions,although,0.0,0.0,0,1,
+综述,Figure captions,despite,0.0,0.0,0,1,
+综述,Figure captions,therefore,0.0,0.0,0,1,
+综述,Figure captions,thus,0.0,0.0,0,1,
+综述,Figure captions,meanwhile,0.0,0.0,0,1,
+综述,Figure captions,furthermore,0.0,0.0,0,1,
+综述,Figure captions,in addition,0.0,0.0,0,1,
+综述,Figure captions,accordingly,0.0,0.0,0,1,
+综述,Figure captions,consequently,0.0,0.0,0,1,
+综述,Figure captions,for comparison,0.0,0.0,0,1,
+综述,Figure captions,compared with,0.0,0.0,0,1,
+综述,Figure captions,compared to,0.0,0.0,0,1,
+综述,Figure captions,higher than,0.0,0.0,0,1,
+综述,Figure captions,lower than,0.0,0.0,0,1,
+综述,Figure captions,as shown in,0.0,0.0,0,1,
+综述,Figure captions,as can be seen,0.0,0.0,0,1,
+综述,Figure captions,illustrat(?:es|ed|ing),0.5,0.0,0,1,
+综述,Figure captions,shows?,0.5,1.0,1,1,G06
+综述,Figure captions,indicat(?:e|es|ed|ing),0.5,0.0,0,1,
+综述,Figure captions,suggest(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Figure captions,demonstrat(?:e|es|ed|ing),0.0,0.0,0,1,
+综述,Figure captions,confirm(?:s|ed|ing)?,0.0,0.0,0,1,
+综述,Figure captions,can be attributed to,0.0,0.0,0,1,
+综述,Figure captions,attributed to,0.0,0.0,0,1,
+综述,Figure captions,consistent with,0.0,0.0,0,1,
+综述,Figure captions,to investigate,0.0,0.0,0,1,
+综述,Figure captions,to further,0.0,0.0,0,1,
+综述,Figure captions,to demonstrate,0.0,0.0,0,1,
+综述,Figure captions,in order to,0.0,0.0,0,1,
+综述,Figure captions,it is worth noting,0.0,0.0,0,1,
+综述,Figure captions,it should be noted,0.0,0.0,0,1,
+综述,Figure captions,in summary,0.0,0.0,0,1,
+综述,Figure captions,in conclusion,0.0,0.0,0,1,
+综述,Figure captions,for the first time,0.0,0.0,0,1,
+综述,Figure captions,novel,0.0,0.0,0,1,
+综述,Figure captions,excellent,0.0,0.0,0,1,
+综述,Figure captions,significantly,0.5,0.0,0,1,
+综述,Figure captions,superior,0.0,0.0,0,1,
+综述,Figure captions,were prepared,0.0,0.0,0,1,
+综述,Figure captions,was prepared,0.0,0.0,0,1,
+综述,Figure captions,was used,0.0,0.0,0,1,
+综述,Figure captions,were used,0.0,0.0,0,1,
+综述,Figure captions,was performed,0.0,0.0,0,1,
+综述,Figure captions,were performed,0.0,0.0,0,1,
+综述,Figure captions,schematic illustration,0.5,1.0,1,1,G06
+综述,Figure captions,electrochemical performance,0.0,0.0,0,1,
+综述,Figure captions,working mechanism,0.0,0.0,0,1,
+综述,Figure captions,practical application(?:s)?,0.0,0.0,0,1,
+综述,Figure captions,wider application(?:s)?,0.0,0.0,0,1,
+综述,Review body,herein,0.0,0.0,0,1,
+综述,Review body,"herein, we",0.0,0.0,0,1,
+综述,Review body,"herein, we report",0.0,0.0,0,1,
+综述,Review body,in this work,0.5,0.0,0,1,
+综述,Review body,this work,0.5,0.0,0,1,
+综述,Review body,we,0.5,0.0,0,1,
+综述,Review body,our,0.5,0.0,0,1,
+综述,Review body,is expected to,0.0,0.0,0,1,
+综述,Review body,are expected to,0.0,0.0,0,1,
+综述,Review body,expected to,0.0,0.0,0,1,
+综述,Review body,is anticipated to,0.0,0.0,0,1,
+综述,Review body,provide,1.0,1.0,1,1,G06
+综述,Review body,general,0.5,0.0,0,1,
+综述,Review body,guidance,0.0,0.0,0,1,
+综述,Review body,strategy,1.0,1.0,1,1,G06
+综述,Review body,based on,1.0,1.0,1,1,G06
+综述,Review body,due to,1.0,1.0,1,1,G06
+综述,Review body,using,1.0,1.0,1,1,G06
+综述,Review body,by using,1.0,1.0,1,1,G06
+综述,Review body,enabled by,0.0,0.0,0,1,
+综述,Review body,realiz(?:e|ing|ed|ation),1.0,1.0,1,1,G06
+综述,Review body,achiev(?:e|ed|ing|ement),1.0,1.0,1,1,G06
+综述,Review body,hinder(?:s|ed|ing)?,0.5,1.0,1,1,G06
+综述,Review body,challeng(?:e|es|ing),1.0,1.0,1,1,G06
+综述,Review body,limited by,0.5,1.0,1,1,G06
+综述,Review body,suffer(?:s|ed)? from,0.0,0.0,0,1,
+综述,Review body,however,1.0,1.0,1,1,G06
+综述,Review body,although,0.5,1.0,1,1,G06
+综述,Review body,despite,0.5,1.0,1,1,G06
+综述,Review body,therefore,1.0,1.0,1,1,G06
+综述,Review body,thus,1.0,1.0,1,1,G06
+综述,Review body,meanwhile,1.0,1.0,1,1,G06
+综述,Review body,furthermore,1.0,1.0,1,1,G06
+综述,Review body,in addition,0.5,1.0,1,1,G06
+综述,Review body,accordingly,0.5,1.0,1,1,G06
+综述,Review body,consequently,0.5,0.0,0,1,
+综述,Review body,for comparison,0.5,1.0,1,1,G06
+综述,Review body,compared with,1.0,1.0,1,1,G06
+综述,Review body,compared to,1.0,1.0,1,1,G06
+综述,Review body,higher than,1.0,1.0,1,1,G06
+综述,Review body,lower than,0.5,1.0,1,1,G06
+综述,Review body,as shown in,0.5,0.0,0,1,
+综述,Review body,as can be seen,0.0,0.0,0,1,
+综述,Review body,illustrat(?:es|ed|ing),0.0,0.0,0,1,
+综述,Review body,shows?,1.0,1.0,1,1,G06
+综述,Review body,indicat(?:e|es|ed|ing),1.0,1.0,1,1,G06
+综述,Review body,suggest(?:s|ed|ing)?,1.0,1.0,1,1,G06
+综述,Review body,demonstrat(?:e|es|ed|ing),1.0,1.0,1,1,G06
+综述,Review body,confirm(?:s|ed|ing)?,0.5,1.0,1,1,G06
+综述,Review body,can be attributed to,0.0,0.0,0,1,
+综述,Review body,attributed to,0.0,0.0,0,1,
+综述,Review body,consistent with,0.0,0.0,0,1,
+综述,Review body,to investigate,0.5,0.0,0,1,
+综述,Review body,to further,0.0,0.0,0,1,
+综述,Review body,to demonstrate,0.5,0.0,0,1,
+综述,Review body,in order to,0.0,0.0,0,1,
+综述,Review body,it is worth noting,0.0,0.0,0,1,
+综述,Review body,it should be noted,0.0,0.0,0,1,
+综述,Review body,in summary,0.0,0.0,0,1,
+综述,Review body,in conclusion,0.0,0.0,0,1,
+综述,Review body,for the first time,0.0,0.0,0,1,
+综述,Review body,novel,0.5,0.0,0,1,
+综述,Review body,excellent,0.0,0.0,0,1,
+综述,Review body,significantly,1.0,1.0,1,1,G06
+综述,Review body,superior,0.0,0.0,0,1,
+综述,Review body,were prepared,0.0,0.0,0,1,
+综述,Review body,was prepared,0.0,0.0,0,1,
+综述,Review body,was used,0.0,0.0,0,1,
+综述,Review body,were used,1.0,1.0,1,1,G06
+综述,Review body,was performed,0.5,0.0,0,1,
+综述,Review body,were performed,0.0,0.0,0,1,
+综述,Review body,schematic illustration,0.5,1.0,1,1,G06
+综述,Review body,electrochemical performance,0.0,0.0,0,1,
+综述,Review body,working mechanism,0.0,0.0,0,1,
+综述,Review body,practical application(?:s)?,0.5,1.0,1,1,G06
+综述,Review body,wider application(?:s)?,0.0,0.0,0,1,
