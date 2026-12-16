@@ -1,0 +1,704 @@
+# Auto detect text files and normalize to LF in the repository
+* text=auto eol=lf
+
+# Explicitly declare text files
+*.md text
+*.py text
+*.yml text
+*.yaml text
+*.json text
+LICENSE text
+.gitignore text
+.gitattributes text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text
+
+# ==============================================================================
+# GEMScript .gitignore
+# Protects against accidentally committing unpublished research data, Origin
+# projects, manuscript files, Python artifacts, and OS/editor clutter.
+# ==============================================================================
+
+# --- Unpublished Manuscripts & Experimental Data (Safety Guard) ---
+*.opju
+*.opj
+*.oggu
+*.ogwu
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.pdf
+*.ris
+*.csv
+*.tsv
+*.dat
+*.txt
+!requirements.txt
+*_backup*
+*.bak
+~$*
+
+# --- Preview Images & Scratch Workspaces ---
+preview_*.png
+scratch/
+tmp/
+temp/
+output/
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS & File System ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Editors & IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Local Secrets & Environment Variables ---
+.env
+.env.*
+!.env.example
+
+# GEMScript 项目交接与维护手册（Maintainer Handover Guide）
+
+> **适用对象**：接手本项目的课题组后续维护者，以及新会话中读取本仓库的 AI Coding Agent。  
+> **阅读顺序建议**：先通读本文件（`HANDOVER.md`），再浏览 `README_zh.md` / `README.md`，随后按需深入阅读三个技能目录中的 `SKILL.md`。读完即可完整掌握项目背景、已落地的工程决策、必须严守的红线及后续迭代维护流程。
+
+---
+
+## 一、项目背景与定位
+
+- **项目名称**：**GEMScript** — *Ge's Energy & Materials Manuscript (Skill)*
+- **所属课题组**：贵州大学葛翔教授课题组（Ge Research Group, Guizhou University）
+- **核心目标**：面向**电化学储能与材料科学**科研写作场景，沉淀一套可复用、可演进、可直接被 AI Agent 调用的标准化 `SKILL.md` 技能库，打通“**OriginPro 自动化数据处理与绘图 → 顶刊英文论文构思与撰写 → 魔鬼审稿人级逻辑与图文自查**”全链路闭环。
+- **核心设计哲学**：
+  1. **真实代表作驱动，拒绝泛化模板**：所有写作框架与语言规范均抽象提炼自课题组已公开发表的 5 篇代表作（严格遵循“只提炼抽象结构与风格规律，不抄袭原句”原则）。
+  2. **“写”与“审”职责分离**：刻意将 `energy-materials-paper-writing`（作者视角：搭框架、写初稿）与 `逻辑自查`（魔鬼审稿人视角：先读图后挑刺、查热力学与图文硬伤、去 AI 套话）拆为两个独立技能，避免单一提示词产生“自我讨好”盲区。
+  3. **先修数据与图，再定稿正文**：将实战中踩坑验证过的 Python + Origin COM (`win32com`) + LabTalk 绘图工程规范独立沉淀为 `origin-scientific-plotting`，从源头根治曲线错位、基线与邻峰干扰、图例碰撞及后台进程锁死问题。
+  4. **公开技能库与私有科研数据严格物理隔离**：本仓库仅存放脱敏后的通用方法论与自动化规范，**绝不存放任何未发表论文正文、原始实验数据、`.opju`/`.docx` 文件或个人本地路径**。
+
+---
+
+## 二、当前版本状态与文件总览（`v1.0.0` 发布就绪基线）
+
+当前仓库根目录位于技能目录（例如 `~/.gemini/config/skills/`），已完整完成 `v1.0.0` 上线前的全部文档、协议、防误传与脱敏核验：
+
+```text
+GEMScript/
+├── .gitattributes                         # 统一跨平台 LF 换行符，消除 Windows CRLF 噪声
+├── .gitignore                             # 科研数据防误传护栏（默认屏蔽 .opju/.docx/.xlsx/.pdf/.csv/.txt/备份/临时图）
+├── HANDOVER.md                            # 本交接与维护手册
+├── LICENSE                                # 标准 MIT License（Ge Research Group, Guizhou University）
+├── README.md                              # 英文主文档（GitHub 默认首页，与中文版通过顶部链接互跳）
+├── README_zh.md                           # 简体中文完整镜像文档
+├── energy-materials-paper-writing/
+│   └── SKILL.md                           # 技能 1：英文论文架构、期刊体裁适配、18 条规则与 8 项终检
+├── origin-scientific-plotting/
+│   └── SKILL.md                           # 技能 2：OriginPro COM + LabTalk 自动化修图规范与双标准管线
+└── 逻辑自查/
+    └── SKILL.md                           # 技能 3：先读图后审稿的 6 维度魔鬼审校与去 AI 润色协议
+```
+
+### 已完成的历史关键决策（维护者务必了解，避免走回头路）
+
+| 决策项 | 当前落地状态 | 背后原因 |
+| :--- | :--- | :--- |
+| **双文件双语 README** | 拆分为 `README.md`（英）+ `README_zh.md`（中），顶部一键互跳 | 单文件堆叠双语会导致所有章节标题降级（`H2→H3→H4`），视觉层级变扁；双文件结构既符合 GitHub 开源惯例，又保留清晰的 `H1 → H2 → H3` 卡片式排版。 |
+| **严格 5 篇文献溯源** | 全库仅标注实际提供全文并提炼学习的 **5 篇葛翔教授课题组代表作** | 早期草稿曾顺带提及未提供原文的同类期刊（AFM / Nano Lett. / CEJ），经核查已彻底删除。**严禁凭空添加未实际学习过的期刊名或参考文献**。 |
+| **全库保密脱敏** | 三个 `SKILL.md` 中的示例已全部替换为通用占位符（如 `Base-AddA`、`S1`） | 防止课题组未发表体系名称、实验室样品代号或本机绝对路径随公开仓库外泄。 |
+| **安全 `.gitignore`** | 默认屏蔽 `.opju/.opj/.docx/.xlsx/.pdf/.ris/.csv/.txt` 等科研常见文件（仅放行 `requirements.txt`） | 防止维护者在技能目录附近临时测试脚本或论文时，通过 `git add .` 误将未发表科研资料推上 GitHub。 |
+
+### 首次推送 GitHub 前唯一待办项（Launch Checklist）
+在执行首次 `git push` 前，请完成以下 3 项（均无需改动技能正文）：
+1. **替换仓库占位符**：将 `README.md` 与 `README_zh.md` 中的 `<your-username>` 替换为实际的 GitHub 用户名或课题组组织名（共 4 处：`git clone` 命令与 `BibTeX` 引用链接）。
+2. **填写 GitHub 右侧栏 About 信息**：
+   - **Description（双语精简版，166 字符）**：
+     `GEMScript: AI Agent Skills for energy & materials manuscript writing, logic auditing & OriginPro plotting (Xiang Ge's group) | 能源材料论文写作、逻辑自查与Origin绘图技能库`
+   - **Topics**：
+     `agent-skills`, `scientific-writing`, `electrochemistry`, `energy-storage`, `materials-science`, `supercapacitors`, `batteries`, `originpro`, `academic-writing`, `ai-agent`
+3. **推送前核验 `git status`**：确认暂存区仅包含上述 9 个白名单文件，无任何 `.opju`/`.docx`/图片/临时脚本混入。
+
+---
+
+## 三、已验证的 5 篇核心学习文献源（严禁随意改动或臆造）
+
+当前 `energy-materials-paper-writing`、`README.md` 与 `README_zh.md` 中的期刊体裁与文献源严格一一对应以下 5 篇代表作（通讯作者以 `*` 标注）：
+
+1. **X. Ge**, S. Cao, Z. Lv, Z. Zhu, Y. Tang, H. Xia, H. Zhang, J. Wei, W. Zhang, Y. Zhang, Y. Zeng, X. Chen, "Mechano-Graded Electrodes Mitigate the Mismatch between Mechanical Reliability and Energy Density for Foldable Lithium-Ion Batteries," *Advanced Materials*, **2022**, *34*, 2206797. DOI: `10.1002/adma.202206797`
+2. X. Yan, T. Li, Y. Xiong, **X. Ge**\*, "Synchronized ion and electron transfer in a blue T-Nb₂O₅₋ₓ with solid-solution-like process for fast and high volumetric charge storage," *Energy Storage Materials*, **2021**, *36*, 213–221. DOI: `10.1016/j.ensm.2020.12.031`
+3. X. Yan, Y. He, X. Liu, S. Jing, J. Guan, W. Gao, S. Ray, Y. Xiong, T. Li, **X. Ge**\*, "Deterministic Effect of the Solid-State Diffusion Energy Barrier for a Charge Carrier on the Self-Discharge of Supercapacitors," *ACS Energy Letters*, **2023**, *8*(5), 2376–2384. DOI: `10.1021/acsenergylett.3c00453`
+4. S. Jing, X. Yan, Y. Xiong, T. Li, J. Xiong, T. Hu, Z. Wang, L. Lou, **X. Ge**\*, "Regulating the synergy coefficient of composite materials for alleviating self-discharge of supercapacitors," *Journal of Energy Chemistry*, **2023**, *84*, 34–40. DOI: `10.1016/j.jechem.2023.05.019`
+5. X. Liu, C. Chen, H. Ren, Y. Long, Q. Guo, L. Yang, **X. Ge**\*, "Suppressing self-discharge of vanadium based Na-supercapacitor based on conjugated device configuration," *Journal of Energy Storage*, **2026**, *172*, 123010. DOI: `10.1016/j.est.2026.123010`
+
+---
+
+## 四、维护必须严守的四条红线（Repository Invariants）
+
+任何人工修改或 AI Agent 自动更新，在提交（Commit / PR）前必须满足以下四条硬约束：
+
+1. **零未发表信息泄露（Confidentiality Gate）**
+   - 严禁写入任何未发表体系名称、具体配方比例、未公开实验数据、实验室样品代号、个人绝对路径（如 `C:\Users\...`）或个人邮箱/云盘链接；
+   - 每次提交前务必运行脱敏扫描（见第六节命令）。
+2. **100% 文献与功能可溯源（Zero-Hallucination Gate）**
+   - 只有当新论文全文被实际导入并完成结构提炼后，才可将其对应期刊与完整引文加入 `SKILL.md` 及中英 `README`；
+   - 引文的作者、年份、卷期、页码/文章号与 DOI 必须从原始 PDF 逐字核对，严禁凭记忆补全。
+3. **中英文文档与规范同步（Parity Gate）**
+   - 只要改动了任意 `SKILL.md` 的核心功能、新增了技能或新增了文献源，必须同步更新 `README.md` 与 `README_zh.md`，保持标题层级（`H1 → H2 → H3`）与卡片格式一致；
+   - 每个 `SKILL.md` 顶部必须保留合法的 YAML Frontmatter（`name` 与 `description` 字段完整，避免破坏 AI Agent 的自动发现机制）。
+4. **Origin 与 Word 自动化安全原则不可削弱（Safety Gate）**
+   - 扩展 `origin-scientific-plotting/SKILL.md` 时，不得删除“修改前自动备份”“1D 逐列 `SetData` 写入”“`app.Load(path, False)`”“`atexit` 清理 COM 进程”及“交付前 8 项视觉核验”五项底层安全约束；
+   - 维护 `逻辑自查/SKILL.md` 与 `energy-materials-paper-writing/SKILL.md` 时，必须保留「`.docx` 安全回写与 OOXML 校验铁律」（严禁裸 `ElementTree.tostring()` 丢弃原 `<w:document>` 命名空间声明或引入 `ns\d+:` 前缀导致 Word 弹窗报错）。
+
+---
+
+## 五、分场景维护与迭代标准作业流程（SOP）
+
+### 场景 A：课题组发表新代表作 → 更新 `energy-materials-paper-writing`
+1. **输入准备**：收集新发表论文的正式版 PDF（必须是已发表/公开文献）。
+2. **抽象提炼（严禁抄袭）**：仅提取该期刊的标题层级、Experimental 位置、Figure 1 定位、论证逻辑链与句式/过渡特点（不得复制超过 15 个连续词的原文）。
+3. **同步改动清单**：
+   - 更新 `energy-materials-paper-writing/SKILL.md` 第 2 节「目标期刊体裁适配指南」及对应规则；
+   - 在 `README.md` 与 `README_zh.md` 的「Representative Literature Sources / 核心学习与提炼文献源」中按统一卡片格式追加经原文核对的完整引文与 DOI；
+   - 同步更新本交接文档第三节文献源列表。
+
+### 场景 B：收到真实审稿人意见 → 反哺更新 `逻辑自查`
+1. **问题抽象化**：将审稿人提出的具体质疑（如机制边界、表征缺口、单位口径、控制变量争议）脱敏并抽象为**通用排雷规则**（去除具体材料与样品代号）。
+2. **归类写入 `逻辑自查/SKILL.md`**：
+   - 物理/热力学漏洞或超证据断言 → 写入**维度 1**；
+   - 段落逻辑与主次失衡 → 写入**维度 2**；
+   - 图表/单位/拟合口径错配 → 写入**维度 3**；
+   - 高频审稿追问与前置一句式封堵 → 写入**维度 4**；
+   - 语言表达与 AI 套话问题 → 写入**维度 5**。
+3. **后续规划**：可在本技能内新增「审稿意见回复（Response to Reviewers）结构化模块」，覆盖大修返稿阶段。
+
+### 场景 C：新增常用科研绘图类型 → 扩展 `origin-scientific-plotting`
+1. **实战验证先行**：先在本地临时目录（`scratch/`）用真实 `.opju` 跑通完整的 Python + `win32com` + LabTalk 脚本，并经 `expGraph` 视觉核验无文字碰撞、无数据截断。
+2. **提炼脱敏工作流**：将脚本中验证通过的参数模式（坐标轴配置、拟合模型、图层布局、注意事项）提炼为「工作流 C / D ...」写入 `origin-scientific-plotting/SKILL.md` 第 3 节（确保示例命名全部脱敏为 `Sample-A / Base` 等通用代号）。
+3. **优先推荐扩展方向**：
+   - **工作流 C**：EIS（Nyquist / Bode 图与等效电路拟合及高频区局部放大 Inset）；
+   - **工作流 D**：Ragone 图（双对数坐标、多篇文献对比数据点与区域阴影标注）；
+   - **工作流 E**：XRD 堆叠对比图（含底栏标准 PDF 卡片竖线）；
+   - **工作流 F**：FTIR / XPS 基线扣除与多峰分峰拟合。
+
+### 场景 D：新增独立技能模块（例如 `response-to-reviewers`）
+1. 在仓库根目录创建 `<skill-name>/SKILL.md`，顶部包含标准 YAML Frontmatter（`name`、`description`）。
+2. 同步更新 `README.md` 与 `README_zh.md` 中的徽章计数（`3 Skills` → `4 Skills`）、Mermaid 流程图、技能总览表、技能亮点与仓库目录树。
+3. 更新本文件（`HANDOVER.md`）的仓库文件清单。
+
+---
+
+## 六、提交前自检清单与快捷命令
+
+每次维护更新准备提交（Commit / Release）前，请依次完成以下核查：
+
+1. **关键词脱敏复扫**（Windows PowerShell 示例，可根据近期在研课题补充自定义敏感词）：
+   ```powershell
+   Select-String -Path '*.md','*\SKILL.md' -Pattern 'C:\\Users|Desktop|@gmail\.com|@qq\.com|未发表关键词1|样品代号1'
+   ```
+   确认返回为空（或仅为无害英文单词子串）。
+2. **YAML Frontmatter 与链接完整性检查**：
+   - 确认每个 `SKILL.md` 以 `---` 开头并包含 `name:` 与 `description:`；
+   - 确认 `README.md` 与 `README_zh.md` 中的相对路径链接（如 `./energy-materials-paper-writing/SKILL.md`）准确无死链。
+3. **Git 状态核验**：
+   ```powershell
+   git status
+   git diff --stat
+   ```
+   确认无 `.opju`、`.docx`、`.pdf`、`.csv`、临时 PNG 或大体积二进制文件进入暂存区。
+4. **版本管理建议**：
+   - 遵循语义化版本号：`v1.0.0`（初始发布）→ `v1.1.0`（新增绘图工作流或审稿回复模块）→ `v1.1.1`（规则微调与勘误）；
+   - 建议从 `v1.1.0` 起新增 `CHANGELOG.md` 记录每次迭代的增删要点，便于导师快速审阅演进脉络。
+
+---
+
+## 七、新 AI Agent 快速接手提示词（可直接复用）
+
+当你开启一个新的 AI 对话窗口准备维护或升级 `GEMScript` 时，可直接发送以下提示词让新 Agent 零成本接管上下文：
+
+> “请先阅读当前技能仓库根目录下的 `HANDOVER.md`、`README_zh.md` 以及三个子目录中的 `SKILL.md`。严格遵循 `HANDOVER.md` 第四节的四条红线（零未发表信息泄露、100% 文献可溯源、中英 README 同步、Origin 安全约束不削弱）。接下来我需要完成的维护任务是：【填写本次更新内容】。”
+
+MIT License
+
+Copyright (c) 2026 GEMScript Contributors (Ge Research Group, Guizhou University)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# GEMScript — Ge's Energy & Materials Manuscript (Skill)
+
+> **AI Agent Skills for electrochemical energy storage & materials science**: automated OriginPro plotting, top-journal English manuscript drafting, and devil's-advocate logic & figure–text auditing.
+
+[![Project](https://img.shields.io/badge/Project-GEMScript-1d4ed8.svg)](#about)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-3%20Skills-0284c7.svg)](#skills-overview)
+[![Domain](https://img.shields.io/badge/Domain-Electrochemical%20Energy%20Storage%20%26%20Materials-0f766e.svg)](#training-corpus--representative-literature-sources)
+[![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#license)
+
+**English** | [简体中文](./README_zh.md)
+
+---
+
+## About
+
+**GEMScript** (*Ge's Energy & Materials Manuscript (Skill)*) is an open-source collection of modular **AI Agent Skills** engineered for researchers in **electrochemical energy storage and materials science**—spanning batteries, supercapacitors, electrolyte design, electrode engineering, self-discharge mechanisms, and intercalation pseudocapacitance.
+
+Unlike generic academic writing prompts, GEMScript distills peer-reviewed publication patterns from **Prof. Xiang Ge's research group (Guizhou University)** into executable `SKILL.md` specifications:
+
+- **Top-Journal Domain Grounding**: Encodes structural blueprints, evidence chains, and stylistic discipline extracted directly from published articles in *Adv. Mater.*, *Energy Storage Mater.*, *ACS Energy Lett.*, *J. Energy Chem.*, and *J. Energy Storage*.
+- **Figure-First Forensic Rigor**: Enforces verification of raw figures, SI tables, units, and physical/thermodynamic boundaries before editing prose—eliminating ungrounded speculation and AI-generated filler.
+- **Reproducible Scientific Plotting**: Automates publication-grade OriginPro (`.opju`) data processing and figure assembly via Python `win32com` + LabTalk with built-in backups and visual delivery checklists.
+
+---
+
+## Workflow Overview
+
+```mermaid
+flowchart LR
+    A["Raw Experimental Data & .opju"] --> B["origin-scientific-plotting<br/>Baseline, Deconvolution, LSV/CV/GCD/Ragone, Insets"]
+    B --> C["energy-materials-paper-writing<br/>Journal Adaptation, 6-Stage Logic Chain, Academic Prose"]
+    C --> D["逻辑自查<br/>6-Dimension Devil's-Advocate Audit & De-AI Polish"]
+    D -- "Figure / Data Mismatch Found" --> B
+    D -- "Passed All Checks" --> E["Submission-Ready Manuscript, SI & Origin Figures"]
+```
+
+---
+
+## Skills Overview
+
+| Skill | Specification | Core Role | Primary Triggers / Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Energy & Materials Paper Writing** | [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md) | End-to-end English manuscript structuring, drafting, and journal-style polishing | Drafting outlines, Abstract, Introduction, Results & Discussion, and Conclusions targeting *Adv. Mater.*, *Energy Storage Mater.*, *J. Energy Chem.*, *ACS Energy Lett.*, and *J. Energy Storage* |
+| **逻辑自查 (Logic & Forensic Audit)** | [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md) | Devil's-advocate paragraph-by-paragraph scientific logic audit, figure–text verification, and de-AI polishing | Auditing drafts for overclaiming, physical/thermodynamic flaws, paragraph balance, reviewer traps, and side-by-side EN/ZH revision |
+| **Origin Scientific Plotting** | [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md) | Automated data processing and publication-grade OriginPro (`.opju`) graph generation via Python + `win32com` + LabTalk | Raman baseline & multi-peak deconvolution, LSV/CV/GCD/EIS/Ragone plotting, zoomed insets, legend/naming standardization |
+
+---
+
+## Skill Highlights
+
+### 1. `energy-materials-paper-writing`
+*Guidebook: [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md)*
+
+- **Journal Genre Adaptation**: Distinct structural templates for flagship materials journals (*Adv. Mater.*), energy-chemistry full articles (*Energy Storage Mater.*, *J. Energy Chem.*, *J. Energy Storage*), and rapid letters (*ACS Energy Lett.*).
+- **Proven Section Blueprints**:
+  - **Abstract**: 6-step funnel (150–220 words).
+  - **Introduction**: 3–4 paragraph inverted pyramid with trade-off / decoupling framing (no author-by-author laundry lists).
+  - **Results & Discussion**: 6-stage evidence chain (`Model → Simulation → Synthesis/Control Parity → Half-Cell → Full-Device & Mechanism → Standardized Benchmarking & Practical Demo`).
+  - **Conclusion**: Single-paragraph 4-step synthesis (120–180 words).
+- **Language Discipline & Pre-Submission Checklist**: Functional tense allocation, active/passive voice ratios, sentence-length rhythm (20–26 words average), 18 core writing rules, and an 8-point self-check list.
+
+### 2. `逻辑自查` (Scientific Logic & Forensic Audit)
+*Guidebook: [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md)*
+
+- **Figure-First Forensic Protocol**: Always inspects source figures, SI plots, fitting tables, and prior sections before auditing prose—eliminating silent figure–text mismatches.
+- **Six Audit Dimensions**:
+  - **Physical & Thermodynamic Rigor**: Flags conceptual boundary errors, unmeasured overclaiming (e.g., asserting unmeasured viscosity, rheology, or CEI/SEI), and symmetric thermodynamic contradictions.
+  - **Structural Independence & Flow**: Enforces one clear sub-argument per paragraph, balanced main-vs-SI emphasis, and closed-loop argument transitions.
+  - **Forensic Figure–Text Consistency**: Checks curve colors, legend assignments, units (`m` vs. `M`, `μA` vs. `mA`, `Voltage` vs. `Potential`), R² values, subpanel order, and ghost methods.
+  - **Pre-Emptive Reviewer Defense**: Standardizes electrode naming, mathematical inequality direction for negative binding energies, and one-sentence shields for common reviewer questions.
+  - **De-AI Academic Prose**: Removes theatrical filler phrases, adverb crutches (`Crucially,`, `Notably,`, `Remarkably,`), and repetitive `To + verb` paragraph openings.
+  - **Standardized Delivery**: Outputs a severity-ranked issue list, side-by-side revised English + Chinese translation, and explicit author-confirmation items before modifying manuscript files.
+
+### 3. `origin-scientific-plotting`
+*Guidebook: [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md)*
+
+- **Safe Non-Destructive Automation**: Auto-backups before touching source `.opju` files, isolates processing in temporary workspace folders, runs visual preview checks, and prevents background `Origin64.exe` zombie locks via clean `atexit` COM shutdown.
+- **Battle-Tested COM & LabTalk Engineering Rules**: 1D column-wise data injection (zero transposition bugs), explicit X/Y column typing, strict short-name rules, publication-grade Arial bold enclosed axes, pixel-aligned native legends, semi-transparent filled peaks, and collision-free dual-layer zoomed insets.
+- **Standardized Workflows**:
+  - **Workflow A**: Raman linear baseline anchoring + wide-range simultaneous Pseudo-Voigt/Gaussian deconvolution + dual main/SI figure delivery.
+  - **Workflow B**: Forensic LSV / electrochemical stability window verification, forward-scan extraction, unified naming/color palette, and main + zoomed inset layout.
+- **Delivery Verification**: 8-point visual & data checklist executed prior to saving the final `.opju`.
+
+---
+
+## Training Corpus & Representative Literature Sources
+
+The manuscript blueprints, argumentation chains, and stylistic discipline in **GEMScript** were distilled from the following representative publications of **Prof. Xiang Ge's research group (Guizhou University)** (*corresponding author marked with* `*`):
+
+### 1. *Advanced Materials* (2022) — Flagship Materials Framing
+*DOI: [`10.1002/adma.202206797`](https://doi.org/10.1002/adma.202206797)*
+
+- **Citation**: **X. Ge**, S. Cao, Z. Lv, Z. Zhu, Y. Tang, H. Xia, H. Zhang, J. Wei, W. Zhang, Y. Zhang, Y. Zeng, X. Chen, "Mechano-Graded Electrodes Mitigate the Mismatch between Mechanical Reliability and Energy Density for Foldable Lithium-Ion Batteries," *Advanced Materials*, **2022**, *34*, 2206797.
+- **Distilled Paradigm**: Flagship journal framing, quantitative trade-off / figure-of-merit (FOM) decoupling, and mechanics-to-electrochemistry multiphysics narrative.
+
+### 2. *Energy Storage Materials* (2021) — Energy Materials Full Article
+*DOI: [`10.1016/j.ensm.2020.12.031`](https://doi.org/10.1016/j.ensm.2020.12.031)*
+
+- **Citation**: X. Yan, T. Li, Y. Xiong, **X. Ge**\*, "Synchronized ion and electron transfer in a blue T-Nb₂O₅₋ₓ with solid-solution-like process for fast and high volumetric charge storage," *Energy Storage Materials*, **2021**, *36*, 213–221.
+- **Distilled Paradigm**: Full-article section pacing, conceptual naming ("geometrical nano effect"), and rigorous in situ XRD/TEM + half-cell-to-full-cell evidence progression.
+
+### 3. *ACS Energy Letters* (2023) — Rapid Letter Pacing & Physical Model
+*DOI: [`10.1021/acsenergylett.3c00453`](https://doi.org/10.1021/acsenergylett.3c00453)*
+
+- **Citation**: X. Yan, Y. He, X. Liu, S. Jing, J. Guan, W. Gao, S. Ray, Y. Xiong, T. Li, **X. Ge**\*, "Deterministic Effect of the Solid-State Diffusion Energy Barrier for a Charge Carrier on the Self-Discharge of Supercapacitors," *ACS Energy Letters*, **2023**, *8*(5), 2376–2384.
+- **Distilled Paradigm**: High-density Letter structure, physical-model-driven mechanistic storytelling (solid-state diffusion barrier governing self-discharge), and tight sentence economy.
+
+### 4. *Journal of Energy Chemistry* (2023) — Descriptor & Control Parity
+*DOI: [`10.1016/j.jechem.2023.05.019`](https://doi.org/10.1016/j.jechem.2023.05.019)*
+
+- **Citation**: S. Jing, X. Yan, Y. Xiong, T. Li, J. Xiong, T. Hu, Z. Wang, L. Lou, **X. Ge**\*, "Regulating the synergy coefficient of composite materials for alleviating self-discharge of supercapacitors," *Journal of Energy Chemistry*, **2023**, *84*, 34–40.
+- **Distilled Paradigm**: Quantitative descriptor formulation (synergy coefficient), strict control-variable parity across material architectures, and balanced Results & Discussion logic.
+
+### 5. *Journal of Energy Storage* (2026) — Conjugated Device Diagnostics
+*DOI: [`10.1016/j.est.2026.123010`](https://doi.org/10.1016/j.est.2026.123010)*
+
+- **Citation**: X. Liu, C. Chen, H. Ren, Y. Long, Q. Guo, L. Yang, **X. Ge**\*, "Suppressing self-discharge of vanadium based Na-supercapacitor based on conjugated device configuration," *Journal of Energy Storage*, **2026**, *172*, 123010.
+- **Distilled Paradigm**: Conjugated pre-sodiated V₂O₅ Na-supercapacitor device configuration, Conway self-discharge mechanism diagnostics, and standardized electrochemical reporting.
+
+---
+
+## Repository Structure
+
+```text
+GEMScript/
+├── .gitattributes
+├── .gitignore
+├── HANDOVER.md
+├── LICENSE
+├── README.md
+├── README_zh.md
+├── energy-materials-paper-writing/
+│   └── SKILL.md
+├── origin-scientific-plotting/
+│   └── SKILL.md
+└── 逻辑自查/
+    └── SKILL.md
+```
+
+---
+
+## Quick Start
+
+### 1. Install GEMScript
+
+Clone this repository into your AI coding agent's global skills directory (for example, `~/.gemini/config/skills/` or your workspace `.agents/skills/` folder):
+
+```bash
+git clone https://github.com/<your-username>/GEMScript.git ~/.gemini/config/skills
+```
+
+Or copy the individual skill folders (`energy-materials-paper-writing/`, `逻辑自查/`, `origin-scientific-plotting/`) into your existing skills root so each skill remains at `<skills-root>/<skill-name>/SKILL.md`.
+
+### 2. Prerequisites
+
+- **`energy-materials-paper-writing` & `逻辑自查`**: No external software dependencies; works out of the box with any agent supporting the `SKILL.md` specification.
+- **`origin-scientific-plotting`** *(Windows only)*:
+  - Installed **OriginPro** (registered COM automation server)
+  - Python 3.8+ with:
+    ```bash
+    pip install pywin32 numpy scipy
+    ```
+
+---
+
+## Usage Examples
+
+Once installed, the agent automatically discovers and activates the matching skill based on your request, or you can invoke them explicitly:
+
+- **Drafting or Polishing a Manuscript Section** (`energy-materials-paper-writing`):
+  > "Use `energy-materials-paper-writing` to draft Section 3.1 targeting *Energy Storage Materials* based on Fig. 1 and Fig. 2, following the 6-stage evidence chain."
+- **Running a Devil's-Advocate Audit** (`逻辑自查`):
+  > "Apply `逻辑自查` to Section 3 of my manuscript. Check every claim against Fig. 1–4 and SI data, flag any ungrounded speculation or missing citations, and provide revised English with Chinese comparison."
+- **Automating OriginPro Plotting** (`origin-scientific-plotting`):
+  > "Use `origin-scientific-plotting` to perform linear baseline subtraction and 4-peak Gaussian O–H deconvolution on `Raman.opju`, generate both main and SI validation graphs with R² labels, and back up the original file first."
+- **Full Combined Pipeline**:
+  > "First verify and re-plot the LSV and Ragone figures in `.opju` with `origin-scientific-plotting`, then sync the quantitative numbers into Results & Discussion with `energy-materials-paper-writing`, and finally run a full-manuscript pass with `逻辑自查`."
+
+---
+
+## Customization & Contributing
+
+Each skill is defined as a self-contained Markdown specification (`SKILL.md`) with YAML frontmatter (`name` and `description`):
+
+1. Edit any `SKILL.md` directly to add lab-specific naming conventions, journal formatting preferences, or new Origin LabTalk templates.
+2. When contributing new skills or improvements, keep domain rules generalizable (avoid hardcoding unpublished manuscript data or machine-specific local paths).
+
+---
+
+## Citation
+
+If **GEMScript** assists your manuscript preparation or scientific plotting workflow, please acknowledge the repository and cite the relevant domain papers from Prof. Xiang Ge's group listed above:
+
+```bibtex
+@misc{gemscript2026,
+  title  = {GEMScript: Ge's Energy \& Materials Manuscript (Skill)},
+  author = {Ge Research Group, Guizhou University},
+  year   = {2026},
+  howpublished = {\url{https://github.com/<your-username>/GEMScript}}
+}
+```
+
+---
+
+## License
+
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). Feel free to use, adapt, and share for academic research.
+
+# GEMScript — Ge's Energy & Materials Manuscript (Skill)
+
+> **面向电化学储能与材料科学的 AI Agent Skills 技能库**：集 OriginPro 自动化科研绘图、顶刊英文论文撰写与魔鬼审稿人级逻辑/图文自查于一体。
+
+[![Project](https://img.shields.io/badge/Project-GEMScript-1d4ed8.svg)](#关于项目)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-3%20Skills-0284c7.svg)](#技能总览)
+[![Domain](https://img.shields.io/badge/Domain-电化学储能与材料科学-0f766e.svg)](#核心学习与提炼文献源葛翔教授课题组代表作)
+[![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#开源协议)
+
+[English](./README.md) | **简体中文**
+
+---
+
+## 关于项目
+
+**GEMScript**（*Ge's Energy & Materials Manuscript (Skill)*）是一套面向**电化学储能与材料科学**研究者的开源模块化 **AI Agent Skills 技能库**，覆盖二次电池、超级电容器、电解液调控、电极工程、自放电机理与插层赝电容等核心研究方向。
+
+区别于泛化的通用学术写作提示词，GEMScript 将**贵州大学葛翔教授课题组**多篇高水平代表作的论文范式与实操经验，沉淀为可执行、可复用的 `SKILL.md` 规范：
+
+- **顶刊领域范式沉淀**：直接提炼自 *Adv. Mater.*、*Energy Storage Mater.*、*ACS Energy Lett.*、*J. Energy Chem.* 与 *J. Energy Storage* 等已发表代表作的章节蓝图、证据链与学术英语纪律。
+- **先读图、后审稿的法医严谨性**：在改写正文前强制核验原始图表、SI 数据表、单位规范与物理/热力学边界，从源头杜绝“凭空猜测”与“AI 腔套话”。
+- **可复现的自动化科研绘图**：基于 Python `win32com` + LabTalk 自动化驱动 OriginPro (`.opju`) 数据处理与出版级组图，内置自动备份与 8 项交付前视觉核验清单。
+
+---
+
+## 工作流总览
+
+```mermaid
+flowchart LR
+    A["原始实验数据与 .opju 文件"] --> B["origin-scientific-plotting<br/>基线扣除、分峰拟合、LSV/CV/GCD/Ragone 与局部放大图"]
+    B --> C["energy-materials-paper-writing<br/>期刊体裁适配、六阶段证据链、顶刊学术英语风格"]
+    C --> D["逻辑自查<br/>六维度魔鬼审稿人审校、图文核对与去 AI 套话润色"]
+    D -- "发现图文 / 数据不一致" --> B
+    D -- "全部核验通过" --> E["可投稿级正文、SI 与 Origin 出版级图表"]
+```
+
+---
+
+## 技能总览
+
+| 技能名称 | 规范文件 | 核心定位 | 典型触发场景 |
+| :--- | :--- | :--- | :--- |
+| **Energy & Materials Paper Writing** | [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md) | 储能与材料英文论文全流程构思、撰写与期刊风格润色 | 撰写或打磨大纲、Abstract、Introduction、Results & Discussion、Conclusions，精准适配 *Adv. Mater.*、*Energy Storage Mater.*、*J. Energy Chem.*、*ACS Energy Lett.* 与 *J. Energy Storage* |
+| **逻辑自查** | [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md) | 魔鬼审稿人级逐段科学逻辑审查、图文法医核对与去 AI 润色 | 逐段排查过度推论、物理/热力学漏洞、段落失衡、审稿雷区，并输出中英对照修改版 |
+| **Origin Scientific Plotting** | [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md) | 基于 Python + `win32com` + LabTalk 的 OriginPro (`.opju`) 自动化数据处理与出版级绘图 | 拉曼线性基线扣除与宽区间多峰拟合、LSV/CV/GCD/EIS/Ragone 绘图、局部放大双图层（Inset）排版、图例与命名规范化 |
+
+---
+
+## 核心技能亮点
+
+### 1. `energy-materials-paper-writing`
+*指南文件：[`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md)*
+
+- **期刊体裁精准适配**：区分旗舰材料类期刊（*Adv. Mater.*）、能源化学长文（*Energy Storage Mater.*, *J. Energy Chem.*, *J. Energy Storage*）及高密度快讯（*ACS Energy Lett.*）的叙事节奏与篇幅配置。
+- **经过验证的章节蓝图**：
+  - **Abstract**：6 步递进式漏斗结构（150–220 词）。
+  - **Introduction**：3–4 段倒金字塔结构，以定量“权衡 / 解耦”矛盾切入（杜绝按作者流水账式文献罗列）。
+  - **Results & Discussion**：6 阶段完整证据链（`理论模型 → 模拟计算 → 合成与对照一致性 → 半电池诊断 → 全器件与机理验证 → 标准化对标与实际应用演示`）。
+  - **Conclusion**：单段 4 步收束（120–180 词）。
+- **语言纪律与投稿自检**：明确功能性时态分配、主被动语态比例、句长节奏（平均 20–26 词）、18 条核心写作铁律及 8 项投稿前终检清单。
+
+### 2. `逻辑自查`
+*指南文件：[`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md)*
+
+- **先读图、后审稿的法医工作流**：在审查正文前强制先核验主图、SI 附图、拟合数据表及前文定义，彻底杜绝“文不对图、数据打架”。
+- **六大审查维度**：
+  - **物理与热力学严谨性**：严查概念越界、无实测依据的“凭空猜测”（如未测流变却断言黏度、未测表征却推断 CEI/SEI）以及对称热力学自相矛盾。
+  - **结构自立与叙事流**：确保每段只服务一个清晰子论点、主次篇幅均衡（核心机理详写、辅助信息入 SI）、段间过渡闭环无断层。
+  - **图文法医级一致性**：逐项校验曲线颜色、图例归属、单位规范（`m` vs. `M`、`μA` vs. `mA`、`Voltage` vs. `Potential`）、R² 数值、子图顺序与“幽灵方法”。
+  - **审稿雷区预判与前置防御**：统一电极/电解液命名、核查负值结合能的数学不等号方向，并为高频审稿质疑预埋一句式防线。
+  - **去 AI 套话与顶刊化润色**：清除戏剧化套话、高频副词拐杖（`Crucially,`、`Notably,`、`Remarkably,`）以及段首重复的 `To + 动词` 句式。
+  - **标准化交付协议**：输出按严重程度分级的问题清单、中英对照精修段落，并在回写正式稿前列出需作者确认的事项。
+
+### 3. `origin-scientific-plotting`
+*指南文件：[`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md)*
+
+- **安全无损自动化**：修改源 `.opju` 前自动备份，所有中间数据隔离在临时工作区，生成预览图目视核验，并通过 `atexit` 彻底释放 COM 句柄防止后台残留 `Origin64.exe` 锁死文件。
+- **实战总结的 COM 与 LabTalk 铁律**：一维逐列写入杜绝转置 Bug、显式设定 X/Y 列属性、严格遵循短名规范、出版级 Arial 加粗封闭四边框、原生图例零重叠对齐、半透明峰面积填充以及无碰撞双图层局部放大 Inset。
+- **两大标准化管线**：
+  - **管线 A（拉曼分峰）**：宽区间线性基线锚定 + 多峰 Pseudo-Voigt/Gaussian 同步拟合 + 正文主图与 SI 验证图双交付。
+  - **管线 B（LSV / 电化学窗口）**：扫描区间法医核对、正向扫描提取、统一命名与配色方案、主图 + 局部放大图精准排版。
+- **交付终检**：保存最终 `.opju` 前执行 8 项视觉与数据核验清单。
+
+---
+
+## 核心学习与提炼文献源（葛翔教授课题组代表作）
+
+**GEMScript** 的论文框架、证据链组织方式与学术表达风格，系统学习并提炼自**葛翔教授（贵州大学）课题组**的以下代表性研究论文（通讯作者以 `*` 标注）：
+
+### 1. *Advanced Materials* (2022) — 旗舰材料期刊叙事范式
+*DOI：[`10.1002/adma.202206797`](https://doi.org/10.1002/adma.202206797)*
+
+- **完整引文**：**X. Ge**, S. Cao, Z. Lv, Z. Zhu, Y. Tang, H. Xia, H. Zhang, J. Wei, W. Zhang, Y. Zhang, Y. Zeng, X. Chen, "Mechano-Graded Electrodes Mitigate the Mismatch between Mechanical Reliability and Energy Density for Foldable Lithium-Ion Batteries," *Advanced Materials*, **2022**, *34*, 2206797.
+- **提炼范式**：旗舰顶刊宏观立意、定量品质因子（FOM）权衡解耦与力-电多物理场耦合叙事。
+
+### 2. *Energy Storage Materials* (2021) — 能源材料长文范式
+*DOI：[`10.1016/j.ensm.2020.12.031`](https://doi.org/10.1016/j.ensm.2020.12.031)*
+
+- **完整引文**：X. Yan, T. Li, Y. Xiong, **X. Ge**\*, "Synchronized ion and electron transfer in a blue T-Nb₂O₅₋ₓ with solid-solution-like process for fast and high volumetric charge storage," *Energy Storage Materials*, **2021**, *36*, 213–221.
+- **提炼范式**：能源材料长文结构布局、精准概念凝练（"geometrical nano effect"）及原位 XRD/TEM 贯通半电池到全器件的严谨证据链。
+
+### 3. *ACS Energy Letters* (2023) — 高密度快讯与物理模型驱动
+*DOI：[`10.1021/acsenergylett.3c00453`](https://doi.org/10.1021/acsenergylett.3c00453)*
+
+- **完整引文**：X. Yan, Y. He, X. Liu, S. Jing, J. Guan, W. Gao, S. Ray, Y. Xiong, T. Li, **X. Ge**\*, "Deterministic Effect of the Solid-State Diffusion Energy Barrier for a Charge Carrier on the Self-Discharge of Supercapacitors," *ACS Energy Letters*, **2023**, *8*(5), 2376–2384.
+- **提炼范式**：高密度快讯节奏控制、物理模型驱动的机理剖析（固态扩散能垒决定自放电行为）与高度凝练的英文句式。
+
+### 4. *Journal of Energy Chemistry* (2023) — 定量描述符与严格对照
+*DOI：[`10.1016/j.jechem.2023.05.019`](https://doi.org/10.1016/j.jechem.2023.05.019)*
+
+- **完整引文**：S. Jing, X. Yan, Y. Xiong, T. Li, J. Xiong, T. Hu, Z. Wang, L. Lou, **X. Ge**\*, "Regulating the synergy coefficient of composite materials for alleviating self-discharge of supercapacitors," *Journal of Energy Chemistry*, **2023**, *84*, 34–40.
+- **提炼范式**：能源化学长文论证逻辑、定量描述符构建（协同系数）与严格单一变量对照设计。
+
+### 5. *Journal of Energy Storage* (2026) — 共轭器件构型与机理诊断
+*DOI：[`10.1016/j.est.2026.123010`](https://doi.org/10.1016/j.est.2026.123010)*
+
+- **完整引文**：X. Liu, C. Chen, H. Ren, Y. Long, Q. Guo, L. Yang, **X. Ge**\*, "Suppressing self-discharge of vanadium based Na-supercapacitor based on conjugated device configuration," *Journal of Energy Storage*, **2026**, *172*, 123010.
+- **提炼范式**：共轭预钠化 V₂O₅ 钠离子超级电容器器件构型、Conway 自放电扩散/活化机制诊断与标准化电化学表征写作规范。
+
+---
+
+## 仓库目录结构
+
+```text
+GEMScript/
+├── .gitattributes
+├── .gitignore
+├── HANDOVER.md
+├── LICENSE
+├── README.md
+├── README_zh.md
+├── energy-materials-paper-writing/
+│   └── SKILL.md
+├── origin-scientific-plotting/
+│   └── SKILL.md
+└── 逻辑自查/
+    └── SKILL.md
+```
+
+---
+
+## 快速开始
+
+### 1. 安装 GEMScript
+
+将本仓库克隆至 AI 编程助手的全局技能目录（例如 `~/.gemini/config/skills/` 或工作区 `.agents/skills/` 目录）：
+
+```bash
+git clone https://github.com/<your-username>/GEMScript.git ~/.gemini/config/skills
+```
+
+或者将三个独立技能文件夹（`energy-materials-paper-writing/`、`逻辑自查/`、`origin-scientific-plotting/`）直接复制到现有的 skills 根目录中，保持 `<skills-root>/<skill-name>/SKILL.md` 的层级结构即可自动识别。
+
+### 2. 环境依赖
+
+- **`energy-materials-paper-writing` 与 `逻辑自查`**：无需任何外部软件依赖，支持 `SKILL.md` 规范的 AI Agent 均可开箱即用。
+- **`origin-scientific-plotting`**（*仅限 Windows*）：
+  - 已安装并注册 COM 服务的 **OriginPro**
+  - Python 3.8+ 并安装以下依赖：
+    ```bash
+    pip install pywin32 numpy scipy
+    ```
+
+---
+
+## 使用示例
+
+安装完成后，AI Agent 会根据你的任务意图自动匹配激活相应技能，也可以通过提示词显式指定：
+
+- **撰写或润色论文章节**（`energy-materials-paper-writing`）：
+  > “调用 `energy-materials-paper-writing`，对照 *Energy Storage Materials* 风格，基于 Fig. 1 和 Fig. 2 撰写 3.1 节，严格遵循六阶段证据链。”
+- **执行魔鬼审稿人级自查**（`逻辑自查`）：
+  > “使用 `逻辑自查` 对第三章全文进行严格审校：逐句核对主图、SI 数据与文献支撑，指出所有凭空猜测或逻辑断层，并给出中英对照修改版。”
+- **自动化 OriginPro 绘图**（`origin-scientific-plotting`）：
+  > “使用 `origin-scientific-plotting` 对 `Raman.opju` 执行线性基线扣除和 4 峰 Gaussian O–H 分峰拟合，生成主图和 SI 验证图并标注 R²，修改前先自动备份原文件。”
+- **全流程联合调用**：
+  > “先用 `origin-scientific-plotting` 核对并重绘 `.opju` 中的 LSV 与 Ragone 图，再用 `energy-materials-paper-writing` 将最新定量数据同步写入结果与讨论，最后调用 `逻辑自查` 做全稿终审。”
+
+---
+
+## 自定义与贡献
+
+每个技能均由包含 YAML 元数据头（`name`、`description`）的独立 `SKILL.md` 文件定义：
+
+1. 可直接编辑任意 `SKILL.md`，补充课题组专属的样品命名规则、目标期刊排版习惯或新的 Origin LabTalk 绘图模板。
+2. 提交 PR 或扩展新技能时，请确保规则具备通用性，切勿硬编码未发表的论文数据或本机私有绝对路径。
+
+---
+
+## 引用方式
+
+如果 **GEMScript** 对你的论文撰写、逻辑审校或科研绘图流程有所帮助，欢迎在项目或致谢中提及本仓库，并引用上文所列的葛翔教授课题组相关代表论文：
+
+```bibtex
+@misc{gemscript2026,
+  title  = {GEMScript: Ge's Energy \& Materials Manuscript (Skill)},
+  author = {Ge Research Group, Guizhou University},
+  year   = {2026},
+  howpublished = {\url{https://github.com/<your-username>/GEMScript}}
+}
+```
+
+---
+
+## 开源协议
+
+本项目基于 [MIT License](https://opensource.org/licenses/MIT) 开源，欢迎在科研工作与学术写作中自由使用、改进与分享。
