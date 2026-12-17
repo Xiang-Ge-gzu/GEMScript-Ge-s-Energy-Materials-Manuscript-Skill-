@@ -10,6 +10,8 @@
 
 ## 按手头的材料选择入口
 
+**[项目导航](项目导航.md)** · [正文与 SI](training/data/) · [改稿样本](training/data/revisions.md) · [训练流程指引](训练流程指引.md) · [跨平台写作指南](跨平台写作指南.md)
+
 | 已有材料 | 先用哪个技能 | 拿到什么 |
 |---|---|---|
 | 中文口述、英文草稿、SI 或投稿信 | [ge-lab-writing](#lab-writing) | 中文、初版英文和课题组风格终稿 |
@@ -33,6 +35,10 @@ flowchart LR
 <a id="start"></a>
 
 ## 快速开始
+
+**第一次使用**　上传[跨平台写作指南](跨平台写作指南.md)后，可把下方指令保存到项目中。只看某项规则时可直接跳到[三版对照](跨平台写作指南.md#默认三版对照)、[投稿信](跨平台写作指南.md#英文投稿信与返修信)、[改稿规则](跨平台写作指南.md#ge老师改稿指南)或[期刊适配](跨平台写作指南.md#初稿与期刊适配)。
+
+> 请按 GEMScript 整理我接下来提供的材料。先核对样品、测试条件、数据与不确定性，再输出中文、初版英文和最终英文稿。缺失信息单列待核。
 
 **对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
 
@@ -162,6 +168,8 @@ flowchart TD
 <a id="training"></a>
 
 ## 训练资料与复核
+
+**[训练流程指引](训练流程指引.md)** 分为[公开版复核](训练流程指引.md#verify)与[本地增量训练](训练流程指引.md#update)。新增资料按 DOI、题名和哈希去重，正文与 SI 分开处理，核对人工修订后再调整规则。校验通过才归档并重新导出指南。
 
 [training](training/) 是校准写作规则的数据与分析目录。规则更新不涉及模型权重训练。
 

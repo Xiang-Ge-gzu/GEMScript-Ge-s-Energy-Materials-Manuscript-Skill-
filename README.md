@@ -10,6 +10,10 @@
 
 ## Choose a starting point
 
+**[Project map](项目导航.md)** · [Papers and SI](training/data/) · [Revision pairs](training/data/revisions.md) · [Training guide](训练流程指引.md) · [Portable writing guide](跨平台写作指南.md)
+
+The project map, training guide and portable writing instructions are in Chinese. The steps below cover setup and verification in English.
+
 | What you have | Start with | What you get |
 |---|---|---|
 | Chinese notes, English text, SI or a cover letter | [ge-lab-writing](#lab-writing) | Chinese rendering, first English draft and lab-style revision |
@@ -33,6 +37,10 @@ flowchart LR
 <a id="start"></a>
 
 ## Quick start
+
+**First session.** Attach the [portable guide](跨平台写作指南.md) and save the prompt below as project instructions. Jump to [three-version output](跨平台写作指南.md#默认三版对照), [cover letters](跨平台写作指南.md#英文投稿信与返修信), [revision rules](跨平台写作指南.md#ge老师改稿指南) or [journal adaptation](跨平台写作指南.md#初稿与期刊适配).
+
+> Follow GEMScript for the material I provide next. Check samples, test conditions, values and uncertainty. Return the Chinese rendering, first English draft and final English version. List unresolved questions separately.
 
 **Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
 
@@ -162,6 +170,8 @@ Automation should write one column at a time, assign X/Y roles explicitly, previ
 <a id="training"></a>
 
 ## Training data and reproducibility
+
+**[Training guide](训练流程指引.md)** covers [public verification](训练流程指引.md#verify) and [local updates](训练流程指引.md#update). Maintainers check DOIs, titles and hashes, separate SI from main text, and review human edits before changing rules. Archive verified inputs and regenerate the guide after validation.
 
 [training](training/) contains evidence and analysis for calibrating writing rules. The workflow leaves model weights unchanged.
 
