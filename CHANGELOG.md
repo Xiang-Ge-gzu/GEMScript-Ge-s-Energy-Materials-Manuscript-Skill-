@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.1.2 · 2026-12-17
+
+- 合并初版组织和科学核查，按章节加载。初版可依据证据补充意义、解释机理和明确创新，终稿冻结主张及其确定程度。
+- 分离校对、投稿信与期刊格式路径，历史案例和加权偏好按需查阅。保持中文、初版英文、终稿三版默认输出。
+- 首轮 7 段与 14 项检查点用于同会话复写和文本核验，未做独立盲测，未重新训练模型。
+- Select section rules on demand. Check evidence before freezing scientific claims for language-only editing. The single-file guide still contains all modules.
+
 ## 1.1.1 · 2026-12-17
 
 - 强化 ge-lab-writing 对独立段落、试剂角色、数值条件和机制证据的检查，区分忠实翻译、定向精简和接受修订。

@@ -4,9 +4,13 @@
 
 **从实验图表到英文稿件。** GEMScript 面向储能和材料研究。已有中文笔记时，用 ge-lab-writing 生成三版对照。手里只有原始数据和主图时，可以先绘图、规划论证，再逐段写作并核查图文。
 
-[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
+[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [v1.1.1 历史下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
 
 [快速开始](#start) · [项目框架](#architecture) · [技能索引](#skills) · [校准与复核](#training) · [贡献](#credits) · [参考文献](#papers)
+
+## v1.1.2 · 按需加载与科学翻译
+
+当前源码使用 [统一初版流程](ge-lab-writing/references/workflow.md)。按任务读取章节，仅在有依据时进行[学术增强](ge-lab-writing/references/enhancement.md)。初版确定后，[课题组润色](ge-lab-writing/references/style.md)只调整表达。只校对语法时直接修正，不扩写。安装当前版本请复制本仓库的完整 ge-lab-writing 文件夹。整份单文件指南仍占全部输入长度。下方 v1.1.1 下载链接保留作历史对照。
 
 ## 按手头的材料选择入口
 
@@ -36,7 +40,7 @@ flowchart LR
 
 ## 快速开始
 
-**第一次使用**　上传[跨平台写作指南](跨平台写作指南.md)后，可把下方指令保存到项目中。只看某项规则时可直接跳到[三版对照](跨平台写作指南.md#默认三版对照)、[投稿信](跨平台写作指南.md#英文投稿信与返修信)、[改稿规则](跨平台写作指南.md#ge老师改稿指南)或[期刊适配](跨平台写作指南.md#初稿与期刊适配)。
+**第一次使用**　上传[跨平台写作指南](跨平台写作指南.md)后，可把下方指令保存到项目中。只看某项规则时可直接跳到[三版对照](跨平台写作指南.md#冻结与交付)、[投稿信](跨平台写作指南.md#英文投稿信与返修信)、[改稿规则](跨平台写作指南.md#ge老师改稿指南)或[期刊适配](跨平台写作指南.md#期刊适配)。
 
 > 请按 GEMScript 整理我接下来提供的材料。先核对样品、测试条件、数据与不确定性，再输出中文、初版英文和最终英文稿。缺失信息单列待核。
 
@@ -68,10 +72,10 @@ flowchart LR
 ```mermaid
 flowchart TD
  A["口述、笔记或草稿"] --> B["ge-lab-writing · 整理原意"]
- B --> C["nature-writing · 组织论证"]
- C --> D["scientific-writing · 证据审校与英文初稿"]
- D --> E["课题组风格润色"]
- T["training · 分章语料与改稿对照"] --> E
+ B --> C["按需选择章节并完成初版"]
+ C --> D["证据核查与内容冻结"]
+ D --> E["仅做语言与风格润色"]
+ T["按需查阅表达偏好"] -.-> E
  E --> F["三版对照与作者复核"]
  G["全文规划"] -.-> B
  H["绘图与图文自查"] -.-> F

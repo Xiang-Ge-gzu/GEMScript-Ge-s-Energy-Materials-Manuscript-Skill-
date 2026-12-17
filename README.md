@@ -4,9 +4,13 @@
 
 **From experimental figures to an English manuscript.** GEMScript supports energy storage and materials research. Start with ge-lab-writing for a side-by-side revision of your notes. If you have raw data and figures, prepare the plots and outline first, then draft and audit the manuscript.
 
-[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [Downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
+[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [v1.1.1 downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
 
 [Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
+
+## v1.1.2 · On-demand loading and scientific translation
+
+The [draft workflow](ge-lab-writing/references/workflow.md) selects the relevant section. Evidence-based [interpretation and significance](ge-lab-writing/references/enhancement.md) belong in the first draft. [Lab-style editing](ge-lab-writing/references/style.md) preserves its claims. Grammar-only requests skip expansion. Copy the complete ge-lab-writing directory for this version. Loading the entire portable guide still uses its full input length. The v1.1.1 downloads below are historical.
 
 ## Choose a starting point
 
@@ -38,7 +42,7 @@ flowchart LR
 
 ## Quick start
 
-**First session.** Attach the [portable guide](跨平台写作指南.md) and save the prompt below as project instructions. Jump to [three-version output](跨平台写作指南.md#默认三版对照), [cover letters](跨平台写作指南.md#英文投稿信与返修信), [revision rules](跨平台写作指南.md#ge老师改稿指南) or [journal adaptation](跨平台写作指南.md#初稿与期刊适配).
+**First session.** Attach the [portable guide](跨平台写作指南.md) and save the prompt below as project instructions. Jump to [three-version output](跨平台写作指南.md#冻结与交付), [cover letters](跨平台写作指南.md#英文投稿信与返修信), [revision rules](跨平台写作指南.md#ge老师改稿指南) or [journal adaptation](跨平台写作指南.md#期刊适配).
 
 > Follow GEMScript for the material I provide next. Check samples, test conditions, values and uncertainty. Return the Chinese rendering, first English draft and final English version. List unresolved questions separately.
 
@@ -70,10 +74,10 @@ The difference is 9 percentage points. Both drafts preserve uncertainty about th
 ```mermaid
 flowchart TD
  A["Notes or draft"] --> B["ge-lab-writing · Recover intended meaning"]
- B --> C["nature-writing · Structure the argument"]
- C --> D["scientific-writing · Check evidence and draft in English"]
- D --> E["Lab-specific revision"]
- T["training · Corpus and revision pairs"] --> E
+ B --> C["Select a section and draft"]
+ C --> D["Verify evidence and freeze claims"]
+ D --> E["Edit wording and style only"]
+ T["Optional language preferences"] -.-> E
  E --> F["Three versions for author review"]
  G["Manuscript outline"] -.-> B
  H["Plotting and consistency audit"] -.-> F
