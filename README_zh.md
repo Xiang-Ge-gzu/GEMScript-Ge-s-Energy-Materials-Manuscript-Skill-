@@ -56,11 +56,58 @@ flowchart TD
 | 入口 | 适用任务 | 示例请求 |
 |---|---|---|
 | [ge-lab-writing](ge-lab-writing/) | 主要写作入口，含 SI、图注和投稿信 | 将这段口述改成摘要，保留测试条件。 |
-| [energy-materials-paper-writing](energy-materials-paper-writing/SKILL.md) | 全文布局、期刊体裁和章节衔接 | 结合五张主图安排结果段顺序。 |
-| [逻辑自查](逻辑自查/SKILL.md) | 查证据缺口、图文矛盾和审稿风险 | 标出图 3 无法支持的结论。 |
-| [origin-scientific-plotting](origin-scientific-plotting/SKILL.md) | OriginPro 绘图，自动化需要 Windows、OriginPro 和 Python COM 环境 | 对照列名与单位绘制 CV 曲线。 |
+| [energy-materials-paper-writing](#paper-writing) | 全文布局、期刊体裁和章节衔接 | 结合五张主图安排结果段顺序。 |
+| [逻辑自查](#logic-review) | 查证据缺口、图文矛盾和审稿风险 | 标出图 3 无法支持的结论。 |
+| [origin-scientific-plotting](#origin-plotting) | OriginPro 绘图，自动化需要 Windows、OriginPro 和 Python COM 环境 | 对照列名与单位绘制 CV 曲线。 |
 
 [投稿信](ge-lab-writing/references/cover-letter.md) · [改稿规则](ge-lab-writing/references/ge-style.md) · [英文表达](ge-lab-writing/references/english-patterns.md) · [加权偏好](ge-lab-writing/references/weighted.md)
+
+<a id="paper-writing"></a>
+
+### 01 · 能源材料论文写作
+
+[energy-materials-paper-writing/SKILL.md](energy-materials-paper-writing/SKILL.md)
+
+**有了主图，如何把结果组织成一篇论文？** 这项技能适合规划全文、调整章节顺序和准备投稿。若只需将一段中文改成课题组风格的英文，可直接使用 [ge-lab-writing](ge-lab-writing/)。
+
+1. **提供材料**　目标期刊与稿型、核心问题、主图及图注、实验条件、对照样品和主要数据。
+2. **安排论证**　从引言中的研究缺口出发，为每组图明确要回答的问题、直接观察、可能解释和可支持的结论。方法部分单列复现实验所需的条件。
+3. **交付与自检**　按需提供提纲、单节或英文全文，核对术语、时态、文献比较口径及结论边界。技能内的篇幅建议以目标期刊最新要求为准。
+
+> 示例：计划投 Energy Storage Materials。请根据图 1–5 先列结果段提纲，每张图写出能支持的主张和仍缺的对照。确认后再写摘要。
+
+<a id="logic-review"></a>
+
+### 02 · 逻辑自查与图文核对
+
+[逻辑自查/SKILL.md](逻辑自查/SKILL.md)
+
+**当正文说“证明了机制”时，图中究竟测到了什么？** 提交前可把结果段、图表、图注、对应方法和 SI 一起交给这项技能。缺失原图时，只能核查已提供的文字和数据。
+
+审查覆盖物理化学合理性、段落推理、图文与跨章节一致性、审稿人可能的质疑、科研英语及交付格式。每次逐段审查按三部分返回。
+
+- **问题清单**　按严重程度定位问题；无问题时标明通过。
+- **双语修订**　每段修订英文后紧跟对应中文。
+- **作者确认项**　列出需核实的数据、机制解释和应同步修改的图面标注。
+
+> 示例：请核对图 3、表 S2 与第 2.3 节中的质量归一化基准。若电极质量和活性物质质量混用，请标出受影响的比较，不要自行换算缺失数据。
+
+<a id="origin-plotting"></a>
+
+### 03 · OriginPro 科研绘图
+
+[origin-scientific-plotting/SKILL.md](origin-scientific-plotting/SKILL.md)
+
+**从原始数据生成可编辑图表。** 实际绘图需要可访问本地文件的 Windows 环境、OriginPro、Python 和 pywin32。技能通过 COM 和 LabTalk 操作 OriginPro。普通聊天窗口可用于规划图表或编写脚本。
+
+| 场景 | 需要提供 | 输出与核验 |
+|---|---|---|
+| 拉曼光谱 | 波数、强度、基线区间及有依据的峰位约束 | 检查背景扣除与分峰依据，按需生成正文局部图、SI 宽区间验证图和拟合汇总表。 |
+| LSV 稳定窗口 | 电位、电流、参比电极、单位及判定阈值 | 核对列映射与阈值交点，绘制主图和局部放大图。 |
+
+默认交付可编辑的 `.opju` 项目。需要 PNG 或 TIF 时请指定格式、尺寸及分辨率。修改已有项目时先备份，复核数据列、坐标、单位、图例和文字重叠。
+
+> 示例：请用所附 LSV 数据绘制主图并放大阈值附近区域。沿用模板配色，保留原始工作表，另存为 LSV_review.opju，并导出 600 dpi TIF。
 
 <a id="training"></a>
 

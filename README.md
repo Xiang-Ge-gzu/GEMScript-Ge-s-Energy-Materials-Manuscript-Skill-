@@ -56,11 +56,58 @@ flowchart TD
 | Entry | Use it for | Example request |
 |---|---|---|
 | [ge-lab-writing](ge-lab-writing/) | Primary writing workflow, SI, captions and cover letters | Draft an abstract from these notes and preserve test conditions. |
-| [energy-materials-paper-writing](energy-materials-paper-writing/SKILL.md) | Manuscript planning and journal conventions | Outline the Results around five figures. |
-| [逻辑自查](逻辑自查/SKILL.md) | Scientific logic, reviewer concerns and figure consistency | Identify conclusions that Figure 3 cannot support. |
-| [origin-scientific-plotting](origin-scientific-plotting/SKILL.md) | Plotting automation with Windows, OriginPro and Python COM | Verify units and column assignments before plotting CV curves. |
+| [energy-materials-paper-writing](#paper-writing) | Manuscript planning and journal conventions | Outline the Results around five figures. |
+| [逻辑自查](#logic-review) | Scientific logic, reviewer concerns and figure consistency | Identify conclusions that Figure 3 cannot support. |
+| [origin-scientific-plotting](#origin-plotting) | Plotting automation with Windows, OriginPro and Python COM | Verify units and column assignments before plotting CV curves. |
 
 [Cover letters](ge-lab-writing/references/cover-letter.md) · [Revision rules](ge-lab-writing/references/ge-style.md) · [English usage](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
+
+<a id="paper-writing"></a>
+
+### 01 · Energy materials manuscript writing
+
+[energy-materials-paper-writing/SKILL.md](energy-materials-paper-writing/SKILL.md)
+
+**Have the figures but need a manuscript outline?** Use this skill to plan the paper, reorder sections and prepare for submission. For a single paragraph in the lab’s English style, use [ge-lab-writing](ge-lab-writing/).
+
+1. **Supply** the journal and article type, research question, figures and captions, experimental conditions, controls and key results.
+2. **Map the argument.** Connect each figure to a question raised in the introduction. Separate observations, possible explanations and supported conclusions. Record reproducibility details in Methods.
+3. **Review the output.** Request an outline, one section or a full English draft. Check terminology, tense, comparison criteria and claims. Current journal instructions take precedence over suggested lengths.
+
+> Example: We are targeting Energy Storage Materials. Outline the Results using Figures 1–5. Identify the claim each figure supports and any missing controls. Wait for my review before drafting the abstract.
+
+<a id="logic-review"></a>
+
+### 02 · Scientific logic and figure consistency
+
+[逻辑自查/SKILL.md](逻辑自查/SKILL.md)
+
+**When a paragraph claims to prove a mechanism, what did the figure actually measure?** Supply the Results, figures, captions, relevant methods and SI. Without the figures, the review is limited to the supplied text and data.
+
+The audit covers physical chemistry, paragraph logic, consistency across figures and sections, likely reviewer objections, scientific English and output formatting. Paragraph reviews return three parts.
+
+- **Findings by severity** with the affected passage or a clear indication that the check passed.
+- **Bilingual revision** with each revised English paragraph followed by its Chinese translation.
+- **Author decisions** covering unresolved data, interpretations and corresponding figure edits.
+
+> Example: Compare the mass normalization in Figure 3, Table S2 and Section 2.3. Flag comparisons that mix electrode mass and active material mass. Do not infer missing conversion factors.
+
+<a id="origin-plotting"></a>
+
+### 03 · Scientific plotting in OriginPro
+
+[origin-scientific-plotting/SKILL.md](origin-scientific-plotting/SKILL.md)
+
+**Build editable figures from raw data.** Execution requires local file access on Windows, OriginPro, Python and pywin32. The skill controls OriginPro through COM and LabTalk. A chat-only session can help plan figures or draft scripts.
+
+| Workflow | Inputs | Output and checks |
+|---|---|---|
+| Raman spectra | Wavenumber, intensity, baseline range and justified peak constraints | Review background subtraction and peak assignments. Request a main-text view, wider SI validation plot and fit summary. |
+| LSV stability window | Potential, current, reference electrode, units and threshold | Check column mapping and threshold crossings. Create the main plot and inset. |
+
+The default deliverable is an editable `.opju` project. For PNG or TIF, specify format, dimensions and resolution. Back up existing projects and check data columns, axes, units, legends and label overlap.
+
+> Example: Plot the attached LSV data with an inset near the threshold. Keep the template colors and raw worksheet, save a copy as LSV_review.opju and export a 600 dpi TIF.
 
 <a id="training"></a>
 
