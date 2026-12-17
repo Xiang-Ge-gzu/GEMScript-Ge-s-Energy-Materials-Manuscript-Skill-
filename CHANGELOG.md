@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.1.1 · 2026-12-17
+
+- 强化 ge-lab-writing 对独立段落、试剂角色、数值条件和机制证据的检查，区分忠实翻译、定向精简和接受修订。
+- 发布[首轮清洗语料](training/calibration/round-01/)、65 条修订分析和 14 个回归样例。保留原 39 篇论文与 189 组改稿统计。未附本轮 Word 原件。
+- 更新双语首页与跨平台指南。原始历史资料仍见 v1.1.0。
+- Updated writing rules, portable guide and bilingual documentation. Added seven cleaned passages and reproducible edit checks without changing baseline corpus counts.
+
 ## 1.1.0
 
 - 公开清洗后的正文、SI 节选和修订对照，新增独立复核脚本，提供可浏览的分析脚本、章界、权重和词组统计。

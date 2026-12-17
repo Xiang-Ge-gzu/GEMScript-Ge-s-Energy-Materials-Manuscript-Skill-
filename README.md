@@ -4,7 +4,7 @@
 
 **From experimental figures to an English manuscript.** GEMScript supports energy storage and materials research. Start with ge-lab-writing for a side-by-side revision of your notes. If you have raw data and figures, prepare the plots and outline first, then draft and audit the manuscript.
 
-[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [Downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
+[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [Downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
 
 [Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
 
@@ -42,9 +42,9 @@ flowchart LR
 
 > Follow GEMScript for the material I provide next. Check samples, test conditions, values and uncertainty. Return the Chinese rendering, first English draft and final English version. List unresolved questions separately.
 
-**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
+**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Guide-v1.1.1.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
 
-**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Skill-v1.1.0.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
+**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Skill-v1.1.1.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
 
 | Agent | Entry point | Invoke |
 |---|---|---|
@@ -167,6 +167,12 @@ Automation should write one column at a time, assign X/Y roles explicitly, previ
 
 > Example: Plot the attached LSV data with an inset near the threshold. Keep the template colors and raw worksheet, save a copy as LSV_review.opju and export a 600 dpi TIF.
 
+## v1.1.1 · First writing calibration
+
+[Seven parallel passages](training/calibration/round-01/强化训练语料.md) · [65 tracked changes](training/calibration/round-01/逐条分析.md) · [Evidence and rewrites](training/calibration/round-01/分析报告.md) · [Checks](training/calibration/round-01/)
+
+Two abstract passages and one conclusion yielded 36 insertions and 29 deletions, grouped into 16 editorial decisions. Four methods passages serve as controls. The revised skill checks reagent roles, experimental conditions and evidence for mechanisms. It preserves unique results by default. For example, a temperature reported only for leaching must not be assigned to the optimum recovery efficiency.
+
 <a id="training"></a>
 
 ## Training data and reproducibility
@@ -192,7 +198,7 @@ Eleven papers from 2018 or earlier serve as historical comparisons. The analysis
 python -X utf8 training/check_public.py
 ```
 
-Use the [curated package](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Training-v1.1.0.zip) to reproduce the statistics. Original files are separate [v1.1.0 assets](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0). Consult the [file index](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv) and check permissions before reuse.
+Use the [curated package](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Training-v1.1.1.zip) to reproduce the statistics. Original files are separate [v1.1.0 assets](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0). Consult the [file index](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv) and check permissions before reuse.
 
 <a id="credits"></a>
 

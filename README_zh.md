@@ -4,7 +4,7 @@
 
 **从实验图表到英文稿件。** GEMScript 面向储能和材料研究。已有中文笔记时，用 ge-lab-writing 生成三版对照。手里只有原始数据和主图时，可以先绘图、规划论证，再逐段写作并核查图文。
 
-[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
+[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
 
 [快速开始](#start) · [项目框架](#architecture) · [技能索引](#skills) · [校准与复核](#training) · [贡献](#credits) · [参考文献](#papers)
 
@@ -40,9 +40,9 @@ flowchart LR
 
 > 请按 GEMScript 整理我接下来提供的材料。先核对样品、测试条件、数据与不确定性，再输出中文、初版英文和最终英文稿。缺失信息单列待核。
 
-**对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
+**对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Guide-v1.1.1.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
 
-**本地助手**　下载 [写作技能包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Skill-v1.1.0.zip)，解压后复制整个 ge-lab-writing 文件夹，保留 references。下列路径相对于论文项目根目录。其他三个技能从本仓库对应目录单独获取。
+**本地助手**　下载 [写作技能包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Skill-v1.1.1.zip)，解压后复制整个 ge-lab-writing 文件夹，保留 references。下列路径相对于论文项目根目录。其他三个技能从本仓库对应目录单独获取。
 
 | 工具 | 文件入口 | 调用 |
 |---|---|---|
@@ -165,6 +165,12 @@ flowchart TD
 
 > 示例：请用所附 LSV 数据绘制主图并放大阈值附近区域。沿用模板配色，保留原始工作表，另存为 LSV_review.opju，并导出 600 dpi TIF。
 
+## v1.1.1 · 第一轮写作校准
+
+[七组对照](training/calibration/round-01/强化训练语料.md) · [65 条修订分析](training/calibration/round-01/逐条分析.md) · [复写与证据](training/calibration/round-01/分析报告.md) · [回归检查](training/calibration/round-01/)
+
+本轮从两段摘要和一段结论中提取 36 处插入和 29 处删除，按语义整理为 16 组。另四段实验文字作为对照。新版逐项检查试剂职责、条件归属和机制证据，默认保留独有数据。例如，若 70 °C 只对应浸出实验，就不能把它移到最佳回收效率前。
+
 <a id="training"></a>
 
 ## 训练资料与复核
@@ -190,7 +196,7 @@ flowchart LR
 python -X utf8 training/check_public.py
 ```
 
-[清洗包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Training-v1.1.0.zip) 支持复算。原件作为独立附件存放在 [v1.1.0](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)，按[文件索引](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv)定位，复用前核对授权。
+[清洗包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Training-v1.1.1.zip) 支持复算。原件作为独立附件存放在 [v1.1.0](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)，按[文件索引](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv)定位，复用前核对授权。
 
 <a id="credits"></a>
 
