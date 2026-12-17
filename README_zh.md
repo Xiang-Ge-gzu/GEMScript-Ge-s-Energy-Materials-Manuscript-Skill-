@@ -2,11 +2,33 @@
 
 [English](README.md) · [简体中文](README_zh.md)
 
-**能源材料与电化学论文写作工具**。从中文口述、英文草稿或实验笔记出发，逐段核对中文原意、初版英文和课题组风格终稿。
+**从实验图表到英文稿件。** GEMScript 面向储能和材料研究。已有中文笔记时，用 ge-lab-writing 生成三版对照。手里只有原始数据和主图时，可以先绘图、规划论证，再逐段写作并核查图文。
 
 [开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
 
 [快速开始](#start) · [项目框架](#architecture) · [技能索引](#skills) · [校准与复核](#training) · [贡献](#credits) · [参考文献](#papers)
+
+## 按手头的材料选择入口
+
+| 已有材料 | 先用哪个技能 | 拿到什么 |
+|---|---|---|
+| 中文口述、英文草稿、SI 或投稿信 | [ge-lab-writing](#lab-writing) | 中文、初版英文和课题组风格终稿 |
+| 几张主图和一个研究问题 | [energy-materials-paper-writing](#paper-writing) | 逐图论点、缺失证据与章节提纲 |
+| 论文初稿、图表和补充材料 | [逻辑自查](#logic-review) | 分级问题、双语修订和作者待核项 |
+| 拉曼或 LSV 数据、Origin 工程 | [origin-scientific-plotting](#origin-plotting) | 可编辑的图和拟合或阈值核查结果 |
+
+只需其中一个技能时可直接使用。下图以同一篇论文为例，箭头表示作者审核后传给下一步的材料。
+
+```mermaid
+flowchart LR
+ A["原始数据"] --> B["OriginPro 绘图"]
+ B -->|主图与 SI| C["论文结构规划"]
+ C -->|提纲与证据| D["ge-lab-writing"]
+ E["实验笔记"] --> D
+ D -->|英文稿| F["逻辑自查"]
+ B -->|原图与数据| F
+ F -->|作者核实后修订| D
+```
 
 <a id="start"></a>
 
@@ -51,20 +73,25 @@ flowchart TD
 
 <a id="skills"></a>
 
-## 技能索引
+## 技能索引与使用指南
 
-| 入口 | 适用任务 | 示例请求 |
-|---|---|---|
-| [ge-lab-writing](ge-lab-writing/) | 主要写作入口，含 SI、图注和投稿信 | 将这段口述改成摘要，保留测试条件。 |
-| [energy-materials-paper-writing](#paper-writing) | 全文布局、期刊体裁和章节衔接 | 结合五张主图安排结果段顺序。 |
-| [逻辑自查](#logic-review) | 查证据缺口、图文矛盾和审稿风险 | 标出图 3 无法支持的结论。 |
-| [origin-scientific-plotting](#origin-plotting) | OriginPro 绘图，自动化需要 Windows、OriginPro 和 Python COM 环境 | 对照列名与单位绘制 CV 曲线。 |
+从仓库复制对应文件夹到项目的技能目录。下面的请求可以直接粘贴，替换图号和实验条件即可。
+
+<a id="lab-writing"></a>
+
+### 01 · ge-lab-writing | 课题组写作与润色
+
+[技能入口](ge-lab-writing/SKILL.md) · [校准依据](#training)
+
+把原始材料、目标章节、比较基准和不确定之处放在同一条消息里。先核对中文是否保留原意，再比较两版英文中的主语、语气和数值。两版均为 AI 草稿，不能计为老师亲改记录。
+
+> 请把下面的口述写成图 4 的图注。先概括整图，再按 a–d 顺序描述各面板。不要把推测的机理写成实验结论。
 
 [投稿信](ge-lab-writing/references/cover-letter.md) · [改稿规则](ge-lab-writing/references/ge-style.md) · [英文表达](ge-lab-writing/references/english-patterns.md) · [加权偏好](ge-lab-writing/references/weighted.md)
 
 <a id="paper-writing"></a>
 
-### 01 · 能源材料论文写作
+### 02 · energy-materials-paper-writing | 能源材料论文写作
 
 [energy-materials-paper-writing/SKILL.md](energy-materials-paper-writing/SKILL.md)
 
@@ -74,11 +101,23 @@ flowchart TD
 2. **安排论证**　从引言中的研究缺口出发，为每组图明确要回答的问题、直接观察、可能解释和可支持的结论。方法部分单列复现实验所需的条件。
 3. **交付与自检**　按需提供提纲、单节或英文全文，核对术语、时态、文献比较口径及结论边界。技能内的篇幅建议以目标期刊最新要求为准。
 
+#### 如何组织五个章节
+
+| 章节 | 写作起点 | 作者检查 |
+|---|---|---|
+| 摘要 | 六步组织背景、难题、策略、证据、结果与意义，建议 150–220 词 | 最重要的数字是否带有测试条件？ |
+| 引言 | 用 3–4 段收窄到可检验的性能权衡 | 现有方案的局限能否引出本研究？ |
+| 方法 | 按实验顺序列出材料、制备、测试和归一化基准 | 能否复现实验？ |
+| 结果与讨论 | 模型 → 模拟 → 合成与对照 → 半电池诊断 → 器件验证 → 同口径对比 | 只采用已有证据支持的环节。 |
+| 结论 | 用一段回扣问题、策略、定量结果和适用边界，建议 120–180 词 | 是否引入未经验证的新主张？ |
+
+原技能另列 18 条写作规则和 8 项终检。写 *ACS Energy Letters* 快讯时聚焦最强证据，写 *Energy Storage Materials* 长文时展开关键对照和验证过程。
+
 > 示例：计划投 Energy Storage Materials。请根据图 1–5 先列结果段提纲，每张图写出能支持的主张和仍缺的对照。确认后再写摘要。
 
 <a id="logic-review"></a>
 
-### 02 · 逻辑自查与图文核对
+### 03 · 逻辑自查 | 科研论证与图文核对
 
 [逻辑自查/SKILL.md](逻辑自查/SKILL.md)
 
@@ -90,11 +129,15 @@ flowchart TD
 - **双语修订**　每段修订英文后紧跟对应中文。
 - **作者确认项**　列出需核实的数据、机制解释和应同步修改的图面标注。
 
+**核查示例**　图例标为 μA，正文却写 mA，先回查仪器导出单位和换算过程。电极电位要注明参比电极，器件电压要明确两端测量条件。比较负结合能时同时检查数学大小和物理含义。
+
+需要回写 Word 时先备份副本，校验 XML、图片哈希和引用关系，并在 Word 中复查版式。
+
 > 示例：请核对图 3、表 S2 与第 2.3 节中的质量归一化基准。若电极质量和活性物质质量混用，请标出受影响的比较，不要自行换算缺失数据。
 
 <a id="origin-plotting"></a>
 
-### 03 · OriginPro 科研绘图
+### 04 · origin-scientific-plotting | OriginPro 科研绘图
 
 [origin-scientific-plotting/SKILL.md](origin-scientific-plotting/SKILL.md)
 
@@ -106,6 +149,13 @@ flowchart TD
 | LSV 稳定窗口 | 电位、电流、参比电极、单位及判定阈值 | 核对列映射与阈值交点，绘制主图和局部放大图。 |
 
 默认交付可编辑的 `.opju` 项目。需要 PNG 或 TIF 时请指定格式、尺寸及分辨率。修改已有项目时先备份，复核数据列、坐标、单位、图例和文字重叠。
+
+**两条绘图路径**
+
+- 拉曼分峰：先核查宽区间基线和相邻峰背景，再按有依据的峰位约束拟合。正文展示目标区间，SI 展示完整区间与背景处理，便于复核峰面积。
+- LSV：先核对扫描方向和电流单位，再按指定判据读取交点。插图应使用同一组数据，放大阈值附近区域。
+
+自动化脚本应逐列写入并明确 X/Y 属性，在临时目录预览，保存后释放本次创建的 COM 实例。
 
 > 示例：请用所附 LSV 数据绘制主图并放大阈值附近区域。沿用模板配色，保留原始工作表，另存为 LSV_review.opju，并导出 600 dpi TIF。
 

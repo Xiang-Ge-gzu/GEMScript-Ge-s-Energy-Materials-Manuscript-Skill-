@@ -2,11 +2,33 @@
 
 [English](README.md) · [简体中文](README_zh.md)
 
-**Manuscript tools for energy materials and electrochemistry.** Turn spoken Chinese, English drafts or lab notes into three aligned versions so you can check the science before adopting a stylistic edit.
+**From experimental figures to an English manuscript.** GEMScript supports energy storage and materials research. Start with ge-lab-writing for a side-by-side revision of your notes. If you have raw data and figures, prepare the plots and outline first, then draft and audit the manuscript.
 
 [Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [Downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
 
 [Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
+
+## Choose a starting point
+
+| What you have | Start with | What you get |
+|---|---|---|
+| Chinese notes, English text, SI or a cover letter | [ge-lab-writing](#lab-writing) | Chinese rendering, first English draft and lab-style revision |
+| Main figures and a research question | [energy-materials-paper-writing](#paper-writing) | Claims by figure, evidence gaps and section outline |
+| A draft, figures and supporting information | [逻辑自查](#logic-review) | Prioritized findings, bilingual revisions and author queries |
+| Raman or LSV data and an Origin project | [origin-scientific-plotting](#origin-plotting) | Editable plots and fit or threshold checks |
+
+Use any skill on its own. The arrows below show how an author can pass reviewed outputs between skills on one paper.
+
+```mermaid
+flowchart LR
+ A["Raw data"] --> B["OriginPro plotting"]
+ B -->|Figures and SI| C["Manuscript planning"]
+ C -->|Outline and evidence| D["ge-lab-writing"]
+ E["Lab notes"] --> D
+ D -->|Draft| F["Logic audit"]
+ B -->|Plots and data| F
+ F -->|Author-reviewed changes| D
+```
 
 <a id="start"></a>
 
@@ -51,20 +73,25 @@ flowchart TD
 
 <a id="skills"></a>
 
-## Skill index
+## Skill index and usage
 
-| Entry | Use it for | Example request |
-|---|---|---|
-| [ge-lab-writing](ge-lab-writing/) | Primary writing workflow, SI, captions and cover letters | Draft an abstract from these notes and preserve test conditions. |
-| [energy-materials-paper-writing](#paper-writing) | Manuscript planning and journal conventions | Outline the Results around five figures. |
-| [逻辑自查](#logic-review) | Scientific logic, reviewer concerns and figure consistency | Identify conclusions that Figure 3 cannot support. |
-| [origin-scientific-plotting](#origin-plotting) | Plotting automation with Windows, OriginPro and Python COM | Verify units and column assignments before plotting CV curves. |
+Copy the chosen folder from the repository into your project’s skills directory. Adapt the figure numbers and experimental conditions in the prompts below.
+
+<a id="lab-writing"></a>
+
+### 01 · ge-lab-writing | Lab-specific drafting and editing
+
+[Skill instructions](ge-lab-writing/SKILL.md) · [Calibration evidence](#training)
+
+Supply the source material, target section, comparison baseline and uncertainties together. Check the Chinese rendering for meaning, then compare the subjects, claim strength and numbers in both English drafts. Both are AI outputs and must be kept separate from human revisions.
+
+> Turn these notes into a caption for Figure 4. Describe the overall comparison first, then panels a–d in order. Keep the proposed mechanism separate from the observations.
 
 [Cover letters](ge-lab-writing/references/cover-letter.md) · [Revision rules](ge-lab-writing/references/ge-style.md) · [English usage](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
 
 <a id="paper-writing"></a>
 
-### 01 · Energy materials manuscript writing
+### 02 · energy-materials-paper-writing | Energy materials manuscript writing
 
 [energy-materials-paper-writing/SKILL.md](energy-materials-paper-writing/SKILL.md)
 
@@ -74,11 +101,23 @@ flowchart TD
 2. **Map the argument.** Connect each figure to a question raised in the introduction. Separate observations, possible explanations and supported conclusions. Record reproducibility details in Methods.
 3. **Review the output.** Request an outline, one section or a full English draft. Check terminology, tense, comparison criteria and claims. Current journal instructions take precedence over suggested lengths.
 
+#### A five-section drafting plan
+
+| Section | Starting structure | Author check |
+|---|---|---|
+| Abstract | Context, gap, strategy, evidence, result and significance in roughly 150–220 words | Does the headline number include test conditions? |
+| Introduction | Narrow the question to a measurable trade-off in 3–4 paragraphs | Does the limitation motivate the study? |
+| Methods | Materials, preparation, testing and normalization in experimental order | Could another lab repeat the work? |
+| Results and Discussion | Model → simulation → synthesis and controls → half-cell diagnostics → device validation → matched comparisons | Use only steps supported by actual data. |
+| Conclusion | Revisit the problem, strategy, quantitative result and limits in one paragraph of roughly 120–180 words | Has an unsupported claim slipped in? |
+
+The skill includes 18 writing rules and eight final checks. For an *ACS Energy Letters* submission, prioritize the strongest evidence. In a full *Energy Storage Materials* article, expand on key controls and validation.
+
 > Example: We are targeting Energy Storage Materials. Outline the Results using Figures 1–5. Identify the claim each figure supports and any missing controls. Wait for my review before drafting the abstract.
 
 <a id="logic-review"></a>
 
-### 02 · Scientific logic and figure consistency
+### 03 · 逻辑自查 | Scientific logic and figure consistency
 
 [逻辑自查/SKILL.md](逻辑自查/SKILL.md)
 
@@ -90,11 +129,15 @@ The audit covers physical chemistry, paragraph logic, consistency across figures
 - **Bilingual revision** with each revised English paragraph followed by its Chinese translation.
 - **Author decisions** covering unresolved data, interpretations and corresponding figure edits.
 
+**Example checks.** If the legend uses μA and the text uses mA, trace the conversion to the instrument export. Identify the reference for electrode potentials and the terminals for device voltages. For negative binding energies, check both the inequality and its physical interpretation.
+
+For Word edits, back up the document, validate XML, image hashes and relationships, then inspect the layout in Word.
+
 > Example: Compare the mass normalization in Figure 3, Table S2 and Section 2.3. Flag comparisons that mix electrode mass and active material mass. Do not infer missing conversion factors.
 
 <a id="origin-plotting"></a>
 
-### 03 · Scientific plotting in OriginPro
+### 04 · origin-scientific-plotting | Scientific plotting in OriginPro
 
 [origin-scientific-plotting/SKILL.md](origin-scientific-plotting/SKILL.md)
 
@@ -106,6 +149,13 @@ The audit covers physical chemistry, paragraph logic, consistency across figures
 | LSV stability window | Potential, current, reference electrode, units and threshold | Check column mapping and threshold crossings. Create the main plot and inset. |
 
 The default deliverable is an editable `.opju` project. For PNG or TIF, specify format, dimensions and resolution. Back up existing projects and check data columns, axes, units, legends and label overlap.
+
+**Two plotting workflows**
+
+- Raman fitting: inspect the baseline and adjacent bands across the wider range before fitting justified components. Show the target region in the paper and the full background treatment in the SI so readers can assess peak areas.
+- LSV: verify scan direction and current units before locating the specified threshold crossing. Use the same data for the inset around the crossing.
+
+Automation should write one column at a time, assign X/Y roles explicitly, preview in a temporary workspace and release the COM instance it created after saving.
 
 > Example: Plot the attached LSV data with an inset near the threshold. Keep the template colors and raw worksheet, save a copy as LSV_review.opju and export a 600 dpi TIF.
 
