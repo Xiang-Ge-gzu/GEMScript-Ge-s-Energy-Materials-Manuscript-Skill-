@@ -2,7 +2,7 @@
 
 证据优先级为原始事实与目标刊硬性要求、适用的 ge老师直接修改、[当前加权分布](weighted.md)。以下旧统计仅作历史对照，早期论文独有的表达不推荐，频率不能覆盖明确改稿意图。
 
-本版参考 34 篇研究论文、2 篇综述、189 组独立署名改稿及 N03 的新增修订。频率表示课题组论文中的覆盖情况，不能当成个人口令。只有作用、事实和语法都合适时才用下列表达。不要向论文正文插入本指南中的证据编号或示例数据。
+历史样本含 189 组独立署名改稿及 N03 的新增修订。本次另核对 3 段人工修改（65 个 Word 标记）。论文库共 39 篇，当前加权偏好分开统计 27 篇研究与 1 篇综述。频率表示课题组论文中的覆盖情况，不能当成个人口令。只有作用、事实和语法都合适时才用下列表达。不要向论文正文插入本指南中的证据编号或示例数据。
 
 ## 一段话先决定谁做什么
 
@@ -11,6 +11,20 @@
 - **观察**。以能观察的对象作主语。曲线显示趋势用 shows，电极表现用 exhibits，器件输出用 delivers，静置或循环后的保留值用 retains。电压、容量、电容、能量及其保持率不能互换。保留首次值或分母的原始定义。
 - **解释**。同一句里只有一个明确的推断对象时，可用 “…, indicating …”。若有两个可能的先行项，另起一句用 This difference 或具体物理量说明。用 is consistent with 表示相容性，may be attributed to 表示待验证解释。demonstrates 适合确实完成的功能验证，不能用来强化猜想。
 - **意义**。先写已得到的结果，再判断是否有外推依据。若作者给出了可迁移的原理和适用对象，末句可用 This strategy is expected to … 或 These findings may guide …，明确谁可以用这一发现做什么。尚无推广依据时，停在已验证的结果。避免摘要与结论重复同一愿景。
+
+## 对照初稿和终稿的英文选择（强化第 1 版）
+
+|原意或语境|推荐处理|需避免的偏移|
+|---|---|---|
+|前期只有 A 用作浸出剂|The earlier system used A as the sole leaching agent. We introduced B as a second leaching agent.|only A was present 会排除其他物质。只有确认同一团队及已有报道，才写 our previously reported system。|
+|依托一个体系设计过程|The process is based on … 或 We developed a process based on …|Based on … 后跟不合适的施事。延续前作可用 Building on …, we …。|
+|有多个评价维度|low energy consumption；high efficiency，或 highly efficient；并列最后一项用 and|low-energy 可能掩盖所指指标。避免 highly-efficient 及冗长前置修饰串。|
+|讨论元素的分离与富集|确需说明元素分类时可用 metal elements，资源回收可直接用 metals|不把元素、离子、盐或金属材料互换。|
+|明确功能的证据层级|was designed to act as 表示设计；is proposed to act as 表示假设；acts as 或 acted as 用于资料支持的功能|不能只为语气有力把设计写成已证实的机制。|
+|无需另外加酸调节 pH|No additional acid was required for pH adjustment.|不能推成 acid-free、总试剂消耗下降或所有工序不使用酸。写 acid or base 需两者都明确。|
+|投入与效果|requires 说明需要；consumes 说明实际消耗。把作用主体写清，再用独立句交代副产物|强度与腐蚀性、pH 与浓度、外源与额外、趋零与为零均不能无依据替换。|
+
+当 which 前有多个候选先行项，改用具体主语。两个因果层次可分开写，不能用连续 which 代替证明。强调发现时可用 It is noteworthy that …，也可直接点出关键组分。用 an H⁺ pump，复核单数主语的谓语以及 while 后的主谓或分词结构。对同类结果的持续时间，按原意区分连续、延长和长期稳定。
 
 ## 各章节如何落笔
 
