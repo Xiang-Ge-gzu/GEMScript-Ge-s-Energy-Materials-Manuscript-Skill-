@@ -31,9 +31,10 @@
 flowchart LR
  A["原始数据"] --> B["OriginPro 绘图"]
  B -->|主图与 SI| C["论文结构规划"]
- C -->|提纲与证据| D["ge-lab-writing"]
+ C -->|提纲与证据| D["ge-lab-writing · 按章节起草"]
  E["实验笔记"] --> D
- D -->|英文稿| F["逻辑自查"]
+ D -->|核验并冻结主张| G["Ge 风格润色"]
+ G -->|三版对照| F["逻辑自查"]
  B -->|原图与数据| F
  F -->|作者核实后修订| D
 ```
@@ -61,7 +62,7 @@ flowchart LR
 
 | 中文整理稿 | 初版英文 | 最终英文稿 |
 |---|---|---|
-| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
+| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample, a difference of 9 percentage points. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
 
 差值为 9 个百分点。两版英文都应保留机理的不确定性。长文按三个完整区块交付。投稿前提供目标期刊、稿型和投稿阶段，并核对最新作者指南。
 
@@ -69,19 +70,40 @@ flowchart LR
 
 ## 项目框架与初稿来源
 
-**ge-lab-writing 的第一版英文翻译借鉴了 [nature-skills 的 nature-writing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) 和 [Scientific Agent Skills 的 scientific-writing](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing)。** 前者指导章节组织与论证顺序，后者用于核查证据、术语和不确定性。项目将这些方法整理为[本地流程](ge-lab-writing/references/workflow.md)，无需安装上游程序。随后依据 ge老师的改稿记录与分章统计完成个性化润色。
+**ge-lab-writing v1.1.2 把科学写作和个人风格润色分成两个阶段。** 初版确定“要表达哪些科学主张”，终稿处理“怎样把这些主张写得更清楚”。如果只要求校对语法，直接改原句即可。
+
+### 初版如何形成
+
+[统一初版流程](ge-lab-writing/references/workflow.md) 借鉴了 [nature-skills 的 nature-writing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) 的章节组织方法，以及 [Scientific Agent Skills 的 scientific-writing](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing) 的证据审查方法。两者已整合为一套本地规则，不需要安装或依次运行两个外部技能。
 
 ```mermaid
 flowchart TD
- A["口述、笔记或草稿"] --> B["ge-lab-writing · 整理原意"]
- B --> C["按需选择章节并完成初版"]
- C --> D["证据核查与内容冻结"]
- D --> E["仅做语言与风格润色"]
- T["按需查阅表达偏好"] -.-> E
- E --> F["三版对照与作者复核"]
- G["全文规划"] -.-> B
- H["绘图与图文自查"] -.-> F
+ A["口述、笔记或英文稿"] --> B{"识别任务"}
+ B -->|仅校对| C["只修正指定问题"]
+ B -->|信件或格式| D["读取对应专用指南"]
+ B -->|论文写作| E["第一阶段 · 核对原意与实验条件"]
+ E --> F["只读当前章节规则"]
+ F -->|有依据且允许| G["补充意义、解释机理或突出创新"]
+ F -->|无需增强| H["核验并保存初版英文"]
+ G --> H
+ H -->|只要初版| I["交付初版"]
+ H -->|需要终稿| J["冻结主张、条件和证据强度"]
+ J --> K["第二阶段 · Ge 风格润色"]
+ L["按需查阅句型或加权偏好"] -.-> K
+ K --> M{"回对原稿和初版"}
+ M -->|措辞偏移| K
+ M -->|科学错误| E
+ M -->|一致| N["默认交付中文、初版英文和终稿"]
 ```
+
+### 两个阶段分别能改什么
+
+| 阶段 | 可以做什么 | 需要守住的边界 |
+|---|---|---|
+| [初版英文](ge-lab-writing/references/enhancement.md) | 结合对照、表征和已知研究背景，按需提炼研究意义、提出机理解释、突出相对已有方案的改进。 | 只有现象时，把待验证的解释放在正文外。方法和图注不添加上述内容。实际补充了推论时，在稿外注明依据。 |
+| [Ge 风格终稿](ge-lab-writing/references/style.md) | 参考 ge老师的改稿习惯调整主语、语序、搭配和衔接。 | 不增删独立科学信息，不强化结论。发现初版科学错误时先修正初版，再同步终稿。 |
+
+例如，材料只说明“提高电解液浓度后，自放电减慢”，两版都不能断言离子迁移受限。若另有匹配条件的扩散测量支持，初版可以提出可能解释，终稿仍须保留不确定性。
 
 <a id="skills"></a>
 
@@ -93,13 +115,21 @@ flowchart TD
 
 ### 01 · ge-lab-writing | 课题组写作与润色
 
-[技能入口](ge-lab-writing/SKILL.md) · [校准依据](#training)
+[技能入口](ge-lab-writing/SKILL.md) · [校准依据](#training) · [v1.1.2 更新与回归报告](GEMScript-Report-v1.1.2.md)
 
-把原始材料、目标章节、比较基准和不确定之处放在同一条消息里。先核对中文是否保留原意，再比较两版英文中的主语、语气和数值。两版均为 AI 草稿，不能计为老师亲改记录。
+**按任务和章节加载。** 提供原稿、目标章节、实验条件、对照和未确认的信息。目录版只读取当前步骤需要的文件，默认不读取训练库。单文件指南可以按章节执行，但整份上传仍会占用全文长度。
 
-> 请把下面的口述写成图 4 的图注。先概括整图，再按 a–d 顺序描述各面板。不要把推测的机理写成实验结论。
+| 你的任务 | 使用的规则 | 可以直接这样问 |
+|---|---|---|
+| 写摘要或引言 | [题名与摘要](ge-lab-writing/references/abstract.md) 或 [引言](ge-lab-writing/references/introduction.md) | 根据这组对照突出设计差异，不声称首次报道。 |
+| 整理实验方法 | [实验](ge-lab-writing/references/methods.md) | 保留每份称量、加入顺序和引文，不补写机理。 |
+| 写结果、讨论或结论 | [结果与讨论](ge-lab-writing/references/results.md) 或 [结论](ge-lab-writing/references/conclusion.md) | 区分实测结果和可能解释，列出新增解释的依据。 |
+| 写图注或 SI | [图注与 SI](ge-lab-writing/references/caption.md) | 按图 4a–d 顺序描述各面板，不推断未测性能。 |
+| 写信或核对格式 | [投稿与返修信](ge-lab-writing/references/cover-letter.md) 或 [期刊适配](ge-lab-writing/references/journal.md) | 只检查目标期刊的格式，不改正文。 |
 
-[投稿信](ge-lab-writing/references/cover-letter.md) · [改稿规则](ge-lab-writing/references/ge-style.md) · [英文表达](ge-lab-writing/references/english-patterns.md) · [加权偏好](ge-lab-writing/references/weighted.md)
+**控制输出范围。** 说“只给初版英文”即可跳过个性化润色。说“初版已定，只按 Ge 风格润色”可直接进入第二阶段。默认三版中，两版英文可以相同，均为 AI 草稿，不能计为老师亲改记录。
+
+按需参考 [改稿案例](ge-lab-writing/references/ge-style.md) · [英文句型](ge-lab-writing/references/english-patterns.md) · [加权偏好](ge-lab-writing/references/weighted.md)
 
 <a id="paper-writing"></a>
 

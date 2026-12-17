@@ -33,9 +33,10 @@ Use any skill on its own. The arrows below show how an author can pass reviewed 
 flowchart LR
  A["Raw data"] --> B["OriginPro plotting"]
  B -->|Figures and SI| C["Manuscript planning"]
- C -->|Outline and evidence| D["ge-lab-writing"]
+ C -->|Outline and evidence| D["ge-lab-writing · Draft by section"]
  E["Lab notes"] --> D
- D -->|Draft| F["Logic audit"]
+ D -->|Verify and freeze claims| G["Ge lab style"]
+ G -->|Three versions| F["Logic audit"]
  B -->|Plots and data| F
  F -->|Author-reviewed changes| D
 ```
@@ -63,7 +64,7 @@ flowchart LR
 
 | Chinese rendering | First English draft | Final English version |
 |---|---|---|
-| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
+| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample, a difference of 9 percentage points. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
 
 The difference is 9 percentage points. Both drafts preserve uncertainty about the mechanism. Long manuscripts use three complete blocks. For submission checks, supply the journal, article type and submission stage, then verify the current author instructions.
 
@@ -71,19 +72,40 @@ The difference is 9 percentage points. Both drafts preserve uncertainty about th
 
 ## Architecture and first-draft credits
 
-**The first English translation in ge-lab-writing draws on [nature-writing from nature-skills](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) and [scientific-writing from Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing).** The former informs section structure and argument order. The latter guides checks on evidence, terminology and uncertainty. The [local workflow](ge-lab-writing/references/workflow.md) adapts these methods without running upstream software. Lab-specific editing follows, informed by Ge’s revisions and section-level statistics.
+**ge-lab-writing v1.1.2 separates scientific drafting from lab-style editing.** The draft establishes which claims the evidence supports. The final pass improves how those claims read. A grammar-only request goes straight to the requested corrections.
+
+### How the first draft is built
+
+The [local workflow](ge-lab-writing/references/workflow.md) combines section planning from [nature-writing in nature-skills](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) with evidence checks from [scientific-writing in Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing). Both methods inform a single drafting pass. Neither upstream skill needs to be installed or run.
 
 ```mermaid
 flowchart TD
- A["Notes or draft"] --> B["ge-lab-writing · Recover intended meaning"]
- B --> C["Select a section and draft"]
- C --> D["Verify evidence and freeze claims"]
- D --> E["Edit wording and style only"]
- T["Optional language preferences"] -.-> E
- E --> F["Three versions for author review"]
- G["Manuscript outline"] -.-> B
- H["Plotting and consistency audit"] -.-> F
+ A["Notes or draft"] --> B{"Identify the task"}
+ B -->|Proofread only| C["Make only the requested corrections"]
+ B -->|Letter or formatting| D["Use the relevant specialist guide"]
+ B -->|Manuscript| E["Stage 1 · Check meaning and conditions"]
+ E --> F["Read the relevant section rules"]
+ F -->|Supported and allowed| G["Explain significance, mechanism or novelty"]
+ F -->|No additions| H["Verify and save the first English draft"]
+ G --> H
+ H -->|Draft only| I["Return the draft"]
+ H -->|Final version needed| J["Freeze claims, conditions and certainty"]
+ J --> K["Stage 2 · Edit in Ge lab style"]
+ L["Optional phrasing or weighted preferences"] -.-> K
+ K --> M{"Check against input and draft"}
+ M -->|Wording drift| K
+ M -->|Scientific error| E
+ M -->|Consistent| N["Default output · Chinese, draft and final English"]
 ```
+
+### What each stage can change
+
+| Stage | Allowed edits | Limits |
+|---|---|---|
+| [First draft](ge-lab-writing/references/enhancement.md) | Use controls, characterization and documented context to explain significance, interpret mechanisms or highlight design advances. | Keep unsupported explanations outside the manuscript. Skip additions in Methods and captions. Note the basis for new interpretations separately. |
+| [Ge lab style](ge-lab-writing/references/style.md) | Adjust subjects, syntax, word choice and transitions using Ge’s editing preferences. | Preserve every scientific claim and its degree of certainty. Correct scientific errors in the first draft before updating the final version. |
+
+For example, slower self-discharge at higher electrolyte concentration alone cannot establish restricted ion transport. If diffusion measurements under comparable conditions support that interpretation, the draft may propose it and the final version must preserve the uncertainty.
 
 <a id="skills"></a>
 
@@ -95,13 +117,21 @@ Copy the chosen folder from the repository into your project’s skills director
 
 ### 01 · ge-lab-writing | Lab-specific drafting and editing
 
-[Skill instructions](ge-lab-writing/SKILL.md) · [Calibration evidence](#training)
+[Skill entry](ge-lab-writing/SKILL.md) · [Calibration evidence](#training) · [v1.1.2 release and regression report](GEMScript-Report-v1.1.2.md)
 
-Supply the source material, target section, comparison baseline and uncertainties together. Check the Chinese rendering for meaning, then compare the subjects, claim strength and numbers in both English drafts. Both are AI outputs and must be kept separate from human revisions.
+**Load rules by task and section.** Supply the source text, section, conditions, controls and uncertainties. The directory version reads only the files required for the current step and skips the training archive. Uploading the portable guide still uses its full input length.
 
-> Turn these notes into a caption for Figure 4. Describe the overall comparison first, then panels a–d in order. Keep the proposed mechanism separate from the observations.
+| Task | Relevant rules | Example request |
+|---|---|---|
+| Abstract or introduction | [Title and abstract](ge-lab-writing/references/abstract.md) or [Introduction](ge-lab-writing/references/introduction.md) | Highlight the design difference supported by these controls. Avoid priority claims. |
+| Experimental procedures | [Methods](ge-lab-writing/references/methods.md) | Keep quantities per sample, order of addition and citations. Omit interpretation. |
+| Results, discussion or conclusion | [Results and discussion](ge-lab-writing/references/results.md) or [Conclusion](ge-lab-writing/references/conclusion.md) | Separate observations from interpretations and identify evidence for each new inference. |
+| Captions or SI | [Captions and SI](ge-lab-writing/references/caption.md) | Describe panels 4a–d in order. Do not infer unmeasured properties. |
+| Correspondence or formatting | [Letters](ge-lab-writing/references/cover-letter.md) or [Journal checks](ge-lab-writing/references/journal.md) | Check the journal format only. Leave the text unchanged. |
 
-[Cover letters](ge-lab-writing/references/cover-letter.md) · [Revision rules](ge-lab-writing/references/ge-style.md) · [English usage](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
+**Control the output.** Ask for “first English draft only” to skip personalization or “edit my approved draft in Ge lab style only” to start at stage two. The two English versions may be identical. Both are AI drafts and must stay separate from verified edits by Ge.
+
+Optional references · [Revision examples](ge-lab-writing/references/ge-style.md) · [English patterns](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
 
 <a id="paper-writing"></a>
 
