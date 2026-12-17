@@ -1,88 +1,102 @@
-# GEMScript — Ge's Energy & Materials Manuscript (Skill)
+# GEMScript · Ge’s Energy & Materials Manuscript Skill
 
-> **AI Agent Skills for electrochemical energy storage & materials science**: automated OriginPro plotting, top-journal English manuscript drafting, and devil's-advocate logic & figure–text auditing.
+[English](README.md) · [简体中文](README_zh.md)
 
-[![Project](https://img.shields.io/badge/Project-GEMScript-1d4ed8.svg)](#about)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-3%20Skills-0284c7.svg)](#skills-overview)
-[![Domain](https://img.shields.io/badge/Domain-Electrochemical%20Energy%20Storage%20%26%20Materials-0f766e.svg)](#training-corpus--representative-literature-sources)
-[![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
-[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#license)
+**Manuscript tools for energy materials and electrochemistry.** Turn spoken Chinese, English drafts or lab notes into three aligned versions so you can check the science before adopting a stylistic edit.
 
-**English** | [简体中文](./README_zh.md)
+[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [Downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
 
----
+[Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
 
-## About
+<a id="start"></a>
 
-**GEMScript** (*Ge's Energy & Materials Manuscript (Skill)*) is an open-source collection of modular **AI Agent Skills** engineered for researchers in **electrochemical energy storage and materials science**—spanning batteries, supercapacitors, electrolyte design, electrode engineering, self-discharge mechanisms, and intercalation pseudocapacitance.
+## Quick start
 
-Unlike generic academic writing prompts, GEMScript distills peer-reviewed publication patterns from **Prof. Xiang Ge's research group (Guizhou University)** into executable `SKILL.md` specifications:
+**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
 
-- **Top-Journal Domain Grounding**: Encodes structural blueprints, evidence chains, and stylistic discipline extracted directly from published articles in *Adv. Mater.*, *Energy Storage Mater.*, *ACS Energy Lett.*, *J. Energy Chem.*, and *J. Energy Storage*.
-- **Figure-First Forensic Rigor**: Enforces verification of raw figures, SI tables, units, and physical/thermodynamic boundaries before editing prose—eliminating ungrounded speculation and AI-generated filler.
-- **Reproducible Scientific Plotting**: Automates publication-grade OriginPro (`.opju`) data processing and figure assembly via Python `win32com` + LabTalk with built-in backups and visual delivery checklists.
+**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Skill-v1.1.0.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
 
----
+| Agent | Entry point | Invoke |
+|---|---|---|
+| Codex | `.agents/skills/ge-lab-writing/SKILL.md` | `$ge-lab-writing` |
+| Claude Code | `.claude/skills/ge-lab-writing/SKILL.md` | `/ge-lab-writing` |
 
-## Workflow Overview
+**Try a paragraph** (illustrative data)
+
+> Use GEMScript to write a Results paragraph in three aligned versions. Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism is unverified.
+
+| Chinese rendering | First English draft | Final English version |
+|---|---|---|
+| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
+
+The difference is 9 percentage points. Both drafts preserve uncertainty about the mechanism. Long manuscripts use three complete blocks. For submission checks, supply the journal, article type and submission stage, then verify the current author instructions.
+
+<a id="architecture"></a>
+
+## Architecture and first-draft credits
+
+**The first English translation in ge-lab-writing draws on [nature-writing from nature-skills](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) and [scientific-writing from Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing).** The former informs section structure and argument order. The latter guides checks on evidence, terminology and uncertainty. The [local workflow](ge-lab-writing/references/workflow.md) adapts these methods without running upstream software. Lab-specific editing follows, informed by Ge’s revisions and section-level statistics.
+
+```mermaid
+flowchart TD
+ A["Notes or draft"] --> B["ge-lab-writing · Recover intended meaning"]
+ B --> C["nature-writing · Structure the argument"]
+ C --> D["scientific-writing · Check evidence and draft in English"]
+ D --> E["Lab-specific revision"]
+ T["training · Corpus and revision pairs"] --> E
+ E --> F["Three versions for author review"]
+ G["Manuscript outline"] -.-> B
+ H["Plotting and consistency audit"] -.-> F
+```
+
+<a id="skills"></a>
+
+## Skill index
+
+| Entry | Use it for | Example request |
+|---|---|---|
+| [ge-lab-writing](ge-lab-writing/) | Primary writing workflow, SI, captions and cover letters | Draft an abstract from these notes and preserve test conditions. |
+| [energy-materials-paper-writing](energy-materials-paper-writing/SKILL.md) | Manuscript planning and journal conventions | Outline the Results around five figures. |
+| [逻辑自查](逻辑自查/SKILL.md) | Scientific logic, reviewer concerns and figure consistency | Identify conclusions that Figure 3 cannot support. |
+| [origin-scientific-plotting](origin-scientific-plotting/SKILL.md) | Plotting automation with Windows, OriginPro and Python COM | Verify units and column assignments before plotting CV curves. |
+
+[Cover letters](ge-lab-writing/references/cover-letter.md) · [Revision rules](ge-lab-writing/references/ge-style.md) · [English usage](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
+
+<a id="training"></a>
+
+## Training data and reproducibility
+
+[training](training/) contains evidence and analysis for calibrating writing rules. The workflow leaves model weights unchanged.
 
 ```mermaid
 flowchart LR
-    A["Raw Experimental Data & .opju"] --> B["origin-scientific-plotting<br/>Baseline, Deconvolution, LSV/CV/GCD/Ragone, Insets"]
-    B --> C["energy-materials-paper-writing<br/>Journal Adaptation, 6-Stage Logic Chain, Academic Prose"]
-    C --> D["逻辑自查<br/>6-Dimension Devil's-Advocate Audit & De-AI Polish"]
-    D -- "Figure / Data Mismatch Found" --> B
-    D -- "Passed All Checks" --> E["Submission-Ready Manuscript, SI & Origin Figures"]
+ A["39 papers"] --> B["228 sections"] --> C["Year and JIF weighting"]
+ D["189 revision analyses"] --> E["Review editorial intent"]
+ C --> F["Review proposed rules"]
+ E --> F
+ F --> G["ge-lab-writing"] --> H["Portable guide"]
 ```
 
----
+[Papers and 11 SI excerpts](training/data/) · [Revisions](training/data/revisions.md) · [8 cover-letter excerpts](training/data/letters.md) · [Paper weights](training/论文权重.csv) · [Phrase coverage](training/加权词组.csv)
 
-## Skills Overview
+Eleven papers from 2018 or earlier serve as historical comparisons. The analysis separates 27 research papers from one review. Each phrase counts once per paper, with a three-year half-life and within-corpus journal ranking. Letter excerpts overlap with revision records. Verify all 836 rows from the repository root with Python 3.11+.
 
-| Skill | Specification | Core Role | Primary Triggers / Use Cases |
-| :--- | :--- | :--- | :--- |
-| **Energy & Materials Paper Writing** | [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md) | End-to-end English manuscript structuring, drafting, and journal-style polishing | Drafting outlines, Abstract, Introduction, Results & Discussion, and Conclusions targeting *Adv. Mater.*, *Energy Storage Mater.*, *J. Energy Chem.*, *ACS Energy Lett.*, and *J. Energy Storage* |
-| **逻辑自查 (Logic & Forensic Audit)** | [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md) | Devil's-advocate paragraph-by-paragraph scientific logic audit, figure–text verification, and de-AI polishing | Auditing drafts for overclaiming, physical/thermodynamic flaws, paragraph balance, reviewer traps, and side-by-side EN/ZH revision |
-| **Origin Scientific Plotting** | [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md) | Automated data processing and publication-grade OriginPro (`.opju`) graph generation via Python + `win32com` + LabTalk | Raman baseline & multi-peak deconvolution, LSV/CV/GCD/EIS/Ragone plotting, zoomed insets, legend/naming standardization |
+```shell
+python -X utf8 training/check_public.py
+```
 
----
+Use the [curated package](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Training-v1.1.0.zip) to reproduce the statistics. Original files are separate [v1.1.0 assets](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0). Consult the [file index](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv) and check permissions before reuse.
 
-## Skill Highlights
+<a id="credits"></a>
 
-### 1. `energy-materials-paper-writing`
-*Guidebook: [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md)*
+## Contributors and maintenance
 
-- **Journal Genre Adaptation**: Distinct structural templates for flagship materials journals (*Adv. Mater.*), energy-chemistry full articles (*Energy Storage Mater.*, *J. Energy Chem.*, *J. Energy Storage*), and rapid letters (*ACS Energy Lett.*).
-- **Proven Section Blueprints**:
-  - **Abstract**: 6-step funnel (150–220 words).
-  - **Introduction**: 3–4 paragraph inverted pyramid with trade-off / decoupling framing (no author-by-author laundry lists).
-  - **Results & Discussion**: 6-stage evidence chain (`Model → Simulation → Synthesis/Control Parity → Half-Cell → Full-Device & Mechanism → Standardized Benchmarking & Practical Demo`).
-  - **Conclusion**: Single-paragraph 4-step synthesis (120–180 words).
-- **Language Discipline & Pre-Submission Checklist**: Functional tense allocation, active/passive voice ratios, sentence-length rhythm (20–26 words average), 18 core writing rules, and an 8-point self-check list.
+- [BadGuy-hang](https://github.com/BadGuy-hang) · Lab writing skill, training corpus, weighting and reproducibility tools.
+- [xliu103](https://github.com/xliu103) · Energy materials writing, logic review, Origin plotting and [handover notes](energy-materials-paper-writing/xliu).
 
-### 2. `逻辑自查` (Scientific Logic & Forensic Audit)
-*Guidebook: [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md)*
+For feedback, include a redacted input, actual output, preferred revision and rationale. Keep AI drafts separate from human edits. After changing the main skill, run `python -X utf8 export_guide.py`, review the guide and commit by feature. See [maintenance](MAINTAINING.md) and [release notes](CHANGELOG.md).
 
-- **Figure-First Forensic Protocol**: Always inspects source figures, SI plots, fitting tables, and prior sections before auditing prose—eliminating silent figure–text mismatches.
-- **Six Audit Dimensions**:
-  - **Physical & Thermodynamic Rigor**: Flags conceptual boundary errors, unmeasured overclaiming (e.g., asserting unmeasured viscosity, rheology, or CEI/SEI), and symmetric thermodynamic contradictions.
-  - **Structural Independence & Flow**: Enforces one clear sub-argument per paragraph, balanced main-vs-SI emphasis, and closed-loop argument transitions.
-  - **Forensic Figure–Text Consistency**: Checks curve colors, legend assignments, units (`m` vs. `M`, `μA` vs. `mA`, `Voltage` vs. `Potential`), R² values, subpanel order, and ghost methods.
-  - **Pre-Emptive Reviewer Defense**: Standardizes electrode naming, mathematical inequality direction for negative binding energies, and one-sentence shields for common reviewer questions.
-  - **De-AI Academic Prose**: Removes theatrical filler phrases, adverb crutches (`Crucially,`, `Notably,`, `Remarkably,`), and repetitive `To + verb` paragraph openings.
-  - **Standardized Delivery**: Outputs a severity-ranked issue list, side-by-side revised English + Chinese translation, and explicit author-confirmation items before modifying manuscript files.
-
-### 3. `origin-scientific-plotting`
-*Guidebook: [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md)*
-
-- **Safe Non-Destructive Automation**: Auto-backups before touching source `.opju` files, isolates processing in temporary workspace folders, runs visual preview checks, and prevents background `Origin64.exe` zombie locks via clean `atexit` COM shutdown.
-- **Battle-Tested COM & LabTalk Engineering Rules**: 1D column-wise data injection (zero transposition bugs), explicit X/Y column typing, strict short-name rules, publication-grade Arial bold enclosed axes, pixel-aligned native legends, semi-transparent filled peaks, and collision-free dual-layer zoomed insets.
-- **Standardized Workflows**:
-  - **Workflow A**: Raman linear baseline anchoring + wide-range simultaneous Pseudo-Voigt/Gaussian deconvolution + dual main/SI figure delivery.
-  - **Workflow B**: Forensic LSV / electrochemical stability window verification, forward-scan extraction, unified naming/color palette, and main + zoomed inset layout.
-- **Delivery Verification**: 8-point visual & data checklist executed prior to saving the final `.opju`.
-
----
+<a id="papers"></a>
 
 ## Training Corpus & Representative Literature Sources
 
@@ -120,89 +134,4 @@ The manuscript blueprints, argumentation chains, and stylistic discipline in **G
 
 ---
 
-## Repository Structure
-
-```text
-GEMScript/
-├── .gitattributes
-├── .gitignore
-├── HANDOVER.md
-├── LICENSE
-├── README.md
-├── README_zh.md
-├── energy-materials-paper-writing/
-│   └── SKILL.md
-├── origin-scientific-plotting/
-│   └── SKILL.md
-└── 逻辑自查/
-    └── SKILL.md
-```
-
----
-
-## Quick Start
-
-### 1. Install GEMScript
-
-Clone this repository into your AI coding agent's global skills directory (for example, `~/.gemini/config/skills/` or your workspace `.agents/skills/` folder):
-
-```bash
-git clone https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-.git ~/.gemini/config/skills
-```
-
-Or copy the individual skill folders (`energy-materials-paper-writing/`, `逻辑自查/`, `origin-scientific-plotting/`) into your existing skills root so each skill remains at `<skills-root>/<skill-name>/SKILL.md`.
-
-### 2. Prerequisites
-
-- **`energy-materials-paper-writing` & `逻辑自查`**: No external software dependencies; works out of the box with any agent supporting the `SKILL.md` specification.
-- **`origin-scientific-plotting`** *(Windows only)*:
-  - Installed **OriginPro** (registered COM automation server)
-  - Python 3.8+ with:
-    ```bash
-    pip install pywin32 numpy scipy
-    ```
-
----
-
-## Usage Examples
-
-Once installed, the agent automatically discovers and activates the matching skill based on your request, or you can invoke them explicitly:
-
-- **Drafting or Polishing a Manuscript Section** (`energy-materials-paper-writing`):
-  > "Use `energy-materials-paper-writing` to draft Section 3.1 targeting *Energy Storage Materials* based on Fig. 1 and Fig. 2, following the 6-stage evidence chain."
-- **Running a Devil's-Advocate Audit** (`逻辑自查`):
-  > "Apply `逻辑自查` to Section 3 of my manuscript. Check every claim against Fig. 1–4 and SI data, flag any ungrounded speculation or missing citations, and provide revised English with Chinese comparison."
-- **Automating OriginPro Plotting** (`origin-scientific-plotting`):
-  > "Use `origin-scientific-plotting` to perform linear baseline subtraction and 4-peak Gaussian O–H deconvolution on `Raman.opju`, generate both main and SI validation graphs with R² labels, and back up the original file first."
-- **Full Combined Pipeline**:
-  > "First verify and re-plot the LSV and Ragone figures in `.opju` with `origin-scientific-plotting`, then sync the quantitative numbers into Results & Discussion with `energy-materials-paper-writing`, and finally run a full-manuscript pass with `逻辑自查`."
-
----
-
-## Customization & Contributing
-
-Each skill is defined as a self-contained Markdown specification (`SKILL.md`) with YAML frontmatter (`name` and `description`):
-
-1. Edit any `SKILL.md` directly to add lab-specific naming conventions, journal formatting preferences, or new Origin LabTalk templates.
-2. When contributing new skills or improvements, keep domain rules generalizable (avoid hardcoding unpublished manuscript data or machine-specific local paths).
-
----
-
-## Citation
-
-If **GEMScript** assists your manuscript preparation or scientific plotting workflow, please acknowledge the repository and cite the relevant domain papers from Prof. Xiang Ge's group listed above:
-
-```bibtex
-@misc{gemscript2026,
-  title  = {GEMScript: Ge's Energy \& Materials Manuscript (Skill)},
-  author = {Ge Research Group, Guizhou University},
-  year   = {2026},
-  howpublished = {\url{https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-}}
-}
-```
-
----
-
-## License
-
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). Feel free to use, adapt, and share for academic research.
+Credit GEMScript, the version used and the papers you cite. Project code uses [MIT](LICENSE) and original documentation uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party terms apply separately. See [licensing notes](NOTICE.md).

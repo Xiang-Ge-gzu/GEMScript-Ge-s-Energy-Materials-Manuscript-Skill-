@@ -1,88 +1,102 @@
-# GEMScript — Ge's Energy & Materials Manuscript (Skill)
+# GEMScript · Ge’s Energy & Materials Manuscript Skill
 
-> **面向电化学储能与材料科学的 AI Agent Skills 技能库**：集 OriginPro 自动化科研绘图、顶刊英文论文撰写与魔鬼审稿人级逻辑/图文自查于一体。
+[English](README.md) · [简体中文](README_zh.md)
 
-[![Project](https://img.shields.io/badge/Project-GEMScript-1d4ed8.svg)](#关于项目)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-3%20Skills-0284c7.svg)](#技能总览)
-[![Domain](https://img.shields.io/badge/Domain-电化学储能与材料科学-0f766e.svg)](#核心学习与提炼文献源葛翔教授课题组代表作)
-[![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
-[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#开源协议)
+**能源材料与电化学论文写作工具**。从中文口述、英文草稿或实验笔记出发，逐段核对中文原意、初版英文和课题组风格终稿。
 
-[English](./README.md) | **简体中文**
+[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)
 
----
+[快速开始](#start) · [项目框架](#architecture) · [技能索引](#skills) · [校准与复核](#training) · [贡献](#credits) · [参考文献](#papers)
 
-## 关于项目
+<a id="start"></a>
 
-**GEMScript**（*Ge's Energy & Materials Manuscript (Skill)*）是一套面向**电化学储能与材料科学**研究者的开源模块化 **AI Agent Skills 技能库**，覆盖二次电池、超级电容器、电解液调控、电极工程、自放电机理与插层赝电容等核心研究方向。
+## 快速开始
 
-区别于泛化的通用学术写作提示词，GEMScript 将**贵州大学葛翔教授课题组**多篇高水平代表作的论文范式与实操经验，沉淀为可执行、可复用的 `SKILL.md` 规范：
+**对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
 
-- **顶刊领域范式沉淀**：直接提炼自 *Adv. Mater.*、*Energy Storage Mater.*、*ACS Energy Lett.*、*J. Energy Chem.* 与 *J. Energy Storage* 等已发表代表作的章节蓝图、证据链与学术英语纪律。
-- **先读图、后审稿的法医严谨性**：在改写正文前强制核验原始图表、SI 数据表、单位规范与物理/热力学边界，从源头杜绝“凭空猜测”与“AI 腔套话”。
-- **可复现的自动化科研绘图**：基于 Python `win32com` + LabTalk 自动化驱动 OriginPro (`.opju`) 数据处理与出版级组图，内置自动备份与 8 项交付前视觉核验清单。
+**本地助手**　下载 [写作技能包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Skill-v1.1.0.zip)，解压后复制整个 ge-lab-writing 文件夹，保留 references。下列路径相对于论文项目根目录。其他三个技能从本仓库对应目录单独获取。
 
----
+| 工具 | 文件入口 | 调用 |
+|---|---|---|
+| Codex | `.agents/skills/ge-lab-writing/SKILL.md` | `$ge-lab-writing` |
+| Claude Code | `.claude/skills/ge-lab-writing/SKILL.md` | `/ge-lab-writing` |
 
-## 工作流总览
+**试写一段**（模拟数据）
+
+> 按 GEMScript 写结果段，给出三版对照。同一条件下，对照组容量保持率为 82%，改性组为 91%。原因还没有验证。
+
+| 中文整理稿 | 初版英文 | 最终英文稿 |
+|---|---|---|
+| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
+
+差值为 9 个百分点。两版英文都应保留机理的不确定性。长文按三个完整区块交付。投稿前提供目标期刊、稿型和投稿阶段，并核对最新作者指南。
+
+<a id="architecture"></a>
+
+## 项目框架与初稿来源
+
+**ge-lab-writing 的第一版英文翻译借鉴了 [nature-skills 的 nature-writing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) 和 [Scientific Agent Skills 的 scientific-writing](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing)。** 前者指导章节组织与论证顺序，后者用于核查证据、术语和不确定性。项目将这些方法整理为[本地流程](ge-lab-writing/references/workflow.md)，无需安装上游程序。随后依据 ge老师的改稿记录与分章统计完成个性化润色。
+
+```mermaid
+flowchart TD
+ A["口述、笔记或草稿"] --> B["ge-lab-writing · 整理原意"]
+ B --> C["nature-writing · 组织论证"]
+ C --> D["scientific-writing · 证据审校与英文初稿"]
+ D --> E["课题组风格润色"]
+ T["training · 分章语料与改稿对照"] --> E
+ E --> F["三版对照与作者复核"]
+ G["全文规划"] -.-> B
+ H["绘图与图文自查"] -.-> F
+```
+
+<a id="skills"></a>
+
+## 技能索引
+
+| 入口 | 适用任务 | 示例请求 |
+|---|---|---|
+| [ge-lab-writing](ge-lab-writing/) | 主要写作入口，含 SI、图注和投稿信 | 将这段口述改成摘要，保留测试条件。 |
+| [energy-materials-paper-writing](energy-materials-paper-writing/SKILL.md) | 全文布局、期刊体裁和章节衔接 | 结合五张主图安排结果段顺序。 |
+| [逻辑自查](逻辑自查/SKILL.md) | 查证据缺口、图文矛盾和审稿风险 | 标出图 3 无法支持的结论。 |
+| [origin-scientific-plotting](origin-scientific-plotting/SKILL.md) | OriginPro 绘图，自动化需要 Windows、OriginPro 和 Python COM 环境 | 对照列名与单位绘制 CV 曲线。 |
+
+[投稿信](ge-lab-writing/references/cover-letter.md) · [改稿规则](ge-lab-writing/references/ge-style.md) · [英文表达](ge-lab-writing/references/english-patterns.md) · [加权偏好](ge-lab-writing/references/weighted.md)
+
+<a id="training"></a>
+
+## 训练资料与复核
+
+[training](training/) 是校准写作规则的数据与分析目录。规则更新不涉及模型权重训练。
 
 ```mermaid
 flowchart LR
-    A["原始实验数据与 .opju 文件"] --> B["origin-scientific-plotting<br/>基线扣除、分峰拟合、LSV/CV/GCD/Ragone 与局部放大图"]
-    B --> C["energy-materials-paper-writing<br/>期刊体裁适配、六阶段证据链、顶刊学术英语风格"]
-    C --> D["逻辑自查<br/>六维度魔鬼审稿人审校、图文核对与去 AI 套话润色"]
-    D -- "发现图文 / 数据不一致" --> B
-    D -- "全部核验通过" --> E["可投稿级正文、SI 与 Origin 出版级图表"]
+ A["39 篇论文"] --> B["228 个章节"] --> C["年份与 JIF 加权"]
+ D["189 组修改分析"] --> E["核对改动意图"]
+ C --> F["人工复核规则"]
+ E --> F
+ F --> G["ge-lab-writing"] --> H["跨平台指南"]
 ```
 
----
+[分篇语料与 11 份 SI 节选](training/data/) · [修改对照](training/data/revisions.md) · [8 组投稿信节选](training/data/letters.md) · [论文权重](training/论文权重.csv) · [词组统计](training/加权词组.csv)
 
-## 技能总览
+2018 年及以前的 11 篇仅作对照。27 篇研究论文和 1 篇综述分开统计。每个表达按篇计数，按三年半衰期和库内期刊排名加权。投稿信与改稿存在重合。用 Python 3.11+ 在仓库根目录核验 836 行统计。
 
-| 技能名称 | 规范文件 | 核心定位 | 典型触发场景 |
-| :--- | :--- | :--- | :--- |
-| **Energy & Materials Paper Writing** | [`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md) | 储能与材料英文论文全流程构思、撰写与期刊风格润色 | 撰写或打磨大纲、Abstract、Introduction、Results & Discussion、Conclusions，精准适配 *Adv. Mater.*、*Energy Storage Mater.*、*J. Energy Chem.*、*ACS Energy Lett.* 与 *J. Energy Storage* |
-| **逻辑自查** | [`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md) | 魔鬼审稿人级逐段科学逻辑审查、图文法医核对与去 AI 润色 | 逐段排查过度推论、物理/热力学漏洞、段落失衡、审稿雷区，并输出中英对照修改版 |
-| **Origin Scientific Plotting** | [`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md) | 基于 Python + `win32com` + LabTalk 的 OriginPro (`.opju`) 自动化数据处理与出版级绘图 | 拉曼线性基线扣除与宽区间多峰拟合、LSV/CV/GCD/EIS/Ragone 绘图、局部放大双图层（Inset）排版、图例与命名规范化 |
+```shell
+python -X utf8 training/check_public.py
+```
 
----
+[清洗包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Training-v1.1.0.zip) 支持复算。原件作为独立附件存放在 [v1.1.0](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0)，按[文件索引](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv)定位，复用前核对授权。
 
-## 核心技能亮点
+<a id="credits"></a>
 
-### 1. `energy-materials-paper-writing`
-*指南文件：[`energy-materials-paper-writing/SKILL.md`](./energy-materials-paper-writing/SKILL.md)*
+## 贡献与维护
 
-- **期刊体裁精准适配**：区分旗舰材料类期刊（*Adv. Mater.*）、能源化学长文（*Energy Storage Mater.*, *J. Energy Chem.*, *J. Energy Storage*）及高密度快讯（*ACS Energy Lett.*）的叙事节奏与篇幅配置。
-- **经过验证的章节蓝图**：
-  - **Abstract**：6 步递进式漏斗结构（150–220 词）。
-  - **Introduction**：3–4 段倒金字塔结构，以定量“权衡 / 解耦”矛盾切入（杜绝按作者流水账式文献罗列）。
-  - **Results & Discussion**：6 阶段完整证据链（`理论模型 → 模拟计算 → 合成与对照一致性 → 半电池诊断 → 全器件与机理验证 → 标准化对标与实际应用演示`）。
-  - **Conclusion**：单段 4 步收束（120–180 词）。
-- **语言纪律与投稿自检**：明确功能性时态分配、主被动语态比例、句长节奏（平均 20–26 词）、18 条核心写作铁律及 8 项投稿前终检清单。
+- [BadGuy-hang](https://github.com/BadGuy-hang) · 课题组写作技能、训练语料、加权统计和复核工具。
+- [xliu103](https://github.com/xliu103) · 能源材料论文写作、逻辑自查、Origin 绘图及[交接资料](energy-materials-paper-writing/xliu)。
 
-### 2. `逻辑自查`
-*指南文件：[`逻辑自查/SKILL.md`](./逻辑自查/SKILL.md)*
+反馈请提供脱敏输入、实际输出、期望改法及理由。AI 生成稿与作者亲改样本分开记录。修改主技能后运行 `python -X utf8 export_guide.py`，复查指南并按功能提交。参阅[维护说明](MAINTAINING.md)和[版本记录](CHANGELOG.md)。
 
-- **先读图、后审稿的法医工作流**：在审查正文前强制先核验主图、SI 附图、拟合数据表及前文定义，彻底杜绝“文不对图、数据打架”。
-- **六大审查维度**：
-  - **物理与热力学严谨性**：严查概念越界、无实测依据的“凭空猜测”（如未测流变却断言黏度、未测表征却推断 CEI/SEI）以及对称热力学自相矛盾。
-  - **结构自立与叙事流**：确保每段只服务一个清晰子论点、主次篇幅均衡（核心机理详写、辅助信息入 SI）、段间过渡闭环无断层。
-  - **图文法医级一致性**：逐项校验曲线颜色、图例归属、单位规范（`m` vs. `M`、`μA` vs. `mA`、`Voltage` vs. `Potential`）、R² 数值、子图顺序与“幽灵方法”。
-  - **审稿雷区预判与前置防御**：统一电极/电解液命名、核查负值结合能的数学不等号方向，并为高频审稿质疑预埋一句式防线。
-  - **去 AI 套话与顶刊化润色**：清除戏剧化套话、高频副词拐杖（`Crucially,`、`Notably,`、`Remarkably,`）以及段首重复的 `To + 动词` 句式。
-  - **标准化交付协议**：输出按严重程度分级的问题清单、中英对照精修段落，并在回写正式稿前列出需作者确认的事项。
-
-### 3. `origin-scientific-plotting`
-*指南文件：[`origin-scientific-plotting/SKILL.md`](./origin-scientific-plotting/SKILL.md)*
-
-- **安全无损自动化**：修改源 `.opju` 前自动备份，所有中间数据隔离在临时工作区，生成预览图目视核验，并通过 `atexit` 彻底释放 COM 句柄防止后台残留 `Origin64.exe` 锁死文件。
-- **实战总结的 COM 与 LabTalk 铁律**：一维逐列写入杜绝转置 Bug、显式设定 X/Y 列属性、严格遵循短名规范、出版级 Arial 加粗封闭四边框、原生图例零重叠对齐、半透明峰面积填充以及无碰撞双图层局部放大 Inset。
-- **两大标准化管线**：
-  - **管线 A（拉曼分峰）**：宽区间线性基线锚定 + 多峰 Pseudo-Voigt/Gaussian 同步拟合 + 正文主图与 SI 验证图双交付。
-  - **管线 B（LSV / 电化学窗口）**：扫描区间法医核对、正向扫描提取、统一命名与配色方案、主图 + 局部放大图精准排版。
-- **交付终检**：保存最终 `.opju` 前执行 8 项视觉与数据核验清单。
-
----
+<a id="papers"></a>
 
 ## 核心学习与提炼文献源（葛翔教授课题组代表作）
 
@@ -120,89 +134,4 @@ flowchart LR
 
 ---
 
-## 仓库目录结构
-
-```text
-GEMScript/
-├── .gitattributes
-├── .gitignore
-├── HANDOVER.md
-├── LICENSE
-├── README.md
-├── README_zh.md
-├── energy-materials-paper-writing/
-│   └── SKILL.md
-├── origin-scientific-plotting/
-│   └── SKILL.md
-└── 逻辑自查/
-    └── SKILL.md
-```
-
----
-
-## 快速开始
-
-### 1. 安装 GEMScript
-
-将本仓库克隆至 AI 编程助手的全局技能目录（例如 `~/.gemini/config/skills/` 或工作区 `.agents/skills/` 目录）：
-
-```bash
-git clone https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-.git ~/.gemini/config/skills
-```
-
-或者将三个独立技能文件夹（`energy-materials-paper-writing/`、`逻辑自查/`、`origin-scientific-plotting/`）直接复制到现有的 skills 根目录中，保持 `<skills-root>/<skill-name>/SKILL.md` 的层级结构即可自动识别。
-
-### 2. 环境依赖
-
-- **`energy-materials-paper-writing` 与 `逻辑自查`**：无需任何外部软件依赖，支持 `SKILL.md` 规范的 AI Agent 均可开箱即用。
-- **`origin-scientific-plotting`**（*仅限 Windows*）：
-  - 已安装并注册 COM 服务的 **OriginPro**
-  - Python 3.8+ 并安装以下依赖：
-    ```bash
-    pip install pywin32 numpy scipy
-    ```
-
----
-
-## 使用示例
-
-安装完成后，AI Agent 会根据你的任务意图自动匹配激活相应技能，也可以通过提示词显式指定：
-
-- **撰写或润色论文章节**（`energy-materials-paper-writing`）：
-  > “调用 `energy-materials-paper-writing`，对照 *Energy Storage Materials* 风格，基于 Fig. 1 和 Fig. 2 撰写 3.1 节，严格遵循六阶段证据链。”
-- **执行魔鬼审稿人级自查**（`逻辑自查`）：
-  > “使用 `逻辑自查` 对第三章全文进行严格审校：逐句核对主图、SI 数据与文献支撑，指出所有凭空猜测或逻辑断层，并给出中英对照修改版。”
-- **自动化 OriginPro 绘图**（`origin-scientific-plotting`）：
-  > “使用 `origin-scientific-plotting` 对 `Raman.opju` 执行线性基线扣除和 4 峰 Gaussian O–H 分峰拟合，生成主图和 SI 验证图并标注 R²，修改前先自动备份原文件。”
-- **全流程联合调用**：
-  > “先用 `origin-scientific-plotting` 核对并重绘 `.opju` 中的 LSV 与 Ragone 图，再用 `energy-materials-paper-writing` 将最新定量数据同步写入结果与讨论，最后调用 `逻辑自查` 做全稿终审。”
-
----
-
-## 自定义与贡献
-
-每个技能均由包含 YAML 元数据头（`name`、`description`）的独立 `SKILL.md` 文件定义：
-
-1. 可直接编辑任意 `SKILL.md`，补充课题组专属的样品命名规则、目标期刊排版习惯或新的 Origin LabTalk 绘图模板。
-2. 提交 PR 或扩展新技能时，请确保规则具备通用性，切勿硬编码未发表的论文数据或本机私有绝对路径。
-
----
-
-## 引用方式
-
-如果 **GEMScript** 对你的论文撰写、逻辑审校或科研绘图流程有所帮助，欢迎在项目或致谢中提及本仓库，并引用上文所列的葛翔教授课题组相关代表论文：
-
-```bibtex
-@misc{gemscript2026,
-  title  = {GEMScript: Ge's Energy \& Materials Manuscript (Skill)},
-  author = {Ge Research Group, Guizhou University},
-  year   = {2026},
-  howpublished = {\url{https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-}}
-}
-```
-
----
-
-## 开源协议
-
-本项目基于 [MIT License](https://opensource.org/licenses/MIT) 开源，欢迎在科研工作与学术写作中自由使用、改进与分享。
+使用时请注明 GEMScript、版本及实际引用的论文。自有代码采用 [MIT](LICENSE)，自有文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。第三方材料适用各自授权，见[许可说明](NOTICE.md)。
