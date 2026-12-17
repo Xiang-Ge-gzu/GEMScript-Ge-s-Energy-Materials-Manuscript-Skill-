@@ -43,3 +43,4 @@
 /training/data/papers/*
 !/training/data/si/*.md
 !/training/data/papers/*.md
+!/GEMScript-Report-v1.1.2.md

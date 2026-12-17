@@ -4,13 +4,15 @@
 
 **从实验图表到英文稿件。** GEMScript 面向储能和材料研究。已有中文笔记时，用 ge-lab-writing 生成三版对照。手里只有原始数据和主图时，可以先绘图、规划论证，再逐段写作并核查图文。
 
-[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [v1.1.1 历史下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
+[开始写作](ge-lab-writing/SKILL.md) · [查看训练资料](training/) · [单文件指南](跨平台写作指南.md) · [v1.1.2 下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.2)
 
 [快速开始](#start) · [项目框架](#architecture) · [技能索引](#skills) · [校准与复核](#training) · [贡献](#credits) · [参考文献](#papers)
 
 ## v1.1.2 · 按需加载与科学翻译
 
-当前源码使用 [统一初版流程](ge-lab-writing/references/workflow.md)。按任务读取章节，仅在有依据时进行[学术增强](ge-lab-writing/references/enhancement.md)。初版确定后，[课题组润色](ge-lab-writing/references/style.md)只调整表达。只校对语法时直接修正，不扩写。安装当前版本请复制本仓库的完整 ge-lab-writing 文件夹。整份单文件指南仍占全部输入长度。下方 v1.1.1 下载链接保留作历史对照。
+[新版安装包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) · [跨平台写作指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) · [更新与回归报告](GEMScript-Report-v1.1.2.md) · [校验值](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/SHA256SUMS.txt)
+
+当前源码使用 [统一初版流程](ge-lab-writing/references/workflow.md)。按任务读取章节，仅在有依据时进行[学术增强](ge-lab-writing/references/enhancement.md)。初版确定后，[课题组润色](ge-lab-writing/references/style.md)只调整表达。只校对语法时直接修正，不扩写。安装当前版本请复制本仓库的完整 ge-lab-writing 文件夹。整份单文件指南仍占全部输入长度。
 
 ## 按手头的材料选择入口
 
@@ -44,9 +46,9 @@ flowchart LR
 
 > 请按 GEMScript 整理我接下来提供的材料。先核对样品、测试条件、数据与不确定性，再输出中文、初版英文和最终英文稿。缺失信息单列待核。
 
-**对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Guide-v1.1.1.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
+**对话平台**　下载 [Markdown 指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md)，上传到 ChatGPT 项目、Claude 项目或 Gemini Gem 的知识库。在 DeepSeek、Kimi 等支持附件的对话里也可直接上传。若平台不支持 Markdown，粘贴指南正文。新会话没有共享知识库时需重新提供。
 
-**本地助手**　下载 [写作技能包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Skill-v1.1.1.zip)，解压后复制整个 ge-lab-writing 文件夹，保留 references。下列路径相对于论文项目根目录。其他三个技能从本仓库对应目录单独获取。
+**本地助手**　下载 [写作技能包](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip)，解压后复制整个 ge-lab-writing 文件夹，保留 references。下列路径相对于论文项目根目录。其他三个技能从本仓库对应目录单独获取。
 
 | 工具 | 文件入口 | 调用 |
 |---|---|---|

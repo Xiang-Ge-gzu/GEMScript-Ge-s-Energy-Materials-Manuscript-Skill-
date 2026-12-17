@@ -4,13 +4,15 @@
 
 **From experimental figures to an English manuscript.** GEMScript supports energy storage and materials research. Start with ge-lab-writing for a side-by-side revision of your notes. If you have raw data and figures, prepare the plots and outline first, then draft and audit the manuscript.
 
-[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [v1.1.1 downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.1)
+[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [v1.1.2 downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.2)
 
 [Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
 
 ## v1.1.2 · On-demand loading and scientific translation
 
-The [draft workflow](ge-lab-writing/references/workflow.md) selects the relevant section. Evidence-based [interpretation and significance](ge-lab-writing/references/enhancement.md) belong in the first draft. [Lab-style editing](ge-lab-writing/references/style.md) preserves its claims. Grammar-only requests skip expansion. Copy the complete ge-lab-writing directory for this version. Loading the entire portable guide still uses its full input length. The v1.1.1 downloads below are historical.
+[Skill ZIP](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) · [Portable guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) · [Release and regression report](GEMScript-Report-v1.1.2.md) · [Checksums](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/SHA256SUMS.txt)
+
+The [draft workflow](ge-lab-writing/references/workflow.md) selects the relevant section. Evidence-based [interpretation and significance](ge-lab-writing/references/enhancement.md) belong in the first draft. [Lab-style editing](ge-lab-writing/references/style.md) preserves its claims. Grammar-only requests skip expansion. Copy the complete ge-lab-writing directory for this version. Loading the entire portable guide still uses its full input length. The v1.1.2 downloads below are historical.
 
 ## Choose a starting point
 
@@ -46,9 +48,9 @@ flowchart LR
 
 > Follow GEMScript for the material I provide next. Check samples, test conditions, values and uncertainty. Return the Chinese rendering, first English draft and final English version. List unresolved questions separately.
 
-**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Guide-v1.1.1.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
+**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
 
-**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Skill-v1.1.1.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
+**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
 
 | Agent | Entry point | Invoke |
 |---|---|---|

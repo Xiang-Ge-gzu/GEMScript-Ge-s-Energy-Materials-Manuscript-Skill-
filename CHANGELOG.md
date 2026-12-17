@@ -2,6 +2,8 @@
 
 ## 1.1.2 · 2026-12-17
 
+[更新与回归报告 / Release report](GEMScript-Report-v1.1.2.md) · [BadGuy-hang](https://github.com/BadGuy-hang) · [v1.1.2 Release](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.2)
+
 - 合并初版组织和科学核查，按章节加载。初版可依据证据补充意义、解释机理和明确创新，终稿冻结主张及其确定程度。
 - 分离校对、投稿信与期刊格式路径，历史案例和加权偏好按需查阅。保持中文、初版英文、终稿三版默认输出。
 - 首轮 7 段与 14 项检查点用于同会话复写和文本核验，未做独立盲测，未重新训练模型。
