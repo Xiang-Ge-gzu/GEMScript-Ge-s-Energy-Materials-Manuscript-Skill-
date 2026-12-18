@@ -1,175 +1,286 @@
-# GEMScript
+# GEMScript · Ge’s Energy & Materials Manuscript Skill
 
-**Ge’s Energy Materials Manuscript Skill · 能源材料论文写作与润色**
+[English](README.md) · [简体中文](README_zh.md)
 
-输入中文口述、英文草稿或中英混合笔记，得到可逐段核对的**中文整理稿、初版英文、最终英文稿**。适用于能源材料和电化学论文、图注、SI、投稿信及返修信。
+**From experimental figures to an English manuscript.** GEMScript supports energy storage and materials research. Start with ge-lab-writing for a side-by-side revision of your notes. If you have raw data and figures, prepare the plots and outline first, then draft and audit the manuscript.
 
-[版本下载](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0) · [写作流程](#writing) · [训练流程](#training) · [更新记录](CHANGELOG.md) · [版本维护](MAINTAINING.md)
+[Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [v1.1.2 downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.2)
 
-## 先选下载内容
+[Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
 
-| 目的 | 下载 | 操作 |
+## v1.1.2 · On-demand loading and scientific translation
+
+[Skill ZIP](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) · [Portable guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) · [Release and regression report](GEMScript-Report-v1.1.2.md) · [Checksums](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/SHA256SUMS.txt)
+
+The [draft workflow](ge-lab-writing/references/workflow.md) selects the relevant section. Evidence-based [interpretation and significance](ge-lab-writing/references/enhancement.md) belong in the first draft. [Lab-style editing](ge-lab-writing/references/style.md) preserves its claims. Grammar-only requests skip expansion. Copy the complete ge-lab-writing directory for this version. Loading the entire portable guide still uses its full input length. The v1.1.2 downloads below are historical.
+
+## Choose a starting point
+
+**[Project map](项目导航.md)** · [Papers and SI](training/data/) · [Revision pairs](training/data/revisions.md) · [Training guide](训练流程指引.md) · [Portable writing guide](跨平台写作指南.md)
+
+The project map, training guide and portable writing instructions are in Chinese. The steps below cover setup and verification in English.
+
+| What you have | Start with | What you get |
 |---|---|---|
-| 直接在聊天窗口写作 | [单文件指南](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Guide-v1.1.0.md) | 上传到新会话，粘贴下方指令 |
-| 在 Codex 或 Claude Code 使用 | [写作 Skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Skill-v1.1.0.zip) | 解压并复制整个 ge-lab-writing 目录 |
-| 复核论文和改稿样本，继续校准 | [清洗后的训练资料](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Training-v1.1.0.zip) | 解压到独立目录，先读本文训练部分 |
+| Chinese notes, English text, SI or a cover letter | [ge-lab-writing](#lab-writing) | Chinese rendering, first English draft and lab-style revision |
+| Main figures and a research question | [energy-materials-paper-writing](#paper-writing) | Claims by figure, evidence gaps and section outline |
+| A draft, figures and supporting information | [逻辑自查](#logic-review) | Prioritized findings, bilingual revisions and author queries |
+| Raman or LSV data and an Origin project | [origin-scientific-plotting](#origin-plotting) | Editable plots and fit or threshold checks |
 
-清洗包包含 training 目录、文档及写作规则。**日常写作只需前两项中的一项。**
+Use any skill on its own. The arrows below show how an author can pass reviewed outputs between skills on one paper.
 
-## 第一次使用
-
-把以下指令保存为项目指令，或连同指南一起发送。之后按需提供稿件类型、目标期刊、字数和原始内容。
-
-> 请先阅读 GEMScript 写作指南，再处理我的材料。保留数值、单位、样品对应关系、否定和推测语气。先起草通用学术英文，再按照 ge老师的写作规则润色。短文按中文整理稿、初版英文、最终英文稿三列输出，长稿用三个完整区块。缺失信息在正文后单列。引用、机制和期刊要求均不得编造。
-
-**用模拟数据试写**
-
-> 请写 Results and Discussion 中的一小段。相同测试条件下，对照组的容量保持率是 82%，改性组是 91%。还没验证具体机制。
-
-| 中文整理稿 | 初版英文 | 最终英文稿 |
-|---|---|---|
-| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。具体机制尚未验证。 | Under identical test conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism has yet to be verified. | Under identical test conditions, the modified sample exhibited a capacity retention of 91%, 9 percentage points higher than that of the control (82%). The underlying mechanism remains to be verified. |
-
-验收时留意两点。差值应为 **9 个百分点**，机制应保持未验证状态。两版英文都需作者复核。只要英文时可追加“仅返回最终英文稿”。
-
-## 按平台安装
-
-### ChatGPT
-
-1. 侧栏新建项目，命名为 GEMScript。在项目中添加单文件指南作为来源。
-2. 打开项目设置，将上方指令粘贴到项目指令并保存。
-3. 在该项目中新建对话，用模拟数据试写。如果只用一次，直接在普通对话上传指南并发送指令即可。
-
-[ChatGPT 项目说明](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
-
-### Claude 网页版
-
-1. 打开 Projects，创建 GEMScript 项目。
-2. 在项目知识库中添加单文件指南，在项目指令中粘贴上方指令。
-3. 从项目内发起会话，发送段落与修改目标。换稿时开新对话，避免沿用上一篇的样品编号。
-
-[Claude 项目说明](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
-
-### Gemini
-
-1. 在网页版打开 Gems，新建一个 Gem，填写名称并粘贴上方指令。
-2. 在 Knowledge 中添加指南，保存后打开该 Gem 试写。
-3. 若当前账号没有对应入口，使用下方通用方式。
-
-[Gemini Gems 说明](https://support.google.com/gemini/answer/15146780?hl=en)
-
-### DeepSeek、Kimi、通义千问及其他对话平台
-
-若会话支持附件，上传单文件指南并附上指令。若不支持 Markdown，将指南另存为 UTF-8 的 TXT 文件，或粘贴相关章节。新会话没有项目知识库时需重新提供指南。不要只发送本地路径或假定助手能访问 GitHub。
-
-### Codex 与 Claude Code
-
-解压写作 Skill 包，在论文项目根目录按工具选择以下路径。确保 SKILL.md 与 references 在同一层级，避免重复嵌套。
-
-| 工具 | 项目内入口 | 调用示例 |
-|---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/ge-lab-writing/SKILL.md` | `$ge-lab-writing 请润色以下摘要，输出三版。` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/ge-lab-writing/SKILL.md` | `/ge-lab-writing 请把以下口述写成图注。` |
-
-例如，在论文项目根目录运行下面一组 PowerShell 命令。假设压缩包已解压至下载目录下的 GEMScript-Skill-v1.1.0。首次安装选一种工具执行，升级前备份已有修改。
-
-```powershell
-$src = "$HOME/Downloads/GEMScript-Skill-v1.1.0/ge-lab-writing"
-$dest = ".agents/skills"  # Claude Code 改成 ".claude/skills"
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
-if (Test-Path "$dest/ge-lab-writing") { throw "技能已存在，请先备份旧版" }
-Copy-Item -LiteralPath $src -Destination $dest -Recurse
-Test-Path "$dest/ge-lab-writing/SKILL.md"
+```mermaid
+flowchart LR
+ A["Raw data"] --> B["OriginPro plotting"]
+ B -->|Figures and SI| C["Manuscript planning"]
+ C -->|Outline and evidence| D["ge-lab-writing · Draft by section"]
+ E["Lab notes"] --> D
+ D -->|Verify and freeze claims| G["Ge lab style"]
+ G -->|Three versions| F["Logic audit"]
+ B -->|Plots and data| F
+ F -->|Author-reviewed changes| D
 ```
 
-返回 True 后重新打开项目会话。若技能未出现，核对路径、文件名和项目权限。使用新版单文件指南时，替换旧附件，避免两套指令冲突。
+<a id="start"></a>
 
-<a id="writing"></a>
+## Quick start
 
-## 写作流程
+**First session.** Attach the [portable guide](跨平台写作指南.md) and save the prompt below as project instructions. Jump to [three-version output](跨平台写作指南.md#冻结与交付), [cover letters](跨平台写作指南.md#英文投稿信与返修信), [revision rules](跨平台写作指南.md#ge老师改稿指南) or [journal adaptation](跨平台写作指南.md#期刊适配).
+
+> Follow GEMScript for the material I provide next. Check samples, test conditions, values and uncertainty. Return the Chinese rendering, first English draft and final English version. List unresolved questions separately.
+
+**Chat platforms** — Download the [Markdown guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) and add it to a ChatGPT project, Claude project or Gemini Gem. You can also attach it to a chat in DeepSeek or Kimi where supported. Paste the text if Markdown uploads are unavailable. Supply it again in new chats without shared project knowledge.
+
+**Local agents** — Extract the [writing skill](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) and copy the entire ge-lab-writing folder, including references. Paths below are relative to your manuscript project. Get the other three skills separately from the directories in the index.
+
+| Agent | Entry point | Invoke |
+|---|---|---|
+| Codex | `.agents/skills/ge-lab-writing/SKILL.md` | `$ge-lab-writing` |
+| Claude Code | `.claude/skills/ge-lab-writing/SKILL.md` | `/ge-lab-writing` |
+
+**Try a paragraph** (illustrative data)
+
+> Use GEMScript to write a Results paragraph in three aligned versions. Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample. The mechanism is unverified.
+
+| Chinese rendering | First English draft | Final English version |
+|---|---|---|
+| 相同条件下，对照组和改性组的容量保持率分别为 82% 和 91%。机理尚未验证。 | Under identical conditions, capacity retention was 82% for the control and 91% for the modified sample, a difference of 9 percentage points. The mechanism remains unverified. | Under identical conditions, the modified sample retained 91% of its capacity, 9 percentage points more than the control (82%). The mechanism remains unverified. |
+
+The difference is 9 percentage points. Both drafts preserve uncertainty about the mechanism. Long manuscripts use three complete blocks. For submission checks, supply the journal, article type and submission stage, then verify the current author instructions.
+
+<a id="architecture"></a>
+
+## Architecture and first-draft credits
+
+**ge-lab-writing v1.1.2 separates scientific drafting from lab-style editing.** The draft establishes which claims the evidence supports. The final pass improves how those claims read. A grammar-only request goes straight to the requested corrections.
+
+### How the first draft is built
+
+The [local workflow](ge-lab-writing/references/workflow.md) combines section planning from [nature-writing in nature-skills](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) with evidence checks from [scientific-writing in Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing). Both methods inform a single drafting pass. Neither upstream skill needs to be installed or run.
 
 ```mermaid
 flowchart TD
- A[中文口述、英文草稿或中英混合材料] --> B[识别体裁、章节、目标刊及稿型]
- B --> C[整理中文，核对对象、条件、数值与限定]
- C --> D[通用学术写作与证据审校，保存初版英文]
- D --> E[按 ge老师亲改记录和分章加权偏好润色]
- E --> F[核对事实和期刊要求，生成最终英文稿]
- F --> G[三版对照，单列待确认项]
- G --> H[作者审阅，保留人工修订及版本来源]
+ A["Notes or draft"] --> B{"Identify the task"}
+ B -->|Proofread only| C["Make only the requested corrections"]
+ B -->|Letter or formatting| D["Use the relevant specialist guide"]
+ B -->|Manuscript| E["Stage 1 · Check meaning and conditions"]
+ E --> F["Read the relevant section rules"]
+ F -->|Supported and allowed| G["Explain significance, mechanism or novelty"]
+ F -->|No additions| H["Verify and save the first English draft"]
+ G --> H
+ H -->|Draft only| I["Return the draft"]
+ H -->|Final version needed| J["Freeze claims, conditions and certainty"]
+ J --> K["Stage 2 · Edit in Ge lab style"]
+ L["Optional phrasing or weighted preferences"] -.-> K
+ K --> M{"Check against input and draft"}
+ M -->|Wording drift| K
+ M -->|Scientific error| E
+ M -->|Consistent| N["Default output · Chinese, draft and final English"]
 ```
 
-初版英文保留通用学术写作结果，最终英文按明确的人工改稿意图和同章节偏好调整。表达已经合适时两版可以一致。指定期刊时请同时提供稿型与投稿阶段。助手无法访问期刊官网时，请提供最新作者指南，未核实项目保留为待核。
+### What each stage can change
+
+| Stage | Allowed edits | Limits |
+|---|---|---|
+| [First draft](ge-lab-writing/references/enhancement.md) | Use controls, characterization and documented context to explain significance, interpret mechanisms or highlight design advances. | Keep unsupported explanations outside the manuscript. Skip additions in Methods and captions. Note the basis for new interpretations separately. |
+| [Ge lab style](ge-lab-writing/references/style.md) | Adjust subjects, syntax, word choice and transitions using Ge’s editing preferences. | Preserve every scientific claim and its degree of certainty. Correct scientific errors in the first draft before updating the final version. |
+
+For example, slower self-discharge at higher electrolyte concentration alone cannot establish restricted ion transport. If diffusion measurements under comparable conditions support that interpretation, the draft may propose it and the final version must preserve the uncertainty.
+
+<a id="skills"></a>
+
+## Skill index and usage
+
+Copy the chosen folder from the repository into your project’s skills directory. Adapt the figure numbers and experimental conditions in the prompts below.
+
+<a id="lab-writing"></a>
+
+### 01 · ge-lab-writing | Lab-specific drafting and editing
+
+[Skill entry](ge-lab-writing/SKILL.md) · [Calibration evidence](#training) · [v1.1.2 release and regression report](GEMScript-Report-v1.1.2.md)
+
+**Load rules by task and section.** Supply the source text, section, conditions, controls and uncertainties. The directory version reads only the files required for the current step and skips the training archive. Uploading the portable guide still uses its full input length.
+
+| Task | Relevant rules | Example request |
+|---|---|---|
+| Abstract or introduction | [Title and abstract](ge-lab-writing/references/abstract.md) or [Introduction](ge-lab-writing/references/introduction.md) | Highlight the design difference supported by these controls. Avoid priority claims. |
+| Experimental procedures | [Methods](ge-lab-writing/references/methods.md) | Keep quantities per sample, order of addition and citations. Omit interpretation. |
+| Results, discussion or conclusion | [Results and discussion](ge-lab-writing/references/results.md) or [Conclusion](ge-lab-writing/references/conclusion.md) | Separate observations from interpretations and identify evidence for each new inference. |
+| Captions or SI | [Captions and SI](ge-lab-writing/references/caption.md) | Describe panels 4a–d in order. Do not infer unmeasured properties. |
+| Correspondence or formatting | [Letters](ge-lab-writing/references/cover-letter.md) or [Journal checks](ge-lab-writing/references/journal.md) | Check the journal format only. Leave the text unchanged. |
+
+**Control the output.** Ask for “first English draft only” to skip personalization or “edit my approved draft in Ge lab style only” to start at stage two. The two English versions may be identical. Both are AI drafts and must stay separate from verified edits by Ge.
+
+Optional references · [Revision examples](ge-lab-writing/references/ge-style.md) · [English patterns](ge-lab-writing/references/english-patterns.md) · [Weighted preferences](ge-lab-writing/references/weighted.md)
+
+<a id="paper-writing"></a>
+
+### 02 · energy-materials-paper-writing | Energy materials manuscript writing
+
+[energy-materials-paper-writing/SKILL.md](energy-materials-paper-writing/SKILL.md)
+
+**Have the figures but need a manuscript outline?** Use this skill to plan the paper, reorder sections and prepare for submission. For a single paragraph in the lab’s English style, use [ge-lab-writing](ge-lab-writing/).
+
+1. **Supply** the journal and article type, research question, figures and captions, experimental conditions, controls and key results.
+2. **Map the argument.** Connect each figure to a question raised in the introduction. Separate observations, possible explanations and supported conclusions. Record reproducibility details in Methods.
+3. **Review the output.** Request an outline, one section or a full English draft. Check terminology, tense, comparison criteria and claims. Current journal instructions take precedence over suggested lengths.
+
+#### A five-section drafting plan
+
+| Section | Starting structure | Author check |
+|---|---|---|
+| Abstract | Context, gap, strategy, evidence, result and significance in roughly 150–220 words | Does the headline number include test conditions? |
+| Introduction | Narrow the question to a measurable trade-off in 3–4 paragraphs | Does the limitation motivate the study? |
+| Methods | Materials, preparation, testing and normalization in experimental order | Could another lab repeat the work? |
+| Results and Discussion | Model → simulation → synthesis and controls → half-cell diagnostics → device validation → matched comparisons | Use only steps supported by actual data. |
+| Conclusion | Revisit the problem, strategy, quantitative result and limits in one paragraph of roughly 120–180 words | Has an unsupported claim slipped in? |
+
+The skill includes 18 writing rules and eight final checks. For an *ACS Energy Letters* submission, prioritize the strongest evidence. In a full *Energy Storage Materials* article, expand on key controls and validation.
+
+> Example: We are targeting Energy Storage Materials. Outline the Results using Figures 1–5. Identify the claim each figure supports and any missing controls. Wait for my review before drafting the abstract.
+
+<a id="logic-review"></a>
+
+### 03 · 逻辑自查 | Scientific logic and figure consistency
+
+[逻辑自查/SKILL.md](逻辑自查/SKILL.md)
+
+**When a paragraph claims to prove a mechanism, what did the figure actually measure?** Supply the Results, figures, captions, relevant methods and SI. Without the figures, the review is limited to the supplied text and data.
+
+The audit covers physical chemistry, paragraph logic, consistency across figures and sections, likely reviewer objections, scientific English and output formatting. Paragraph reviews return three parts.
+
+- **Findings by severity** with the affected passage or a clear indication that the check passed.
+- **Bilingual revision** with each revised English paragraph followed by its Chinese translation.
+- **Author decisions** covering unresolved data, interpretations and corresponding figure edits.
+
+**Example checks.** If the legend uses μA and the text uses mA, trace the conversion to the instrument export. Identify the reference for electrode potentials and the terminals for device voltages. For negative binding energies, check both the inequality and its physical interpretation.
+
+For Word edits, back up the document, validate XML, image hashes and relationships, then inspect the layout in Word.
+
+> Example: Compare the mass normalization in Figure 3, Table S2 and Section 2.3. Flag comparisons that mix electrode mass and active material mass. Do not infer missing conversion factors.
+
+<a id="origin-plotting"></a>
+
+### 04 · origin-scientific-plotting | Scientific plotting in OriginPro
+
+[origin-scientific-plotting/SKILL.md](origin-scientific-plotting/SKILL.md)
+
+**Build editable figures from raw data.** Execution requires local file access on Windows, OriginPro, Python and pywin32. The skill controls OriginPro through COM and LabTalk. A chat-only session can help plan figures or draft scripts.
+
+| Workflow | Inputs | Output and checks |
+|---|---|---|
+| Raman spectra | Wavenumber, intensity, baseline range and justified peak constraints | Review background subtraction and peak assignments. Request a main-text view, wider SI validation plot and fit summary. |
+| LSV stability window | Potential, current, reference electrode, units and threshold | Check column mapping and threshold crossings. Create the main plot and inset. |
+
+The default deliverable is an editable `.opju` project. For PNG or TIF, specify format, dimensions and resolution. Back up existing projects and check data columns, axes, units, legends and label overlap.
+
+**Two plotting workflows**
+
+- Raman fitting: inspect the baseline and adjacent bands across the wider range before fitting justified components. Show the target region in the paper and the full background treatment in the SI so readers can assess peak areas.
+- LSV: verify scan direction and current units before locating the specified threshold crossing. Use the same data for the inset around the crossing.
+
+Automation should write one column at a time, assign X/Y roles explicitly, preview in a temporary workspace and release the COM instance it created after saving.
+
+> Example: Plot the attached LSV data with an inset near the threshold. Keep the template colors and raw worksheet, save a copy as LSV_review.opju and export a 600 dpi TIF.
+
+## v1.1.1 · First writing calibration
+
+[Seven parallel passages](training/calibration/round-01/强化训练语料.md) · [65 tracked changes](training/calibration/round-01/逐条分析.md) · [Evidence and rewrites](training/calibration/round-01/分析报告.md) · [Checks](training/calibration/round-01/)
+
+Two abstract passages and one conclusion yielded 36 insertions and 29 deletions, grouped into 16 editorial decisions. Four methods passages serve as controls. The revised skill checks reagent roles, experimental conditions and evidence for mechanisms. It preserves unique results by default. For example, a temperature reported only for leaching must not be assigned to the optimum recovery efficiency.
 
 <a id="training"></a>
 
-## 训练流程
+## Training data and reproducibility
 
-下图描述维护者的完整本地流程。公开包从清洗后的语料开始，读者可以直接复算加权统计。
+**[Training guide](训练流程指引.md)** covers [public verification](训练流程指引.md#verify) and [local updates](训练流程指引.md#update). Maintainers check DOIs, titles and hashes, separate SI from main text, and review human edits before changing rules. Archive verified inputs and regenerate the guide after validation.
+
+[training](training/) contains evidence and analysis for calibrating writing rules. The workflow leaves model weights unchanged.
 
 ```mermaid
-flowchart TD
- A[把新文件放入未参与训练] --> B[清单监听登记，用户发送更新语料]
- B --> C[核对文件哈希、题名、DOI 和版本]
- C --> D[正文分章清洗，SI 独立归档]
- C --> E[区分老师与学生修订，提取独立或内嵌投稿信]
- D --> F[按体裁、章节、年份和 JIF 重算覆盖率]
- E --> G[核对改前、改后、来源及适用语境]
- F --> H[对照旧规则，仅采纳有证据的变化]
- G --> H
- H --> I{语料、技能与原件核验通过？}
- I -->|否| J[保留在待处理区，列明疑点]
- I -->|是| K[更新已纳入清单，归档原件并导出新版指南]
+flowchart LR
+ A["39 papers"] --> B["228 sections"] --> C["Year and JIF weighting"]
+ D["189 revision analyses"] --> E["Review editorial intent"]
+ C --> F["Review proposed rules"]
+ E --> F
+ F --> G["ge-lab-writing"] --> H["Portable guide"]
 ```
-训练指通过语料和改稿记录校准写作规则，不改变模型权重。普通对话可以协助比较两个版本。要写回项目文件，请使用有本地文件访问和 Python 执行能力的环境。
 
-### 下载与复核
+[Papers and 11 SI excerpts](training/data/) · [Revisions](training/data/revisions.md) · [8 cover-letter excerpts](training/data/letters.md) · [Paper weights](training/论文权重.csv) · [Phrase coverage](training/加权词组.csv)
 
-| 公开内容 | 用法 |
-|---|---|
-| [39 篇分章 Markdown 和 11 份 SI 节选](training/data/) | 按编号查看标题、年份、原始 DOI 和正文。正文共 228 个章节，SI 单独归档 |
-| [189 组独立修订分析](training/data/revisions.md) | 184 组提供改前改后对照，5 组涉及称呼或作者信息，仅保留意图 |
-| [8 组投稿信片段](training/data/letters.md) | 与论文修订样本有重合，不能相加计数。部分称呼已替换 |
-| [分析脚本与方法](training/) | 查看段落处理、词组统计、加权方法与数据边界 |
-| [逐篇权重](training/论文权重.csv) · [覆盖率](training/加权词组.csv) | 对比原始分布与加权结果 |
-
-公开版提供整理后的文本及脚本。PDF、Word 原件、图片视频、完整投稿信、联系方式、原始缓存及本机依赖不随清洗包分发。文献解析可能造成公式、化学式、单位或分栏错误，引用时请核对 DOI 对应的原文。
-
-下载并解压清洗包，进入包含 training 的目录。使用 Python 3.11 或更高版本，在终端运行以下命令。无需 API 密钥或第三方库。
+Eleven papers from 2018 or earlier serve as historical comparisons. The analysis separates 27 research papers from one review. Each phrase counts once per paper, with a three-year half-life and within-corpus journal ranking. Letter excerpts overlap with revision records. Verify all 836 rows from the repository root with Python 3.11+.
 
 ```shell
 python -X utf8 training/check_public.py
 ```
 
-脚本从公开 Markdown 重新计算分章词组覆盖率，核对 836 行统计及命中论文编号。看到 Verified 表示与本版统计一致。它不会联网，也不会更改文件。
+Use the [curated package](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.1/GEMScript-Training-v1.1.1.zip) to reproduce the statistics. Original files are separate [v1.1.0 assets](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.0). Consult the [file index](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/GEMScript-Originals-Index.csv) and check permissions before reuse.
 
-如需检查下载完整性，可下载 [SHA256SUMS.txt](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.0/SHA256SUMS.txt)。Windows 示例：
+<a id="credits"></a>
 
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\GEMScript-Training-v1.1.0.zip
-```
+## Contributors and maintenance
 
-### 继续校准
+- [BadGuy-hang](https://github.com/BadGuy-hang) · Lab writing skill, training corpus, weighting and reproducibility tools.
+- [xliu103](https://github.com/xliu103) · Energy materials writing, logic review, Origin plotting and [handover notes](energy-materials-paper-writing/xliu).
 
-1. **只有清洗包时**，在本地建立工作副本。按分篇 Markdown 的格式保存新正文，将新修订按“原文、改后、修改理由、修订者”对齐。比较相同体裁及章节，先形成待审建议。不要直接改动发布基准或把新稿提交到公开 Issue。
-2. **维护原始资料时**，新增文件放入本地“未参与训练”。检查标题、DOI、哈希、Word 修订者和内嵌投稿信。按章节清洗，复核首尾句和数据。原始资料处理脚本依赖本地档案，不能只用公开清洗包完成 PDF 解析和原件核验。
-3. 人工审阅新增证据后更新规则、统计和版本测试。对外分发前复核授权，移除联系方式和未授权信息。在仓库根目录运行 `python -X utf8 export_guide.py` 生成新版单文件指南。
+For feedback, include a redacted input, actual output, preferred revision and rationale. Keep AI drafts separate from human edits. After changing the main skill, run `python -X utf8 export_guide.py`, review the guide and commit by feature. See [maintenance](MAINTAINING.md) and [release notes](CHANGELOG.md).
 
-可直接发送给助手的指令：
+<a id="papers"></a>
 
-> 请按 GEMScript 的同体裁、同章节样本，对比下方原稿和人工修订。列出修改前、修改后、修改目的、证据和适用边界。区分个别编辑与可复用规则，标明待核项，不要把 AI 输出归给老师。
+## Training Corpus & Representative Literature Sources
 
+The manuscript blueprints, argumentation chains, and stylistic discipline in **GEMScript** were distilled from the following representative publications of **Prof. Xiang Ge's research group (Guizhou University)** (*corresponding author marked with* `*`):
 
+### 1. *Advanced Materials* (2022) — Flagship Materials Framing
+*DOI: [`10.1002/adma.202206797`](https://doi.org/10.1002/adma.202206797)*
 
-### 怎样理解权重
+- **Citation**: **X. Ge**, S. Cao, Z. Lv, Z. Zhu, Y. Tang, H. Xia, H. Zhang, J. Wei, W. Zhang, Y. Zhang, Y. Zeng, X. Chen, "Mechano-Graded Electrodes Mitigate the Mismatch between Mechanical Reliability and Energy Density for Foldable Lithium-Ion Batteries," *Advanced Materials*, **2022**, *34*, 2206797.
+- **Distilled Paradigm**: Flagship journal framing, quantitative trade-off / figure-of-merit (FOM) decoupling, and mechanics-to-electrochemistry multiphysics narrative.
 
-- 论文去重后按体裁和章节分别统计。一篇论文的同一表达出现多次，只计一次。分母只包含有对应章节的有效论文。
-- 2018 年及以前的 11 篇保留作历史对照。当前 27 篇研究论文和 1 篇综述参与加权。综述样本少，避免推广到其他体裁。
-- 使用同一年度 JIF，以库内期刊降序排名，时间半衰期为 3 年。权重为 `2^((发表年−最新年)/3) × (2−(排名−1)/(期刊数−1))`。缺指标者待核。期刊权重只是本项目的选择，不能证明单篇论文写作质量。
-- 区分学生修改、老师亲改和共同修改。两版 AI 英文都不能充当老师亲改证据。优先核对事实、期刊硬性要求和明确的人工修改意图。
+### 2. *Energy Storage Materials* (2021) — Energy Materials Full Article
+*DOI: [`10.1016/j.ensm.2020.12.031`](https://doi.org/10.1016/j.ensm.2020.12.031)*
 
-## 许可与来源
+- **Citation**: X. Yan, T. Li, Y. Xiong, **X. Ge**\*, "Synchronized ion and electron transfer in a blue T-Nb₂O₅₋ₓ with solid-solution-like process for fast and high volumetric charge storage," *Energy Storage Materials*, **2021**, *36*, 213–221.
+- **Distilled Paradigm**: Full-article section pacing, conceptual naming ("geometrical nano effect"), and rigorous in situ XRD/TEM + half-cell-to-full-cell evidence progression.
 
-- 项目自有代码采用 [MIT](LICENSE)。项目自有说明文档、流程图和写作指南采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。复用文档时请注明 GEMScript contributors、项目链接、许可和改动。
-- 论文、SI、原始稿件与批注、图表、数据库、第三方程序及依赖遵循各自权利和授权条件。公开下载不改变这些材料的许可。具体范围见 [许可说明](NOTICE.md)。
-- 方法参考 [Nature Skills](https://github.com/Yuan1z0825/nature-skills)、[Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills)。期刊数据来自 [ShowJCR](https://github.com/hitfyd/ShowJCR)。本项目独立维护，不代表上述项目、期刊或平台背书。
+### 3. *ACS Energy Letters* (2023) — Rapid Letter Pacing & Physical Model
+*DOI: [`10.1021/acsenergylett.3c00453`](https://doi.org/10.1021/acsenergylett.3c00453)*
+
+- **Citation**: X. Yan, Y. He, X. Liu, S. Jing, J. Guan, W. Gao, S. Ray, Y. Xiong, T. Li, **X. Ge**\*, "Deterministic Effect of the Solid-State Diffusion Energy Barrier for a Charge Carrier on the Self-Discharge of Supercapacitors," *ACS Energy Letters*, **2023**, *8*(5), 2376–2384.
+- **Distilled Paradigm**: High-density Letter structure, physical-model-driven mechanistic storytelling (solid-state diffusion barrier governing self-discharge), and tight sentence economy.
+
+### 4. *Journal of Energy Chemistry* (2023) — Descriptor & Control Parity
+*DOI: [`10.1016/j.jechem.2023.05.019`](https://doi.org/10.1016/j.jechem.2023.05.019)*
+
+- **Citation**: S. Jing, X. Yan, Y. Xiong, T. Li, J. Xiong, T. Hu, Z. Wang, L. Lou, **X. Ge**\*, "Regulating the synergy coefficient of composite materials for alleviating self-discharge of supercapacitors," *Journal of Energy Chemistry*, **2023**, *84*, 34–40.
+- **Distilled Paradigm**: Quantitative descriptor formulation (synergy coefficient), strict control-variable parity across material architectures, and balanced Results & Discussion logic.
+
+### 5. *Journal of Energy Storage* (2026) — Conjugated Device Diagnostics
+*DOI: [`10.1016/j.est.2026.123010`](https://doi.org/10.1016/j.est.2026.123010)*
+
+- **Citation**: X. Liu, C. Chen, H. Ren, Y. Long, Q. Guo, L. Yang, **X. Ge**\*, "Suppressing self-discharge of vanadium based Na-supercapacitor based on conjugated device configuration," *Journal of Energy Storage*, **2026**, *172*, 123010.
+- **Distilled Paradigm**: Conjugated pre-sodiated V₂O₅ Na-supercapacitor device configuration, Conway self-discharge mechanism diagnostics, and standardized electrochemical reporting.
+
+---
+
+Credit GEMScript, the version used and the papers you cite. Project code uses [MIT](LICENSE) and original documentation uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party terms apply separately. See [licensing notes](NOTICE.md).

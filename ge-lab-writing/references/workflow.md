@@ -1,24 +1,12 @@
-# 初稿与期刊适配
+# 第一阶段 · 学术英文
 
-以下为本项目独立编写的流程适配。上游指引的 Git blob 用于追溯，不加载上游程序。
+本阶段已合并 nature-writing 的篇章组织方法和 scientific-writing 的证据审查方法。一次成稿、逐项核实，不再串行重写。仅在本阶段执行章节中的内容建议。
 
-## 初稿
+1. 区分作者指令、观察和推测。中文去口头填充、恢复断句，明确自我更正用新值。原意不明不补主语或因果。英文保留准确自然的句子。按要点起草时不得把缺失内容写成已知。
+2. 按语义单元成句，可拆分、合并或重排。让比较条件紧邻结果，两个不同指标不要共用未经确认的条件。用术语和量纲交叉核对，如 F/g 对应比电容，mAh/g 对应比容量。正负极先核实充放电语境，再决定是否用 anode 或 cathode。区分 leaching、extraction、stripping 和 recovery。
+3. 拆开并列项复读，核实每个修饰词的范围。区分配方含酸与调 pH 另加酸、单一功能与唯一组分、前期研究与本团队已发表研究。用 designed to 表达设计功能，验证后才写实际作用。只对有问题的句子局部修订。
+4. 逐句反查中文或英文输入。每个原始主张都要有去处，每个新增判断都要有证据。用户要求精简时，在稿外指出被省略的独立结果。与期刊限字冲突时不牺牲关键限定。
 
-1. 按 [nature-writing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) 识别任务、体裁、章节、语言、目标刊。先用一句话确定该段贡献及证据边界。中文口述先恢复主语、比较对象、因果和时间，再按英语信息顺序成段。英语稿保留准确的原句。摘要从具体困难引入，按已有信息写策略、关键定量结果和意义。结果段按问题、观测、解释展开，方法段按实际操作顺序。不要强加 Nature 篇幅或贡献强度。
-2. 按 [scientific-writing](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing) 审校初稿。内部把每个主张对应到输入、图表或文献，区分观察、推断、预测。恢复遗漏的反例、限定和不确定度，消除歧义和冗余。缺证据的句子移到作者待核项。保留这一版供对照。
-3. 交给 ge 老师改稿规则校准句法、用词和段落衔接。对比两版的数值、主客体、证据强度和术语。默认按主指南展示中文、初版英文、最终英文稿三版对照。
-
-## 期刊格式匹配
-
-按 [venue-templates](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/venue-templates) 的核验流程执行。
-
-- 从用户要求或明确投稿信息识别期刊全称、文章类型、初投或返修。不要用参考文献中的刊名猜目标。未知时保留通用格式，整稿排版前询问目标期刊。多目标分别出差异表。
-- 仅用公开刊名和稿型查找出版社官网 Guide for Authors、稿型说明和最新模板。禁止上传稿件。用户禁止联网时使用提供的指南并标明日期。无法核实的条款标为待核，不声称达标。
-- 生成内部检查表，每项记录官网链接、核验日期、适用阶段、硬性或建议、原稿实测值、修改及待办。区分自由格式初投和录用后要求。先把字数和结构约束交给起草阶段。
-- 终稿实测标题和摘要长度，核对关键词、章节顺序、图文摘要、亮点、图表与图注、参考文献、SI 命名、匿名、声明与投稿信。按官方要求调整可编辑内容并复查交叉引用。涉及作者声明、利益冲突、数据开放、AI 使用及作者身份的未知信息留待确认。文本输入无法检查的分辨率、字体及页面尺寸明确列出。整稿交付附官网依据和未通过项。
-
-nature-writing 15824495c1ff934b12c1f2ba65ccf4296f8a563a
-
-scientific-writing 446993fcd4716ae54ab74bc2a91e3bc5af5235c7
-
-venue-templates 74e9d03ff7d3cc4029cbafadf9ab93a27cb66712
+方法来源仅供追溯，无需访问上游。
+- [nature-writing](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-writing) · 15824495c1ff934b12c1f2ba65ccf4296f8a563a
+- [scientific-writing](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-writing) · 446993fcd4716ae54ab74bc2a91e3bc5af5235c7

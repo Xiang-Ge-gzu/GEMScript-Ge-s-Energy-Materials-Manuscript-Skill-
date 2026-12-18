@@ -1,0 +1,20 @@
+﻿章节,匹配式（不区分大小写）,论文总数,命中篇数,加权覆盖率,编号
+Abstract,"(?<![a-z])Therefore,(?![a-z])",27,0,0.0%,
+Abstract,(?<![a-z])based on(?![a-z]),27,13,49.5%,G03 G04 G05 G09 G11 G14 G18 G20 G21 G22 G23 G25 N01
+Abstract,(?<![a-z])building on(?![a-z]),27,0,0.0%,
+Abstract,(?<![a-z])our previously reported(?![a-z]),27,0,0.0%,
+Abstract,(?<![a-z])highly efficient(?![a-z]),27,2,6.0%,G03 G22
+Abstract,(?<![a-z])highly-efficient(?![a-z]),27,0,0.0%,
+Abstract,(?<![a-z])metal elements(?![a-z]),27,5,17.8%,G02 G14 G15 G22 N02
+Abstract,(?<![a-z])prolonged(?![a-z]),27,0,0.0%,
+Abstract,(?<![a-z])extended(?![a-z]),27,1,3.2%,G16
+Abstract,(?<![a-z])which(?![a-z]),27,15,53.1%,G01 G02 G05 G07 G09 G11 G12 G15 G16 G18 G19 G20 G21 G22 N01
+Abstract,(?<![a-z])significant(?![a-z]),27,3,13.7%,G10 G19 N01
+Abstract,"(?<![a-z])herein, we report(?![a-z])",27,9,29.7%,G03 G04 G05 G07 G14 G15 G16 G19 N02
+Conclusion,(?<![a-z])based on(?![a-z]),27,14,52.3%,G01 G03 G04 G05 G08 G10 G12 G15 G18 G19 G22 G23 G25 N03
+Conclusion,(?<![a-z])which(?![a-z]),27,15,54.1%,G01 G02 G03 G07 G10 G12 G14 G15 G16 G17 G18 G20 G23 N02 N03
+Conclusion,(?<![a-z])noteworthy(?![a-z]),27,3,11.1%,G08 G14 N02
+Conclusion,(?<![a-z])notably(?![a-z]),27,0,0.0%,
+Conclusion,(?<![a-z])functions as(?![a-z]),27,0,0.0%,
+Conclusion,(?<![a-z])acts as(?![a-z]),27,0,0.0%,
+Conclusion,(?<![a-z])\d(?:\.\d+)?\s*%(?![a-z]),27,8,29.1%,G01 G07 G08 G15 G16 G17 G19 G24
