@@ -106,11 +106,17 @@
 
 - **递增约定**：`MINOR` 随阶段里程碑或新增模块 `+1`（同时归零 `PATCH`）；`PATCH` 随同一里程碑内合并的增量改动 `+1`；同一套编号同步用于 `VERSION`、Git Tag、Release 附件（如 `GEMScript-v0.1.0-workspace-isolation.zip`）与可选的版本详版文件名。
 
-### 3.2 AI 自动维护改动日志方法（渐进式披露）
+### 3.2 AI 统一说明规范与改动日志方法（渐进式披露）
 
-1. **普通功能 PR 阶段**：AI 仅在根目录 [CHANGELOG.md](CHANGELOG.md) 顶部的 `## Unreleased` 下追加 **1–2 行**精简改动条目（写清“改了什么 + 影响哪个目录 + 详版文档链接”），**不擅自把大段架构图、表格或测试脚本粘贴到根目录 `CHANGELOG.md`**。
-2. **版本落盘 / 里程碑合入时**：由 AI 协助将 `Unreleased` 归档为带简要说明的新版本小节（如 `## v0.1.0-workspace-isolation · 2026-12-19 — 贡献者目录隔离与开发版治理基线`），同步更新 `VERSION`；长篇技术说明统一保存在对应工作区或详版报告文件内并挂载链接。
-3. **历史旧版本（`v1.0.0 – v1.1.2`）**：根目录 `CHANGELOG.md` 不再展开正文，只保留一句话索引并链接至归档文件与 GitHub Release Tag。
+所有协作者的 AI 在提交代码、发起 PR、生成版本说明文件和更新日志时，均按 [AGENTS.md](AGENTS.md) 遵循统一格式（避免风格割裂与多人并行改 `VERSION` 冲突）：
+
+1. **版本文件名统一复用 `v<VERSION>`**：Git Tag（`v<VERSION>`）、发版压缩包（`GEMScript-v<VERSION>.zip`）与独立版本报告（`v<VERSION>.md`）均与 `VERSION` 保持完全一致，非极小改动一律带 `<brief-slug>` 说明。
+2. **统一改动日志条目格式**：常规 PR 仅在根目录 [CHANGELOG.md](CHANGELOG.md) 的 `## Unreleased` 下追加 **1–2 行**精简条目（不擅自升 `VERSION`，防止多人并行 PR 抢号冲突）：
+   `- **[模块/目录]** <动词开头的一句话核心改动说明>（[详版文档链接（如有）]）`
+3. **统一 Commit 与 PR 说明规范**：
+   - **Commit 标题**：`<type>(v<VERSION>): <简明改动说明>`（`type` 取 `feat` / `fix` / `refactor` / `docs` / `chore`）；
+   - **PR 描述**：按统一 4 点输出——① 改动范围（涉及的 `contributors/<账号>/` 或根文件）、② 与 `CHANGELOG.md` 对齐的简明摘要、③ 下沉详版链接（如有）、④ 脱敏与自检确认。
+4. **版本落盘 / 里程碑合入时**：由 AI 协助将 `Unreleased` 归档为 `## v<VERSION> · YYYY-MM-DD — <一句话中文/双语概述>` 并同步更新 `VERSION`；长篇技术说明下沉至对应工作区挂载链接，历史旧版本（`v1.0.0 – v1.1.2`）始终仅留索引链接。
 
 ---
 

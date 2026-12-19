@@ -102,11 +102,17 @@ Every version string (`VERSION`), Git tag (`v`-prefixed), release package filena
 | **Official Release** | **Official Launch & Feature Releases** | `v1.MINOR.PATCH-<brief-slug>` | `v1.0.0-unified-release`<br>`v1.1.0-eis-plotting` | Starts official numbering at `1.0.0` while avoiding collisions with legacy `v1.0.0–v1.1.2` tags |
 | **Official Release** | **Tiny Fix** | `v1.MINOR.PATCH-minor-patch` | `v1.0.1-minor-patch` | Fixed suffix `minor-patch` for trivial fixes |
 
-### 3.2 AI Changelog Maintenance Protocol (Progressive Disclosure)
+### 3.2 Unified AI Description & Changelog Protocol (Progressive Disclosure)
 
-1. **Per-PR Updates**: AI appends only **1–2 concise bullet lines** under `## Unreleased` in root [CHANGELOG.md](CHANGELOG.md), linking to deeper docs inside `contributors/<account>/` when needed.
-2. **Version Cut / Milestone Merge**: AI promotes `Unreleased` into a versioned heading with both the slug and a 1-line summary (e.g., `## v0.1.0-workspace-isolation · 2026-12-19 — Workspace isolation & dev governance baseline`) and updates `VERSION`.
-3. **Legacy Releases (`v1.0.0 – v1.1.2`)**: Root `CHANGELOG.md` never expands legacy walls of text inline; it shows only a compact index linking to archived detailed logs and GitHub Release tags.
+Whenever any collaborator updates the repository with an AI assistant, [AGENTS.md](AGENTS.md) enforces one consistent specification across versioned filenames, commits, PR descriptions, and changelogs:
+
+1. **Unified Versioned Artifact Naming (`v<VERSION>`)**: Git tags (`v<VERSION>`), release packages (`GEMScript-v<VERSION>.zip`), and standalone version reports (`v<VERSION>.md`) all reuse the exact `VERSION` string (with `-<brief-slug>` or `-minor-patch`).
+2. **Unified Changelog Bullet Format**: For routine PRs, AI appends **1–2 concise lines** under `## Unreleased` in root [CHANGELOG.md](CHANGELOG.md) without bumping `VERSION` (preventing parallel PR version conflicts):
+   `- **[Scope/Module]** <1-sentence verb-first summary of what changed & why> ([detail link if any])`
+3. **Unified Commit & PR Descriptions**:
+   - **Commit message**: `<type>(v<VERSION>): <concise summary>` (`feat` / `fix` / `refactor` / `docs` / `chore`).
+   - **PR description**: Always include (1) affected scope (`contributors/<account>/` or root), (2) concise summary matching `CHANGELOG.md`, (3) linked L2 details (if any), and (4) redaction/self-check status.
+4. **Version Cut / Milestone Merge**: AI promotes `Unreleased` into `## v<VERSION> · YYYY-MM-DD — <1-line summary>` and updates `VERSION`; heavy details stay linked in lower layers, and legacy `v1.0.0 – v1.1.2` entries remain compact index links.
 
 ---
 
