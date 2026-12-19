@@ -1,6 +1,6 @@
 # BadGuy-hang Workspace · `ge-lab-writing` & Training Corpus
 
-**English** · [简体中文](README_zh.md) · [Back to Dev Hub](../../README.md) · [v1.x Detailed Changelog](CHANGELOG_v1.md)
+**English** · [简体中文](README_zh.md) · [Back to Dev Hub](../../README_en.md) · [v1.x Detailed Changelog](CHANGELOG_v1.md)
 
 > This workspace preserves the **v1.1.2 `ge-lab-writing`** modular scientific writing skill, single-file portable guide, and the **39-paper / 189-revision curated corpus** maintained by [@BadGuy-hang](https://github.com/BadGuy-hang).
 

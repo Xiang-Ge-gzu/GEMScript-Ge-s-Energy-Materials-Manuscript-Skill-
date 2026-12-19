@@ -8,7 +8,7 @@
 [![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#开源协议)
 
-[English](README.md) · **简体中文** · [维护交接手册](HANDOVER.md) · [返回开发版首页](../../README_zh.md)
+[English](README.md) · **简体中文** · [维护交接手册](HANDOVER.md) · [返回开发版首页](../../README.md)
 
 ---
 

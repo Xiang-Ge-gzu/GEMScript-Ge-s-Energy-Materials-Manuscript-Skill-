@@ -1,6 +1,6 @@
 # BadGuy-hang 工作区 · `ge-lab-writing` 写作技能与语料训练体系
 
-[English](README.md) · **简体中文** · [返回开发版首页](../../README_zh.md) · [v1.x 详版日志](CHANGELOG_v1.md)
+[English](README.md) · **简体中文** · [返回开发版首页](../../README.md) · [v1.x 详版日志](CHANGELOG_v1.md)
 
 > 本目录归档并维护 [@BadGuy-hang](https://github.com/BadGuy-hang) 开发的 **`ge-lab-writing`（v1.1.2）按需加载写作技能**、**跨平台单文件写作指南**，以及 **39 篇课题组论文 / 189 组改稿的语料校准与复核体系**。
 

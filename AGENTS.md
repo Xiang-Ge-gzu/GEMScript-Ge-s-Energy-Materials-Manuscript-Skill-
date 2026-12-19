@@ -7,8 +7,8 @@
 - **Layout**: Root holds governance essentials only; contributor work lives in `contributors/<github-account>/`.
 
 ## 5 Mandatory Rules
-1. **Branch & Scope**: Never push to `main`; use personal branch + PR. Edit only the active contributor's `contributors/<account>/`. Never add unlisted root files/dirs (allowlist: `README.md`, `README_zh.md`, `CHANGELOG.md`, `MAINTAINING.md`, `VERSION`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `NOTICE.md`, `.gitignore`, `.gitattributes`, `.github/`, `contributors/`).
-2. **Progressive Disclosure (Humans + AI)**: Keep root docs short & collapsible at L0 (`README*` synced EN/ZH, `CHANGELOG.md` 1-line summaries + `<details>`), push heavy details to L2 workspace docs/references, and keep `SKILL.md` entries lightweight.
+1. **Branch & Scope**: Never push to `main`; use personal branch + PR. Edit only the active contributor's `contributors/<account>/`. Never add unlisted root files/dirs (allowlist: `README.md`, `README_en.md`, `CHANGELOG.md`, `MAINTAINING.md`, `VERSION`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `NOTICE.md`, `.gitignore`, `.gitattributes`, `.github/`, `contributors/`).
+2. **Progressive Disclosure (Humans + AI)**: Keep root docs short & collapsible (`README.md` default ZH + `README_en.md` EN synced, `CHANGELOG.md` 1-line summaries + `<details>`), push heavy details to subfolder workspace docs/references, and keep `SKILL.md` entries lightweight.
 3. **Unified Version & Artifact Naming**: `VERSION` matches `^(0|1)\.\d+\.\d+-(minor-patch|[a-z0-9]+(?:-[a-z0-9]+){0,3})$` — tiny fixes always use `-minor-patch`; all other versions append a 1–4 word kebab-case summary (e.g., `0.1.0-workspace-isolation`, `1.0.0-unified-release`). Reuse `v<VERSION>` for Git Tags, `GEMScript-v<VERSION>.zip`, and `v<VERSION>.md`. Routine PRs log in `CHANGELOG.md` `## Unreleased` without bumping `VERSION`.
 4. **Unified Descriptions**:
    - Changelog: `- **[Scope/Module]** <1-sentence verb summary> ([detail link])` (never expand legacy `v1.0.0–v1.1.2` inline).

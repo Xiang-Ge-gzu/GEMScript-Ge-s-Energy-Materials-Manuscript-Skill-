@@ -1,6 +1,6 @@
 # xliu103 工作区交接与维护手册（Maintainer Handover Guide）
 
-> [返回工作区中文说明](README_zh.md) · [返回仓库开发版首页](../../README_zh.md) · [跨 AI 协作宪章](../../AGENTS.md)  
+> [返回工作区中文说明](README_zh.md) · [返回仓库开发版首页](../../README.md) · [跨 AI 协作宪章](../../AGENTS.md)  
 > **适用对象**：接手本工作区的课题组后续维护者，以及新会话中读取 `contributors/xliu103/` 的 AI Coding Agent。  
 > **阅读顺序建议**：先通读根目录 [AGENTS.md](../../AGENTS.md) 与本文件（`HANDOVER.md`），再浏览 [README_zh.md](README_zh.md) / [README.md](README.md)，随后按需深入阅读三个技能目录中的 `SKILL.md`。
 
