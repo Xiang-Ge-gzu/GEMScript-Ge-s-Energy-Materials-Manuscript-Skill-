@@ -142,6 +142,47 @@ jobs:
               if win_leak.search(text) or unix_leak.search(text):
                   errors.append(f"[PATH_LEAK] Possible concrete local user path found in {rel}")
 
+          # 7. Progressive-disclosure brevity gate for root attention files
+          def visible_nonempty_lines(md_file: Path) -> int:
+              in_details = False
+              count = 0
+              for raw in md_file.read_text(encoding="utf-8-sig").splitlines():
+                  t = raw.strip()
+                  if t == "<details>":
+                      in_details = True
+                      continue
+                  if t == "</details>":
+                      in_details = False
+                      continue
+                  if in_details:
+                      if t.startswith("<summary>"):
+                          count += 1
+                      continue
+                  if t:
+                      count += 1
+              return count
+
+          agents_text = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
+          agents_lines = len(agents_text.splitlines())
+          if agents_lines > 60 or len(agents_text) > 4500:
+              errors.append(
+                  f"[PROGRESSIVE_DISCLOSURE] AGENTS.md grew too large ({agents_lines} lines, {len(agents_text)} chars; limit <=60 lines and <=4500 chars)."
+              )
+          for readme_name in ("README.md", "README_zh.md"):
+              vis = visible_nonempty_lines(root / readme_name)
+              if vis > 45:
+                  errors.append(
+                      f"[PROGRESSIVE_DISCLOSURE] {readme_name} has {vis} unexpanded visible lines (limit <=45; fold details inside <details> or move to L2 docs)."
+                  )
+          changelog_path = root / "CHANGELOG.md"
+          changelog_vis = visible_nonempty_lines(changelog_path)
+          if changelog_vis > 25:
+              errors.append(
+                  f"[PROGRESSIVE_DISCLOSURE] CHANGELOG.md has {changelog_vis} unexpanded visible lines (limit <=25; keep root changelog progressive and collapsible)."
+              )
+          if "## Unreleased" not in changelog_path.read_text(encoding="utf-8-sig"):
+              errors.append("[CHANGELOG_STRUCTURE] Root CHANGELOG.md must retain '## Unreleased' section.")
+
           if errors:
               print("Governance checks FAILED:\n")
               for e in errors:

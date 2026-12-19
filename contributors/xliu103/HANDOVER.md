@@ -112,9 +112,9 @@ contributors/xliu103/
    - **工作流 F**：FTIR / XPS 基线扣除与多峰分峰拟合。
 
 ### 场景 D：新增独立技能模块（例如 `response-to-reviewers`）
-1. 在仓库根目录创建 `<skill-name>/SKILL.md`，顶部包含标准 YAML Frontmatter（`name`、`description`）。
-2. 同步更新 `README.md` 与 `README_zh.md` 中的徽章计数（`3 Skills` → `4 Skills`）、Mermaid 流程图、技能总览表、技能亮点与仓库目录树。
-3. 更新本文件（`HANDOVER.md`）的仓库文件清单。
+1. 在本工作区目录 `contributors/xliu103/` 下创建 `<skill-name>/SKILL.md`（严禁在仓库根目录直接新建技能目录），顶部包含标准 YAML Frontmatter（`name`、`description`）。
+2. 同步更新本工作区的 `README.md` 与 `README_zh.md` 中的徽章计数（`3 Skills` → `4 Skills`）、Mermaid 流程图、技能总览表、技能亮点与工作区目录树。
+3. 更新本文件（`HANDOVER.md`）的工作区文件清单，并在根目录 `../../CHANGELOG.md` 的 `## Unreleased` 中登记 1–2 行精简摘要。
 
 ---
 
@@ -136,9 +136,9 @@ contributors/xliu103/
    git diff --stat
    ```
    确认无 `.opju`、`.docx`、`.pdf`、`.csv`、临时 PNG 或大体积二进制文件进入暂存区。
-4. **版本管理建议**：
-   - 遵循语义化版本号：`v1.0.0`（初始发布）→ `v1.1.0`（新增绘图工作流或审稿回复模块）→ `v1.1.1`（规则微调与勘误）；
-   - 建议从 `v1.1.0` 起新增 `CHANGELOG.md` 记录每次迭代的增删要点，便于导师快速审阅演进脉络。
+4. **版本与日志规范**：
+   - 统一遵循仓库根目录 [AGENTS.md](../../AGENTS.md) 与 [MAINTAINING.md](../../MAINTAINING.md) 的版本命名规范（开发版 `v0.MINOR.PATCH-<brief-slug>` / `-minor-patch`，正式版 `v1.MINOR.PATCH-<brief-slug>` / `-minor-patch`）；
+   - 常规 PR 仅在根目录 [CHANGELOG.md](../../CHANGELOG.md) 的 `## Unreleased` 下追加 1–2 行摘要，长篇说明留在本工作区内并通过链接挂载。
 
 ---
 

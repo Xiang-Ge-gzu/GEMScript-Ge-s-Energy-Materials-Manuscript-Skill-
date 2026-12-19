@@ -1,6 +1,6 @@
 # GEMScript · AI Agent Charter (`AGENTS.md`)
 
-> **L0 Progressive-Disclosure Entry (~500 tokens)**: Read this first; load L2 docs below only for the area you touch. Every AI tool (Antigravity / Codex / Claude Code / Trae / Cursor) must obey identical naming, description, and layering rules.
+> **L0 Progressive-Disclosure Entry (~500 tokens)**: Read this first; load L2 docs below only for the area you touch. Every AI tool (Antigravity / Codex / Claude Code / Trae / Cursor / Copilot) must obey identical naming, description, and layering rules. This file overrides any conflicting legacy note inside `contributors/`.
 
 ## State
 - **Stage**: Dev Edition (`0.x.y-*`). Official releases start at `1.0.0-<brief-slug>` (never touch legacy tags `v1.0.0`–`v1.1.2`).
