@@ -1,7 +1,8 @@
-# GEMScript 项目交接与维护手册（Maintainer Handover Guide）
+# xliu103 工作区交接与维护手册（Maintainer Handover Guide）
 
-> **适用对象**：接手本项目的课题组后续维护者，以及新会话中读取本仓库的 AI Coding Agent。  
-> **阅读顺序建议**：先通读本文件（`HANDOVER.md`），再浏览 `README_zh.md` / `README.md`，随后按需深入阅读三个技能目录中的 `SKILL.md`。读完即可完整掌握项目背景、已落地的工程决策、必须严守的红线及后续迭代维护流程。
+> [返回工作区中文说明](README_zh.md) · [返回仓库开发版首页](../../README_zh.md) · [跨 AI 协作宪章](../../AGENTS.md)  
+> **适用对象**：接手本工作区的课题组后续维护者，以及新会话中读取 `contributors/xliu103/` 的 AI Coding Agent。  
+> **阅读顺序建议**：先通读根目录 [AGENTS.md](../../AGENTS.md) 与本文件（`HANDOVER.md`），再浏览 [README_zh.md](README_zh.md) / [README.md](README.md)，随后按需深入阅读三个技能目录中的 `SKILL.md`。
 
 ---
 
@@ -18,18 +19,15 @@
 
 ---
 
-## 二、当前版本状态与文件总览（`v1.0.0` 发布就绪基线）
+## 二、当前工作区目录结构（已纳入开发版 `contributors/xliu103/`）
 
-当前仓库根目录位于技能目录（例如 `~/.gemini/config/skills/`），已完整完成 `v1.0.0` 上线前的全部文档、协议、防误传与脱敏核验：
+本工作区位于 `contributors/xliu103/`，共享仓库根目录的 [.gitattributes](../../.gitattributes)、[.gitignore](../../.gitignore)、[LICENSE](../../LICENSE)、[AGENTS.md](../../AGENTS.md) 与 [CHANGELOG.md](../../CHANGELOG.md)：
 
 ```text
-GEMScript/
-├── .gitattributes                         # 统一跨平台 LF 换行符，消除 Windows CRLF 噪声
-├── .gitignore                             # 科研数据防误传护栏（默认屏蔽 .opju/.docx/.xlsx/.pdf/.csv/.txt/备份/临时图）
+contributors/xliu103/
 ├── HANDOVER.md                            # 本交接与维护手册
-├── LICENSE                                # 标准 MIT License（Ge Research Group, Guizhou University）
-├── README.md                              # 英文主文档（GitHub 默认首页，与中文版通过顶部链接互跳）
-├── README_zh.md                           # 简体中文完整镜像文档
+├── README.md                              # 工作区英文说明
+├── README_zh.md                           # 工作区中文说明
 ├── energy-materials-paper-writing/
 │   └── SKILL.md                           # 技能 1：英文论文架构、期刊体裁适配、18 条规则与 8 项终检
 ├── origin-scientific-plotting/
@@ -47,15 +45,9 @@ GEMScript/
 | **全库保密脱敏** | 三个 `SKILL.md` 中的示例已全部替换为通用占位符（如 `Base-AddA`、`S1`） | 防止课题组未发表体系名称、实验室样品代号或本机绝对路径随公开仓库外泄。 |
 | **安全 `.gitignore`** | 默认屏蔽 `.opju/.opj/.docx/.xlsx/.pdf/.ris/.csv/.txt` 等科研常见文件（仅放行 `requirements.txt`） | 防止维护者在技能目录附近临时测试脚本或论文时，通过 `git add .` 误将未发表科研资料推上 GitHub。 |
 
-### 首次推送 GitHub 前唯一待办项（Launch Checklist）
-在执行首次 `git push` 前，请完成以下 3 项（均无需改动技能正文）：
-1. **正式 GitHub 仓库地址已锁定**：`https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-`（`README.md` 与 `README_zh.md` 中的 `git clone` 与 `BibTeX` 链接均已同步完成）。
-2. **填写 GitHub 右侧栏 About 信息**：
-   - **Description（双语精简版，166 字符）**：
-     `GEMScript: AI Agent Skills for energy & materials manuscript writing, logic auditing & OriginPro plotting (Xiang Ge's group) | 能源材料论文写作、逻辑自查与Origin绘图技能库`
-   - **Topics**：
-     `agent-skills`, `scientific-writing`, `electrochemistry`, `energy-storage`, `materials-science`, `supercapacitors`, `batteries`, `originpro`, `academic-writing`, `ai-agent`
-3. **推送前核验 `git status`**：确认暂存区仅包含上述 9 个白名单文件，无任何 `.opju`/`.docx`/图片/临时脚本混入。
+### 历史基线核验记录（已完成）
+- **正式 GitHub 仓库地址已锁定**：`https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-`。
+- **目录治理已升级**：仓库现已启用根目录 [AGENTS.md](../../AGENTS.md)、科研安全黑名单 [.gitignore](../../.gitignore) 及 GitHub Actions PR 自动校验（[.github/workflows/repo-check.yml](../../.github/workflows/repo-check.yml)）。
 
 ---
 
@@ -120,9 +112,9 @@ GEMScript/
    - **工作流 F**：FTIR / XPS 基线扣除与多峰分峰拟合。
 
 ### 场景 D：新增独立技能模块（例如 `response-to-reviewers`）
-1. 在仓库根目录创建 `<skill-name>/SKILL.md`，顶部包含标准 YAML Frontmatter（`name`、`description`）。
-2. 同步更新 `README.md` 与 `README_zh.md` 中的徽章计数（`3 Skills` → `4 Skills`）、Mermaid 流程图、技能总览表、技能亮点与仓库目录树。
-3. 更新本文件（`HANDOVER.md`）的仓库文件清单。
+1. 在本工作区目录 `contributors/xliu103/` 下创建 `<skill-name>/SKILL.md`（严禁在仓库根目录直接新建技能目录），顶部包含标准 YAML Frontmatter（`name`、`description`）。
+2. 同步更新本工作区的 `README.md` 与 `README_zh.md` 中的徽章计数（`3 Skills` → `4 Skills`）、Mermaid 流程图、技能总览表、技能亮点与工作区目录树。
+3. 更新本文件（`HANDOVER.md`）的工作区文件清单，并在根目录 `../../CHANGELOG.md` 的 `## Unreleased` 中登记 1–2 行精简摘要。
 
 ---
 
@@ -144,9 +136,9 @@ GEMScript/
    git diff --stat
    ```
    确认无 `.opju`、`.docx`、`.pdf`、`.csv`、临时 PNG 或大体积二进制文件进入暂存区。
-4. **版本管理建议**：
-   - 遵循语义化版本号：`v1.0.0`（初始发布）→ `v1.1.0`（新增绘图工作流或审稿回复模块）→ `v1.1.1`（规则微调与勘误）；
-   - 建议从 `v1.1.0` 起新增 `CHANGELOG.md` 记录每次迭代的增删要点，便于导师快速审阅演进脉络。
+4. **版本与日志规范**：
+   - 统一遵循仓库根目录 [AGENTS.md](../../AGENTS.md) 与 [MAINTAINING.md](../../MAINTAINING.md) 的版本命名规范（开发版 `v0.MINOR.PATCH-<brief-slug>` / `-minor-patch`，正式版 `v1.MINOR.PATCH-<brief-slug>` / `-minor-patch`）；
+   - 常规 PR 仅在根目录 [CHANGELOG.md](../../CHANGELOG.md) 的 `## Unreleased` 下追加 1–2 行摘要，长篇说明留在本工作区内并通过链接挂载。
 
 ---
 
@@ -154,4 +146,4 @@ GEMScript/
 
 当你开启一个新的 AI 对话窗口准备维护或升级 `GEMScript` 时，可直接发送以下提示词让新 Agent 零成本接管上下文：
 
-> “请先阅读当前技能仓库根目录下的 `HANDOVER.md`、`README_zh.md` 以及三个子目录中的 `SKILL.md`。严格遵循 `HANDOVER.md` 第四节的四条红线（零未发表信息泄露、100% 文献可溯源、中英 README 同步、Origin 安全约束不削弱）。接下来我需要完成的维护任务是：【填写本次更新内容】。”
+> “请先阅读仓库根目录下的 `AGENTS.md`，再阅读 `contributors/xliu103/HANDOVER.md`、`README_zh.md` 以及三个子目录中的 `SKILL.md`。严格遵循仓库渐进式披露、版本号规范与 `HANDOVER.md` 第四节的四条红线（零未发表信息泄露、100% 文献可溯源、中英 README 同步、Origin 安全约束不削弱）。接下来我需要完成的维护任务是：【填写本次更新内容】。”

@@ -1,0 +1,194 @@
+name: Repo Governance Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  governance-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run GEMScript governance checks
+        shell: python3 {0}
+        run: |
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          root = Path(".").resolve()
+          errors = []
+
+          # 1. Root directory allowlist (expand with 'skills'/'guides' in Phase 2)
+          allowed_dirs = {".git", ".github", "contributors"}
+          allowed_files = {
+              "AGENTS.md",
+              "CLAUDE.md",
+              "CHANGELOG.md",
+              "LICENSE",
+              "MAINTAINING.md",
+              "NOTICE.md",
+              "README.md",
+              "README_zh.md",
+              "VERSION",
+              ".gitignore",
+              ".gitattributes",
+          }
+          for entry in sorted(root.iterdir()):
+              if entry.is_dir() and entry.name not in allowed_dirs:
+                  errors.append(f"[ROOT_ALLOWLIST] Unexpected root directory: {entry.name}/")
+              elif entry.is_file() and entry.name not in allowed_files:
+                  errors.append(f"[ROOT_ALLOWLIST] Unexpected root file: {entry.name}")
+
+          # Gather git-tracked files
+          tracked = subprocess.check_output(
+              ["git", "-c", "core.quotepath=false", "ls-files"], text=True
+          ).splitlines()
+
+          # 2. Forbidden research / binary extensions
+          banned_exts = {
+              ".opju", ".opj", ".oggu", ".ogwu",
+              ".docx", ".doc", ".xlsx", ".xls",
+              ".pptx", ".ppt", ".pdf", ".ris",
+          }
+          for rel in tracked:
+              ext = Path(rel).suffix.lower()
+              if ext in banned_exts:
+                  errors.append(f"[BANNED_FILE] Forbidden research/binary file tracked: {rel}")
+
+          # 3. VERSION format & CHANGELOG sync
+          ver_file = root / "VERSION"
+          if not ver_file.exists():
+              errors.append("[VERSION] Missing root VERSION file")
+              version = ""
+          else:
+              version = ver_file.read_text(encoding="utf-8-sig").strip()
+              ver_re = re.compile(r"^(0|1)\.\d+\.\d+-(minor-patch|[a-z0-9]+(?:-[a-z0-9]+){0,3})$")
+              if not ver_re.match(version):
+                  errors.append(
+                      f"[VERSION] Invalid VERSION '{version}'. Expected (0|1).MINOR.PATCH-(minor-patch|<1-4 word kebab-case slug>)."
+                  )
+              changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8-sig")
+              if f"## v{version}" not in changelog:
+                  errors.append(
+                      f"[CHANGELOG_SYNC] Root CHANGELOG.md must contain a heading starting with '## v{version}'."
+                  )
+
+          # 4. SKILL.md YAML frontmatter check
+          skill_files = [rel for rel in tracked if Path(rel).name == "SKILL.md"]
+          if not skill_files:
+              errors.append("[SKILL] No SKILL.md files found in repository")
+          for rel in skill_files:
+              text = (root / rel).read_text(encoding="utf-8-sig")
+              m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
+              if not m:
+                  errors.append(f"[SKILL_FRONTMATTER] Missing YAML frontmatter: {rel}")
+                  continue
+              fm = m.group(1)
+              if not re.search(r"(?m)^name:\s*\S+", fm):
+                  errors.append(f"[SKILL_FRONTMATTER] Missing non-empty 'name:' in {rel}")
+              if not re.search(r"(?m)^description:\s*\S+", fm):
+                  errors.append(f"[SKILL_FRONTMATTER] Missing non-empty 'description:' in {rel}")
+
+          # 5. Relative Markdown link check (skipping fenced code & inline code)
+          link_re = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+          for rel in tracked:
+              if not rel.lower().endswith(".md"):
+                  continue
+              # Skip historical extracted paper full texts which may contain bracketed citations
+              if rel.startswith("contributors/BadGuy-hang/training/data/papers/") or rel.startswith("contributors/BadGuy-hang/training/data/si/"):
+                  continue
+              md_path = root / rel
+              lines = md_path.read_text(encoding="utf-8-sig").splitlines()
+              in_fence = False
+              for idx, line in enumerate(lines, 1):
+                  stripped = line.lstrip()
+                  if stripped.startswith("```") or stripped.startswith("~~~"):
+                      in_fence = not in_fence
+                      continue
+                  if in_fence:
+                      continue
+                  cleaned = re.sub(r"`[^`]*`", "", line)
+                  for match in link_re.finditer(cleaned):
+                      raw_target = match.group(1).strip()
+                      if (
+                          raw_target.startswith(("http://", "https://", "mailto:", "#"))
+                          or raw_target.startswith("<http")
+                      ):
+                          continue
+                      target_path = unquote(raw_target.split("#", 1)[0])
+                      if not target_path:
+                          continue
+                      resolved = (md_path.parent / target_path).resolve()
+                      if not resolved.exists():
+                          errors.append(f"[DEAD_LINK] {rel}:{idx} -> {raw_target}")
+
+          # 6. Concrete local absolute path leak scan
+          win_leak = re.compile(r"(?i)[A-Z]:\\Users\\(?!\.\.\.|<)[A-Za-z0-9_.-]+\\")
+          unix_leak = re.compile(r"/(?:Users|home)/(?!\.\.\.|<)[A-Za-z0-9_.-]+/")
+          for rel in tracked:
+              if rel == ".github/workflows/repo-check.yml":
+                  continue
+              if not rel.lower().endswith((".md", ".py", ".yml", ".yaml")):
+                  continue
+              text = (root / rel).read_text(encoding="utf-8-sig", errors="ignore")
+              if win_leak.search(text) or unix_leak.search(text):
+                  errors.append(f"[PATH_LEAK] Possible concrete local user path found in {rel}")
+
+          # 7. Progressive-disclosure brevity gate for root attention files
+          def visible_nonempty_lines(md_file: Path) -> int:
+              in_details = False
+              count = 0
+              for raw in md_file.read_text(encoding="utf-8-sig").splitlines():
+                  t = raw.strip()
+                  if t == "<details>":
+                      in_details = True
+                      continue
+                  if t == "</details>":
+                      in_details = False
+                      continue
+                  if in_details:
+                      if t.startswith("<summary>"):
+                          count += 1
+                      continue
+                  if t:
+                      count += 1
+              return count
+
+          agents_text = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
+          agents_lines = len(agents_text.splitlines())
+          if agents_lines > 60 or len(agents_text) > 4500:
+              errors.append(
+                  f"[PROGRESSIVE_DISCLOSURE] AGENTS.md grew too large ({agents_lines} lines, {len(agents_text)} chars; limit <=60 lines and <=4500 chars)."
+              )
+          for readme_name in ("README.md", "README_zh.md"):
+              vis = visible_nonempty_lines(root / readme_name)
+              if vis > 45:
+                  errors.append(
+                      f"[PROGRESSIVE_DISCLOSURE] {readme_name} has {vis} unexpanded visible lines (limit <=45; fold details inside <details> or move to L2 docs)."
+                  )
+          changelog_path = root / "CHANGELOG.md"
+          changelog_vis = visible_nonempty_lines(changelog_path)
+          if changelog_vis > 25:
+              errors.append(
+                  f"[PROGRESSIVE_DISCLOSURE] CHANGELOG.md has {changelog_vis} unexpanded visible lines (limit <=25; keep root changelog progressive and collapsible)."
+              )
+          if "## Unreleased" not in changelog_path.read_text(encoding="utf-8-sig"):
+              errors.append("[CHANGELOG_STRUCTURE] Root CHANGELOG.md must retain '## Unreleased' section.")
+
+          if errors:
+              print("Governance checks FAILED:\n")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+
+          print(
+              f"Governance checks PASSED: VERSION={version}, {len(skill_files)} skills verified, {len(tracked)} tracked files checked."
+          )

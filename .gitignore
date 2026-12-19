@@ -1,46 +1,74 @@
-/*
-!/.gitignore
-!/README.md
-!/CHANGELOG.md
-!/VERSION
-!/MAINTAINING.md
-!/export_guide.py
-!/跨平台写作指南.md
-!/ge-lab-writing/
-/ge-lab-writing/*
-!/ge-lab-writing/SKILL.md
-!/ge-lab-writing/references/
-/ge-lab-writing/references/*
-!/ge-lab-writing/references/cover-letter.md
-!/ge-lab-writing/references/english-patterns.md
-!/ge-lab-writing/references/ge-style.md
-!/ge-lab-writing/references/weighted.md
-!/ge-lab-writing/references/workflow.md
-!/ge-lab-writing/references/abstract.md
-!/ge-lab-writing/references/caption.md
-!/ge-lab-writing/references/conclusion.md
-!/ge-lab-writing/references/enhancement.md
-!/ge-lab-writing/references/introduction.md
-!/ge-lab-writing/references/journal.md
-!/ge-lab-writing/references/methods.md
-!/ge-lab-writing/references/results.md
-!/ge-lab-writing/references/style.md
-!/LICENSE
-!/NOTICE.md
-!/training/
-/training/*
-!/training/*.py
-!/training/README.md
-!/training/chapter_map.txt
-!/training/论文权重.csv
-!/training/加权词组.csv
-!/training/data/
-/training/data/*
-!/training/data/*.md
-!/training/data/si/
-!/training/data/papers/
-/training/data/si/*
-/training/data/papers/*
-!/training/data/si/*.md
-!/training/data/papers/*.md
-!/GEMScript-Report-v1.1.2.md
+# ==============================================================================
+# GEMScript .gitignore (Research Safety Blacklist)
+# Normal .md / .py / config files are tracked by default; unpublished research
+# originals, Origin projects, Office files, scratch outputs, and secrets are blocked.
+# ==============================================================================
+
+# --- Unpublished Manuscripts, Origin Projects & Raw Experimental Data ---
+*.opju
+*.opj
+*.oggu
+*.ogwu
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.pdf
+*.ris
+*.csv
+*.tsv
+*.dat
+*.txt
+!requirements.txt
+
+# Allow curated, anonymized statistics & mapping files under BadGuy-hang/training
+!contributors/BadGuy-hang/training/*.csv
+!contributors/BadGuy-hang/training/chapter_map.txt
+!contributors/BadGuy-hang/training/calibration/**/*.csv
+
+# --- Local Maintainer Inbox / Raw Working Directories ---
+未参与训练/
+已分析文档库/
+revision process/
+批改记录/
+写作语料/
+cache/
+
+# --- Previews, Backups & Scratch ---
+preview_*.png
+scratch/
+tmp/
+temp/
+output/
+*_backup*
+*.bak
+~$*
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS & Editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Local Secrets & Environment Variables ---
+.env
+.env.*
+!.env.example
