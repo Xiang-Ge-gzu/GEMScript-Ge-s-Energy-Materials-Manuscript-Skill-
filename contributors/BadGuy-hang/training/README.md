@@ -11,6 +11,6 @@
 | 修订与投稿信 | redlines.py、build_review.py、cover_letters.py |
 | 段落与清洗 | segments.py、chapter_map.txt、corpus.py、build_corpus.py |
 | 表达分布与加权 | measure_style.py、weight_style.py、[论文权重](论文权重.csv)、[加权词组](加权词组.csv) |
-| 核验与导出 | verify_corpus.py、export_guide.py |
+| 核验与导出 | verify_corpus.py、[export_guide.py](../export_guide.py) |
 
-脚本包含历史调试、抓取与一次性修补代码。不要批量执行。adjust.py 会编辑 corpus.py，convert.py 可能覆盖已核对的正文。公开语料复核请使用 [主说明](../README.md#training) 的命令。
+脚本包含历史调试、抓取与一次性修补代码。不要批量执行。adjust.py 会编辑 corpus.py，convert.py 可能覆盖已核对的正文。公开语料复核请使用 [工作区说明](../README_zh.md#training) 或 [训练流程指引](../训练流程指引.md#verify) 中的命令。

@@ -1,6 +1,6 @@
-# GEMScript — Ge's Energy & Materials Manuscript (Skill)
+# xliu103 工作区 · GEMScript 三联技能套组
 
-> **面向电化学储能与材料科学的 AI Agent Skills 技能库**：集 OriginPro 自动化科研绘图、顶刊英文论文撰写与魔鬼审稿人级逻辑/图文自查于一体。
+> **面向电化学储能与材料科学的 AI Agent Skills 技能库**：集 OriginPro 自动化科研绘图、顶刊英文论文撰写与魔鬼审稿人级逻辑/图文自查于一体，由 [@xliu103](https://github.com/xliu103) 维护。
 
 [![Project](https://img.shields.io/badge/Project-GEMScript-1d4ed8.svg)](#关于项目)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-3%20Skills-0284c7.svg)](#技能总览)
@@ -8,7 +8,7 @@
 [![OriginPro](https://img.shields.io/badge/OriginPro-COM%20%2B%20LabTalk-ea580c.svg)](#3-origin-scientific-plotting)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](#开源协议)
 
-[English](./README.md) | **简体中文**
+[English](README.md) · **简体中文** · [维护交接手册](HANDOVER.md) · [返回开发版首页](../../README_zh.md)
 
 ---
 
@@ -120,14 +120,11 @@ flowchart LR
 
 ---
 
-## 仓库目录结构
+## 工作区目录结构
 
 ```text
-GEMScript/
-├── .gitattributes
-├── .gitignore
+contributors/xliu103/
 ├── HANDOVER.md
-├── LICENSE
 ├── README.md
 ├── README_zh.md
 ├── energy-materials-paper-writing/
@@ -142,15 +139,13 @@ GEMScript/
 
 ## 快速开始
 
-### 1. 安装 GEMScript
+### 1. 安装技能
 
-将本仓库克隆至 AI 编程助手的全局技能目录（例如 `~/.gemini/config/skills/` 或工作区 `.agents/skills/` 目录）：
+克隆仓库后，将 `contributors/xliu103/` 下的三个独立技能文件夹（`energy-materials-paper-writing/`、`逻辑自查/`、`origin-scientific-plotting/`）复制到 AI 编程助手的技能根目录（例如 `~/.gemini/config/skills/` 或工作区 `.agents/skills/`），保持 `<skills-root>/<skill-name>/SKILL.md` 层级结构即可自动识别：
 
 ```bash
-git clone https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-.git ~/.gemini/config/skills
+git clone https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-.git
 ```
-
-或者将三个独立技能文件夹（`energy-materials-paper-writing/`、`逻辑自查/`、`origin-scientific-plotting/`）直接复制到现有的 skills 根目录中，保持 `<skills-root>/<skill-name>/SKILL.md` 的层级结构即可自动识别。
 
 ### 2. 环境依赖
 
@@ -205,4 +200,4 @@ git clone https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manusc
 
 ## 开源协议
 
-本项目基于 [MIT License](https://opensource.org/licenses/MIT) 开源，欢迎在科研工作与学术写作中自由使用、改进与分享。
+本项目自有代码基于 [MIT License](../../LICENSE) 开源，自有文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，详见根目录 [NOTICE.md](../../NOTICE.md) 与 [AGENTS.md](../../AGENTS.md)。

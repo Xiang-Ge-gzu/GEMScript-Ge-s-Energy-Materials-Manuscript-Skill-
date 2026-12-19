@@ -1,0 +1,20 @@
+# Normalize text files to LF across Windows/macOS/Linux
+* text=auto eol=lf
+
+*.md text
+*.py text
+*.csv text
+*.txt text
+*.yml text
+*.yaml text
+*.json text
+LICENSE text
+VERSION text
+.gitignore text
+.gitattributes text
+CODEOWNERS text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text

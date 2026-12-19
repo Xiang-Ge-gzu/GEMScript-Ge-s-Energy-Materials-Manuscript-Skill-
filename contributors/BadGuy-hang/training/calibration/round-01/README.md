@@ -11,5 +11,5 @@ These independent test passages calibrate writing instructions. The 65 tracked c
 从仓库根目录复核 / Verify from the repository root:
 
 ```shell
-python -X utf8 training/calibration/round-01/check.py
+python -X utf8 contributors/BadGuy-hang/training/calibration/round-01/check.py
 ```
