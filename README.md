@@ -7,7 +7,26 @@
 [Start writing](ge-lab-writing/SKILL.md) · [Explore training data](training/) · [Single-file guide](跨平台写作指南.md) · [v1.1.2 downloads](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/tag/v1.1.2)
 
 [Quick start](#start) · [Architecture](#architecture) · [Skill index](#skills) · [Calibration](#training) · [Contributors](#credits) · [Literature](#papers)
+## 📁 *开发版* 协作与提交说明
 
+为了保证主分支 `main` 随时是可运行的稳定版本，大家统一按下面流程协作：
+
+1. **🌿 各用各的分支（严禁直推 `main`）**  
+   主分支已开启保护规则，直接推送会被拦截。每人固定在自己的分支上开发（例如 `dev-姓名拼音`），用 AI 或 Trae 写完代码后，也一样只提交到自己的分支。
+
+2. **🔄 开工前先同步**  
+   每次开始新功能前，先把 `main` 的最新代码拉取/合并回自己的分支，避免基于旧版本改出大面积冲突。
+
+3. **📬 改完提 Pull Request（PR）**  
+   完成一段功能后，在 GitHub 上发起从 `自己的分支 → main` 的 PR，并在标题里写清“改了什么功能”。老师审核通过后再合并。
+
+4. **💥 遇到冲突先看分支名**  
+   提示冲突时，先看 `<<<<<<<` 和 `>>>>>>>` 后面跟着的分支名（`Current` 是当前打开的分支，`Incoming` 是准备合并进来的分支）。不确定保留哪一版时，截图发群里一起确认，**确认后记得把冲突标记符号删干净再提交**。
+
+5. **📂 守好各自责任区**  
+   每人只修改自己负责的文件夹里的文件；确实需要动别人的目录或根目录公共文件时，先在群里打个招呼。
+
+---
 ## v1.1.2 · On-demand loading and scientific translation
 
 [Skill ZIP](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Skill-v1.1.2.zip) · [Portable guide](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/GEMScript-Guide-v1.1.2.md) · [Release and regression report](GEMScript-Report-v1.1.2.md) · [Checksums](https://github.com/Xiang-Ge-gzu/GEMScript-Ge-s-Energy-Materials-Manuscript-Skill-/releases/download/v1.1.2/SHA256SUMS.txt)
