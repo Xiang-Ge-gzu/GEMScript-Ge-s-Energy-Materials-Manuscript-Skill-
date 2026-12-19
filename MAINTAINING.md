@@ -1,63 +1,59 @@
-# GEMScript 维护与治理手册（Maintaining Guide）
+# GEMScript 维护与治理手册（L2 渐进式详版）
 
-[中文开发版首页](README_zh.md) · [English](README.md) · [改动日志](CHANGELOG.md) · [AI 协作宪章](AGENTS.md)
+[开发版首页（中）](README_zh.md) · [English](README.md) · [改动日志](CHANGELOG.md) · [AI 宪章](AGENTS.md)
 
-本文件为仓库 L2 维护细则，详细规定版本命名、渐进式披露写作标准、日常 PR 协作与正式版切换流程。
+> 本文件按渐进式披露组织：默认仅展示 4 个专题标题，按需点击展开对应操作细则。
 
----
+<details>
+<summary><b>1. 版本号与版本文件名细则</b>（<code>VERSION</code> 三层渐进式结构 · 正则校验 · 规避旧 Tag 原理）</summary>
 
-## 1. 版本号与版本文件名规范
+- **`VERSION` 本身即三层渐进式信息**：`阶段位(0开发/1正式)` + `里程碑.修补(MINOR.PATCH)` + `一句话后缀(-brief-slug 或 -minor-patch)`，读一行即可知道版本阶段、量级与改动主题。
+- **CI 强制正则**（[.github/workflows/repo-check.yml](.github/workflows/repo-check.yml)）：
+  `^(0|1)\.\d+\.\d+-(minor-patch|[a-z0-9]+(?:-[a-z0-9]+){0,3})$`
+- **统一复用 `v<VERSION>`**：`VERSION` 写无 `v` 字符串（如 `0.1.0-workspace-isolation`）；Git Tag（`v0.1.0-workspace-isolation`）、Release 压缩包（`GEMScript-v0.1.0-workspace-isolation.zip`）与独立版本说明文件（`v0.1.0-workspace-isolation.md`）全部复用同一标识。
+- **极小修补 vs 实质版本**：错别字、单行链接、格式微调统一用 `-minor-patch`；其余版本 AI 必须附 1–4 词英文 kebab-case 摘要。常规 PR 先写入 `CHANGELOG.md` 的 `## Unreleased` 不擅自升 `VERSION`，防止多人并行改号冲突。
+- **正式版为何从 `v1.0.0-<brief-slug>` 起步**：历史已公开发布 `v1.0.0`、`v1.1.0`、`v1.1.1`、`v1.1.2`（永久保留不覆写）。强制携带后缀既让正式版名正言顺以 `1.0.0` 起步，又在 `v1.0.x` 与 `v1.1.x` 全周期零 Tag 冲突。
 
-- `VERSION` 文件只写单行版本字符串（不带 `v` 前缀）；Git Tag、Release 标题与发版文件名统一加 `v` 前缀（如 `GEMScript-v0.1.0-workspace-isolation.zip`）。
-- **强制后缀规则**（由 [.github/workflows/repo-check.yml](.github/workflows/repo-check.yml) 正则强制校验）：
-  - **正则**：`^(0|1)\.\d+\.\d+-(minor-patch|[a-z0-9]+(?:-[a-z0-9]+){0,3})$`
-  - **开发版（`0.MINOR.PATCH-<slug>`）**：重构与收敛期间统一以 `0.` 开头。完成阶段里程碑或结构变更时 `MINOR + 1` 并归零 `PATCH`；同一里程碑内增量改动 `PATCH + 1`。
-  - **极小修补（`-minor-patch`）**：错别字、单行断链、纯格式微调等极小改动统一命名为 `0.x.y-minor-patch`（正式版为 `1.x.y-minor-patch`）。
-  - **其他全部版本（`-<brief-slug>`）**：AI 或维护者必须在版本号末尾附带 **1–4 个英文小写短词（kebab-case）**，直观概括本次版本核心改动（例如 `0.1.0-workspace-isolation`、`0.2.0-skill-convergence`、`1.0.0-unified-release`）。
-  - **为何正式版从 `1.0.0-<brief-slug>` 起步**：仓库历史已公开发布过 `v1.0.0`、`v1.1.0`、`v1.1.1`、`v1.1.2` 四个旧 Tag（不可覆写或删除，确保历史 Release 链接永久有效）。强制携带 `-<brief-slug>` / `-minor-patch` 后缀后，正式版既可名正言顺从 `v1.0.0-...` 起步，又在 `v1.0.x` 与 `v1.1.x` 全生命周期内零冲突。
+</details>
 
----
+<details>
+<summary><b>2. 人机双端渐进式披露写作规范</b>（L0 / L1 / L2 分层纪律）</summary>
 
-## 2. 人机双端渐进式披露标准
+1. **L0 · 顶层一屏入口**（`README.md`、`README_zh.md`、`AGENTS.md`、`VERSION`）：
+   - `README` 未点开折叠时应控制在一屏以内，开篇说明渐进式披露阅读法与当前阶段；中英文严格同步。
+   - `AGENTS.md` 严格控制在 **600 Tokens 以内**，确保每个 AI 会话零负担加载。
+2. **L1 · 索引与路由层**（`CHANGELOG.md`、各 `SKILL.md` 入口）：
+   - `CHANGELOG.md` 默认只露出版本名 + 一句话结论，明细条目与历史版本表收进 `<details>` 并链接下沉文件。
+   - `SKILL.md` 入口保持轻量，通过相对链接按需引导 AI 加载 `references/`。
+3. **L2 · 按需详版层**（`contributors/*`、`references/*`、版本报告与本手册）：
+   - 长篇架构图、回归表、语料说明与历史日志归档全部放在 L2，不占用 L0/L1 视觉与上下文注意力。
 
-项目内所有文档与技能模块必须遵循三层渐进式披露（Progressive Disclosure）：
+</details>
 
-1. **L0 · 顶层门户（根目录 `README.md` / `README_zh.md` / `AGENTS.md`）**：
-   - 人类可在 30 秒内读清项目阶段、规则与跳转入口；
-   - `AGENTS.md` 严控在 1,000 Tokens 以内，避免污染每个 AI 会话的上下文窗口。
-2. **L1 · 索引与路由层（`CHANGELOG.md`、各 `SKILL.md` 入口）**：
-   - `CHANGELOG.md` 每条改动控制在 1–2 行，历史旧版本仅留一行表格索引 + 详版链接；
-   - `SKILL.md` 负责任务识别与按需路由，明确告诉 AI 仅读取当前步骤必需的 `references/` 模块。
-3. **L2 · 按需详版层（`contributors/*`、`references/*`、版本报告与本手册）**：
-   - 长篇架构图、回归分析、语料核对脚本与具体写作规范全部下沉至本层，按链接按需查阅。
+<details>
+<summary><b>3. 日常维护、局部复核与 PR 流程</b></summary>
 
----
-
-## 3. 日常维护与宽松协同 PR 流程
-
-1. **同步主线**：开工前在个人分支执行 `git pull origin main`（或在 GitHub Desktop 中将 `main` 合并进个人分支）。
-2. **限定改动范围**：
-   - 技能、脚本与工作区文档仅在本人 `contributors/<账号>/` 下修改；
-   - 宽松协同：可在个人 PR 中顺带更新根目录 `CHANGELOG.md`（在 `Unreleased` 下追加 1–2 行摘要）或必要 `README` 条目；`.github/CODEOWNERS` 会自动通知 `@Xiang-Ge-gzu` 审核。
-3. **局部复核（按工作区按需执行）**：
-   - 改动 `contributors/BadGuy-hang/ge-lab-writing/` 后，从仓库根目录运行：
+1. **同步主线**：在个人分支合并最新 `main`。
+2. **限定范围（宽松协同）**：日常改动仅在本人 `contributors/<账号>/` 下进行；允许在 PR 中顺带按规范更新根目录 `CHANGELOG.md`（`## Unreleased`）或必要 `README` 条目，`.github/CODEOWNERS` 自动通知 `@Xiang-Ge-gzu` 审核。
+3. **工作区局部复核命令**：
+   - 修改 `contributors/BadGuy-hang/ge-lab-writing/` 后，从仓库根目录运行：
      ```shell
      python -X utf8 contributors/BadGuy-hang/export_guide.py
      python -X utf8 contributors/BadGuy-hang/training/check_public.py
      python -X utf8 contributors/BadGuy-hang/training/calibration/round-01/check.py
      ```
-   - 改动 `contributors/xliu103/` 后，核对 `HANDOVER.md` 四条红线（脱敏、引文核对、中英同步、Origin/Word 安全约束）。
-4. **提交与 PR 验收**：
-   - 检查 `git status` 与 `git diff --cached --stat`，确认无未发表数据或二进制文件；
-   - 推送个人分支并发起向 `main` 的 PR；
-   - 确认 GitHub Actions `Repo Governance Check` 全部绿灯，按 [README_zh.md](README_zh.md#4-如何-review-改动日志与-pr) 完成 3 步 Review 后合并。
+   - 修改 `contributors/xliu103/` 后，对照 [contributors/xliu103/HANDOVER.md](contributors/xliu103/HANDOVER.md) 核验四条红线。
+4. **提交与 PR**：按 `<type>(v<VERSION>): <简明说明>` 提交，推至个人分支发起 PR，确认 **Repo Governance Check** 绿灯后完成 3 步 Review 合并。
 
----
+</details>
 
-## 4. 迈向正式版（`v1.0.0-<brief-slug>`）切换清单
+<details>
+<summary><b>4. 正式版（<code>v1.0.0-&lt;brief-slug&gt;</code>）切换清单</b></summary>
 
-当 Phase 2（真实论文实测对比与技能收敛）和 Phase 3（大体积语料与一次性脚本解耦）完成后，按以下步骤切入正式版：
+待 Phase 2（真实论文实测对比与技能收敛）和 Phase 3（语料与一次性脚本解耦）完成后执行：
 
-1. 在根目录启用官方统一目录 `skills/`（及自动化导出的 `guides/`），同步在 [.github/workflows/repo-check.yml](.github/workflows/repo-check.yml) 的根目录白名单中放行。
-2. 将根目录 `README.md` / `README_zh.md` 从“开发版治理门户”切换为面向最终用户的**产品功能介绍与双端安装指南**，开发协作规范保留在 `MAINTAINING.md` 与 `AGENTS.md`。
-3. 核对脱敏与授权范围（[NOTICE.md](NOTICE.md)），将 `VERSION` 更新为 `1.0.0-<brief-slug>`（例如 `1.0.0-unified-release`），归档 `CHANGELOG.md`，创建同名 `v1.0.0-<brief-slug>` Tag 与 GitHub Release。
+1. 在根目录启用官方统一 `skills/`（及自动导出 `guides/`），同步更新 [.github/workflows/repo-check.yml](.github/workflows/repo-check.yml) 根目录白名单。
+2. 将根目录 `README.md` / `README_zh.md` 切换为面向最终用户的**渐进式产品功能门户**，开发维护规范保留在本手册与 [AGENTS.md](AGENTS.md)。
+3. 复核脱敏与授权范围（[NOTICE.md](NOTICE.md)），更新 `VERSION` 为 `1.0.0-<brief-slug>`（如 `1.0.0-unified-release`），归档 `CHANGELOG.md`，创建同名 Tag 与 GitHub Release。
+
+</details>
