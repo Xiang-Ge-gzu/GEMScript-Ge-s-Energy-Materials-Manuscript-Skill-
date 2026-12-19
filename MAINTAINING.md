@@ -1,6 +1,6 @@
-# GEMScript 维护与治理手册（L2 渐进式详版）
+# GEMScript 维护与治理手册（详版）
 
-[开发版首页（中）](README_zh.md) · [English](README.md) · [改动日志](CHANGELOG.md) · [AI 宪章](AGENTS.md)
+[开发版首页（中文）](README.md) · [English](README_en.md) · [改动日志](CHANGELOG.md) · [AI 宪章](AGENTS.md)
 
 > 本文件按渐进式披露组织：默认仅展示 4 个专题标题，按需点击展开对应操作细则。
 
@@ -17,16 +17,16 @@
 </details>
 
 <details>
-<summary><b>2. 人机双端渐进式披露写作规范</b>（L0 / L1 / L2 分层纪律）</summary>
+<summary><b>2. 人机双端渐进式披露写作规范</b>（首页总览 / 折叠索引 / 子目录详版）</summary>
 
-1. **L0 · 顶层一屏入口**（`README.md`、`README_zh.md`、`AGENTS.md`、`VERSION`）：
-   - `README` 未点开折叠时应控制在一屏以内，开篇说明渐进式披露阅读法与当前阶段；中英文严格同步。
+1. **顶层一屏首页**（`README.md`、`README_en.md`、`AGENTS.md`、`VERSION`）：
+   - `README.md`（默认中文）与 `README_en.md`（英文）未点开折叠时应控制在一屏左右，开篇说明渐进式披露阅读法、当前阶段与双路线图；中英文保持同步。
    - `AGENTS.md` 严格控制在 **600 Tokens 以内**，确保每个 AI 会话零负担加载。
-2. **L1 · 索引与路由层**（`CHANGELOG.md`、各 `SKILL.md` 入口）：
+2. **折叠与索引层**（`CHANGELOG.md`、各 `SKILL.md` 入口）：
    - `CHANGELOG.md` 默认只露出版本名 + 一句话结论，明细条目与历史版本表收进 `<details>` 并链接下沉文件。
    - `SKILL.md` 入口保持轻量，通过相对链接按需引导 AI 加载 `references/`。
-3. **L2 · 按需详版层**（`contributors/*`、`references/*`、版本报告与本手册）：
-   - 长篇架构图、回归表、语料说明与历史日志归档全部放在 L2，不占用 L0/L1 视觉与上下文注意力。
+3. **子目录详版文档**（`contributors/*`、`references/*`、版本报告与本手册）：
+   - 长篇架构图、回归表、语料说明与历史日志归档全部放在子目录，平时不占用首页视觉与 AI 上下文注意力。
 
 </details>
 
@@ -53,7 +53,7 @@
 待 Phase 2（真实论文实测对比与技能收敛）和 Phase 3（语料与一次性脚本解耦）完成后执行：
 
 1. 在根目录启用官方统一 `skills/`（及自动导出 `guides/`），同步更新 [.github/workflows/repo-check.yml](.github/workflows/repo-check.yml) 根目录白名单。
-2. 将根目录 `README.md` / `README_zh.md` 切换为面向最终用户的**渐进式产品功能门户**，开发维护规范保留在本手册与 [AGENTS.md](AGENTS.md)。
+2. 将根目录 `README.md`（中文）/ `README_en.md`（英文）切换为面向最终用户的**渐进式产品功能门户**，开发维护规范保留在本手册与 [AGENTS.md](AGENTS.md)。
 3. 复核脱敏与授权范围（[NOTICE.md](NOTICE.md)），更新 `VERSION` 为 `1.0.0-<brief-slug>`（如 `1.0.0-unified-release`），归档 `CHANGELOG.md`，创建同名 Tag 与 GitHub Release。
 
 </details>

@@ -1,6 +1,6 @@
 # 更新记录 · Changelog
 
-> **渐进式披露索引**：默认仅展示各版本的一句话结论，需要核对明细时再点击折叠块或跳转详版链接。规则见 [README_zh.md](README_zh.md) · [MAINTAINING.md](MAINTAINING.md)。
+> **渐进式披露索引**：默认仅展示各版本的一句话结论，需要核对明细时再点击折叠块或跳转详版链接。规则见 [README.md](README.md) · [MAINTAINING.md](MAINTAINING.md)。
 
 ## Unreleased
 
@@ -15,7 +15,7 @@
 
 - **[目录结构]** 建立 `contributors/BadGuy-hang/` 与 `contributors/xliu103/` 独立工作区，根目录仅保留项目级必需品，为后续官方 `skills/` 收敛预留干净顶层。
 - **[历史去重]** 清理 PR #1 遗留的 8 个重复及误拼接文件（两处 `xliu` 与 `training/` 内冗余副本），为两位协作者恢复独立双语 README。
-- **[渐进式文档]** 将根目录 `README.md`、`README_zh.md`、`CHANGELOG.md`、`MAINTAINING.md` 全面重构为可折叠的渐进式披露门户，并将历史 v1.x 详版日志无损下沉至 [CHANGELOG_v1.md](contributors/BadGuy-hang/CHANGELOG_v1.md)。
+- **[渐进式文档]** 将根目录 `README.md`（默认中文）、`README_en.md`（英文）、`CHANGELOG.md`、`MAINTAINING.md` 全面重构为可折叠的渐进式披露门户（含开发版规则与正式版功能双路线图），并将历史 v1.x 详版日志无损下沉至 [CHANGELOG_v1.md](contributors/BadGuy-hang/CHANGELOG_v1.md)。
 - **[跨 AI 治理]** 新增轻量化 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[.github/CODEOWNERS](.github/CODEOWNERS) 及 [GitHub Actions PR 校验](.github/workflows/repo-check.yml)，确立 `v0/v1.x.y-<brief-slug>` / `-minor-patch` 统一版本与说明规范。
 - **[防误传护栏]** 将 [.gitignore](.gitignore) 升级为科研安全黑名单模式，新增 [.gitattributes](.gitattributes) 统一 LF 换行。
 

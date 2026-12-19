@@ -36,7 +36,7 @@ jobs:
               "MAINTAINING.md",
               "NOTICE.md",
               "README.md",
-              "README_zh.md",
+              "README_en.md",
               "VERSION",
               ".gitignore",
               ".gitattributes",
@@ -145,6 +145,7 @@ jobs:
           # 7. Progressive-disclosure brevity gate for root attention files
           def visible_nonempty_lines(md_file: Path) -> int:
               in_details = False
+              in_mermaid = False
               count = 0
               for raw in md_file.read_text(encoding="utf-8-sig").splitlines():
                   t = raw.strip()
@@ -158,6 +159,14 @@ jobs:
                       if t.startswith("<summary>"):
                           count += 1
                       continue
+                  if t.startswith("```mermaid"):
+                      in_mermaid = True
+                      count += 3  # Compact horizontal diagram visual height
+                      continue
+                  if in_mermaid:
+                      if t.startswith("```"):
+                          in_mermaid = False
+                      continue
                   if t:
                       count += 1
               return count
@@ -168,11 +177,11 @@ jobs:
               errors.append(
                   f"[PROGRESSIVE_DISCLOSURE] AGENTS.md grew too large ({agents_lines} lines, {len(agents_text)} chars; limit <=60 lines and <=4500 chars)."
               )
-          for readme_name in ("README.md", "README_zh.md"):
+          for readme_name in ("README.md", "README_en.md"):
               vis = visible_nonempty_lines(root / readme_name)
               if vis > 45:
                   errors.append(
-                      f"[PROGRESSIVE_DISCLOSURE] {readme_name} has {vis} unexpanded visible lines (limit <=45; fold details inside <details> or move to L2 docs)."
+                      f"[PROGRESSIVE_DISCLOSURE] {readme_name} has {vis} unexpanded visible lines (limit <=45; fold details inside <details> or move to subfolder docs)."
                   )
           changelog_path = root / "CHANGELOG.md"
           changelog_vis = visible_nonempty_lines(changelog_path)
